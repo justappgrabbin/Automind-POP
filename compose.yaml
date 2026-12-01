@@ -1,0 +1,10 @@
+services:
+  automind:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - automind-state:/data
+
+volumes:
+  automind-state:
