@@ -17,6 +17,18 @@ test('browser mission routes to correct original runtime method',async()=>withSe
  const res=await fetch(url+'/api/mission',{method:'POST',headers:{'content-type':'application/json','origin':url},body:JSON.stringify({capability:'locate-perspective',input:{expressions:{q:'hello'}}})});
  assert.equal(res.status,200);const result=await res.json();assert.equal(result.result.capability,'locate_perspective');assert.equal(requests.length,1);assert.equal(requests[0][0],'perspective');
 }));
+
+test('workspace links to the original swarm and serves only assets inside its tree',async()=>withServer(async url=>{
+ const page=await fetch(url+'/');
+ assert.match(await page.text(),/data-src="\/vendor\/synthia-swarm\/living\.html"/);
+ const swarm=await fetch(url+'/vendor/synthia-swarm/living.html');
+ assert.equal(swarm.status,200);
+ assert.match(await swarm.text(),/LivingSwarm/);
+ const script=await fetch(url+'/vendor/synthia-swarm/living.js');
+ assert.equal(script.headers.get('content-type'),'text/javascript; charset=utf-8');
+ const privateFile=await fetch(url+'/vendor/synthia-swarm/%2e%2e%2f%2e%2e%2fsrc%2fworkspace-server.mjs');
+ assert.equal(privateFile.status,404);
+}));
 test('refuses arbitrary commands and disallowed cross-origin requests',async()=>withServer(async url=>{
  const options={method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({capability:'execute-code',input:{code:'rm -rf /'}})};
  const denied=await fetch(url+'/api/mission',options);assert.equal(denied.status,400);

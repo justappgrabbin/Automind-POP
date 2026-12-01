@@ -182,3 +182,11 @@ Verification boundaries: GitHub Actions Node/Python tests succeeded; a real-brow
 ## ARLM Stage 2 replay regression follow-up
 
 On branch `automation/arlm-stage2-replay-regression`, the Experiment 1 contract now reopens the river interpretation in a separate CLI process and checks that the full TRIDENT input, encoded features, and forward-logit digest are unchanged and that history has not grown. This extends the earlier semantic replay assertion to neural computation replay. The change is a test-only hardening step, not Stage 3 conditioning or model promotion. Execution against the full TRIDENT environment remains pending.
+
+## Linux workspace assembly
+
+The personal workspace, its original local Computer bridge, and the existing
+Synthia Living Swarm share a browser entry point. The Swarm runs its original
+browser runtime, and the Computer dispatches its existing address, perspective,
+and position methods. The Linux Compose service binds its published port to
+loopback and stores mission state in a named volume.

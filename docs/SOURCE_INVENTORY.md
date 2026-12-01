@@ -147,3 +147,10 @@ See [cumulative intake](CUMULATIVE_MODELMAKER.md) for exact upstream commits and
 ## Stage 2 replay regression provenance
 
 `tests/arlm_positional_meaning.py` is the existing POP Experiment 1 test, extended on `automation/arlm-stage2-replay-regression` to compare `src/arlm_trident_context.py` output across two independent CLI invocations. The production implementation and pinned TRIDENT donor source are unchanged by this follow-up.
+
+## Linux workspace assembly
+
+- AutoMind upstream archive at `1a1ba234ee2bd1e831c6757cd2ec01c2e4ccf52e`: all 1,155 files compared byte for byte against `vendor/automind-original`. The `main` snapshot matches that tree and the five retained research ZIPs.
+- The cumulative Model Maker branch includes conductor, Swarm, and Model Maker branch ancestry. Merged the ARLM replay branch and kept both branches' documentation.
+- Drive's Codex2 bundle (`24e00aa834d62148d7926aaebf6df70f81b30d32`) and the Kimi AutoMind archive both bundle the Resonance Network resident app. The POP repository identifies Resonance Network as a separate product. Its private GitHub repository and the Drive checkpoints remain separate sources.
+- Drive’s Choose One game archive was located and is deferred. Swarm’s existing World panel is preserved.

@@ -1,5 +1,19 @@
 # AutoMind POP
 
+## Run the Linux workspace
+
+```bash
+docker compose up --build
+```
+
+Open http://127.0.0.1:8787. **Computer** runs the existing address, perspective,
+and position missions. **Synthia Swarm** opens the original living workspace and
+its World bridge within the same app. The personal tools remain in the same
+navigation. The container keeps mission state in the `automind-state` volume
+and the personal workspace keeps its records in browser storage.
+
+For a native Linux run with Node 22+ and Python 3, use `npm start`.
+
 **AutoMind is the primary adaptive conductor.** This is the working repository for the user's self-organizing, self-cultivating computer, built from original existing source, not a substitute mockup.
 
 ## Source of truth

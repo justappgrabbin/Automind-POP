@@ -460,3 +460,11 @@ Actual factory import in extracted Train LLM From Scratch archive failed on miss
 ## ARLM Stage 2 neural replay regression (pending execution)
 
 Added a second independent `interpretation-artifacts` subprocess invocation in `tests/arlm_positional_meaning.py` after the existing fresh-process semantic replay. Assertions compare the saved river input, `features` matrix, and `logitSha256`, then verify that interpretation history is unchanged. Required command: `PYTHONDONTWRITEBYTECODE=1 python tests/arlm_positional_meaning.py` in the existing TRIDENT environment. **Not run in this continuation:** the connected GitHub interface supports repository reads/writes but no repository runtime, and the local container could not resolve github.com to clone the repository. The earlier Stage 2 passing report does not establish a pass for this newly added assertion.
+
+## Linux workspace assembly
+
+- `npm test`: 17 passed. `bash tests/address-cli.sh`: verified retry recovered across processes.
+- Seven original Synthia scripts passed, covering GameEngineX host, morphing, teacher settings and dialogue, Swarm dock, native bridge, and morphogenesis. The dialogue test used its existing model double.
+- `docker compose up --build`: Linux image built and ran as UID 65532. Chromium at 411 × 917 opened all personal tabs, loaded the trained recognizer and native Swarm runtime, synchronized living units to the existing World bridge, executed a World step, and returned to Home. No page exceptions or failed HTTP responses in the exercised flow.
+- The original Python-backed Biverse perspective mission returned 0.75 Space through the container HTTP API. The persisted state file kept the same SHA-256 after restarting the container and the service responded afterward.
+- The ARLM replay change compiled. Its full positional test requires the pinned CPU PyTorch package. Installing that package exhausted this environment's disk capacity, so the neural replay was not verified.

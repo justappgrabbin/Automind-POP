@@ -105,3 +105,11 @@ Missing upstream dependencies in local test environment; private archive source 
 ## Replay regression execution
 
 The newly added fresh-process neural replay assertion needs execution in the existing TRIDENT environment before merge. It intentionally checks bit-identical `logitSha256`; nondeterministic backend behavior, if observed, must be investigated and recorded rather than silently relaxing the assertion. No new Stage 3 implementation is authorized by this test-only branch.
+
+## Linux workspace assembly scope
+
+The Swarm frontend and three existing Computer missions are reachable in the
+Linux workspace. Existing Model Maker and toolchain entry points remain CLI
+commands. Live model downloads and training require their documented optional
+dependencies and weights. Direct conductor-to-Swarm dispatch and shared
+persisted state still need integration. The Choose One game is deferred.
