@@ -102,3 +102,6 @@ The preceding lineage-token CI execution requirement was resolved by [run 452962
 
 ## External Model Maker
 Missing upstream dependencies in local test environment; private archive source review, external model registry integration, visual loaders, and user-facing UI integration outstanding. See [cumulative intake](CUMULATIVE_MODELMAKER.md).
+## Replay regression execution
+
+The newly added fresh-process neural replay assertion needs execution in the existing TRIDENT environment before merge. It intentionally checks bit-identical `logitSha256`; nondeterministic backend behavior, if observed, must be investigated and recorded rather than silently relaxing the assertion. No new Stage 3 implementation is authorized by this test-only branch.

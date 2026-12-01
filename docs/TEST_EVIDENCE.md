@@ -457,3 +457,6 @@ The test harness uses a stub runtime to isolate route correctness. Separate exis
 
 ## External source intake
 Actual factory import in extracted Train LLM From Scratch archive failed on missing jaxtyping; pip install failed. No external runtime success asserted. See [cumulative intake](CUMULATIVE_MODELMAKER.md).
+## ARLM Stage 2 neural replay regression (pending execution)
+
+Added a second independent `interpretation-artifacts` subprocess invocation in `tests/arlm_positional_meaning.py` after the existing fresh-process semantic replay. Assertions compare the saved river input, `features` matrix, and `logitSha256`, then verify that interpretation history is unchanged. Required command: `PYTHONDONTWRITEBYTECODE=1 python tests/arlm_positional_meaning.py` in the existing TRIDENT environment. **Not run in this continuation:** the connected GitHub interface supports repository reads/writes but no repository runtime, and the local container could not resolve github.com to clone the repository. The earlier Stage 2 passing report does not establish a pass for this newly added assertion.

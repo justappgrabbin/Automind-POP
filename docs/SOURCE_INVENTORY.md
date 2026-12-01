@@ -144,3 +144,6 @@ The original `src/arlm_dataset.py` lineage builder and `tests/arlm_dataset_contr
 
 ## External Model Maker sources
 See [cumulative intake](CUMULATIVE_MODELMAKER.md) for exact upstream commits and private archive handling.
+## Stage 2 replay regression provenance
+
+`tests/arlm_positional_meaning.py` is the existing POP Experiment 1 test, extended on `automation/arlm-stage2-replay-regression` to compare `src/arlm_trident_context.py` output across two independent CLI invocations. The production implementation and pinned TRIDENT donor source are unchanged by this follow-up.
