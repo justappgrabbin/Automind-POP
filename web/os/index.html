@@ -117,49 +117,50 @@ const G={
 // Rooms: each is one running part of AutoMind; apps open a section of a room.
 const R={
  pop:{src:'/web/index.html',hide:'header,nav{display:none!important}main{max-width:none!important;padding:12px 14px 40px!important}',go:(w,v)=>w.document.querySelector(`[data-tab="${v}"]`)?.click()},
- res:{src:'/rooms/resonance/',hide:'.site-header,.mobile-nav,.desktop-nav{display:none!important}body{padding-bottom:0!important}',go:(w,v)=>w.document.querySelector(`[data-view-target="${v}"]`)?.click()},
- computer:{src:'/rooms/computer/'}, synthia:{src:'/rooms/synthia/'}, studio:{src:'/rooms/autoassembler/'},
+ resonance:{src:'/rooms/resonance/',hide:'.site-header,.mobile-nav,.desktop-nav{display:none!important}body{padding-bottom:0!important}',go:(w,v)=>w.document.querySelector(`[data-view-target="${v}"]`)?.click()},
+ computer:{src:'/rooms/computer/'}, synthia:{src:'/rooms/synthia/'}, autoassembler:{src:'/rooms/autoassembler/'}, signup:{src:'/web/signup.html'},
  swarm:{src:'/vendor/synthia-swarm/living.html'}, r65:{src:'/rooms/r65/'},
 };
 const A=[
  // Companion — intake and your own words
- {id:'companion',n:'Companion',g:'companion',i:'spark',room:'pop',v:'discover'},
- {id:'mylife',n:'MyLife',g:'companion',i:'book',room:'res',v:'life'},
- {id:'coach',n:'Coach',g:'companion',i:'compass',room:'res',v:'coach'},
- {id:'daily',n:'Daily',g:'companion',i:'sun',room:'res',v:'daily'},
+ {id:'companion',n:'MIMO',g:'companion',i:'spark',room:'pop',v:'discover'},
+ {id:'mylife',n:'MyLife',g:'companion',i:'book',room:'resonance',v:'life'},
+ {id:'coach',n:'Coach',g:'companion',i:'compass',room:'resonance',v:'coach'},
+ {id:'daily',n:'Daily',g:'companion',i:'sun',room:'resonance',v:'daily'},
  // You — your configuration
- {id:'design',n:'Design',g:'you',i:'body',room:'res',v:'chart'},
- {id:'jyotish',n:'Jyotish',g:'you',i:'moon',room:'res',v:'jyotish'},
- {id:'stellar',n:'Stellar',g:'you',i:'star',room:'res',v:'stellar'},
+ {id:'design',n:'Design',g:'you',i:'body',room:'resonance',v:'chart'},
+ {id:'jyotish',n:'Jyotish',g:'you',i:'moon',room:'resonance',v:'jyotish'},
+ {id:'stellar',n:'Stellar',g:'you',i:'star',room:'resonance',v:'stellar'},
  {id:'address',n:'Address',g:'you',i:'pin',room:'pop',v:'compute'},
+ {id:'signup',n:'Sign up',g:'you',i:'star',room:'signup'},
  // Path — Pathways to Purpose
- {id:'practice',n:'Practice',g:'path',i:'leaf',room:'res',v:'cultivation'},
+ {id:'practice',n:'Practice',g:'path',i:'leaf',room:'resonance',v:'cultivation'},
  {id:'projects',n:'Projects',g:'path',i:'flag',room:'pop',v:'goals'},
- {id:'decide',n:'Decide',g:'path',i:'fork',room:'res',v:'decide'},
- {id:'ideas',n:'Ideas',g:'path',i:'bulb',room:'res',v:'ideas'},
+ {id:'decide',n:'Decide',g:'path',i:'fork',room:'resonance',v:'decide'},
+ {id:'ideas',n:'Ideas',g:'path',i:'bulb',room:'resonance',v:'ideas'},
  // Network — people and nodes
- {id:'network',n:'Network',g:'network',i:'nodes',room:'res',v:'network'},
- {id:'experiments',n:'Experiments',g:'network',i:'flask',room:'res',v:'experiments'},
- {id:'library',n:'Library',g:'network',i:'shelf',room:'res',v:'library'},
+ {id:'network',n:'Network',g:'network',i:'nodes',room:'resonance',v:'network'},
+ {id:'experiments',n:'Experiments',g:'network',i:'flask',room:'resonance',v:'experiments'},
+ {id:'library',n:'Library',g:'network',i:'shelf',room:'resonance',v:'library'},
  // Build — make things
- {id:'computer',n:'Computer',g:'build',i:'terminal',room:'computer'},
- {id:'synthia',n:'Synthia',g:'build',i:'desk',room:'synthia'},
- {id:'studio',n:'Studio',g:'build',i:'puzzle',room:'studio'},
- {id:'apps',n:'Apps',g:'build',i:'grid',room:'res',v:'apps'},
+ {id:'computer',n:'Computer Bridge',g:'build',i:'terminal',room:'computer'},
+ {id:'synthia',n:'Synthia Organism',g:'build',i:'desk',room:'synthia'},
+ {id:'studio',n:'Autoassembler',g:'build',i:'puzzle',room:'autoassembler'},
+ {id:'apps',n:'Apps',g:'build',i:'grid',room:'resonance',v:'apps'},
  // Engine
- {id:'swarm',n:'Swarm',g:'engine',i:'swarm',room:'swarm'},
- {id:'r65',n:'Primitives',g:'engine',i:'atom',room:'r65'},
+ {id:'swarm',n:'Synthia Swarm',g:'engine',i:'swarm',room:'swarm'},
+ {id:'r65',n:'r65 Primitives',g:'engine',i:'atom',room:'r65'},
  // System
- {id:'settings',n:'Settings',g:'system',i:'gear',room:'res',v:'settings'},
+ {id:'settings',n:'Settings',g:'system',i:'gear',room:'resonance',v:'settings'},
  {id:'data',n:'My Data',g:'system',i:'lock',room:'pop',v:'data'},
 ];
-// Earlier versions stay reachable in one folder.
-const FOLDER={id:'classic',n:'Classic',g:'system',apps:[
+// POP's own personal tools, under the same names as in the POP workspace.
+const FOLDER={id:'classic',n:'POP Workspace',g:'system',apps:[
  {id:'c-home',n:'POP Home',g:'system',i:'home',room:'pop',v:'home'},
  {id:'c-vault',n:'MyLife Vault',g:'system',i:'book',room:'pop',v:'vault'},
  {id:'c-decide',n:'Pocket Sage',g:'system',i:'scale',room:'pop',v:'decide'},
  {id:'c-coach',n:'Sage Coach',g:'system',i:'chat',room:'pop',v:'coach'},
- {id:'c-swarmtab',n:'Swarm Tab',g:'system',i:'swarm',room:'pop',v:'swarm'},
+ {id:'c-swarmtab',n:'Synthia Swarm',g:'system',i:'swarm',room:'pop',v:'swarm'},
 ]};
 const GROUPS=[['companion','Companion'],['you','You'],['path','Path'],['network','Network'],['build','Build'],['engine','Engine'],['system','System']];
 const DOCK=['companion','design','network','computer'];
@@ -171,8 +172,8 @@ function folderTile(f){const b=document.createElement('button');b.className='app
  b.onclick=()=>{$('sheetTitle').textContent=f.n;const g=$('sheetGrid');g.innerHTML='';f.apps.forEach(a=>g.append(tile(a)));$('sheet').classList.add('open');};return b;}
 // Home screen: Resonance Network, your home, Agentic Reality, and the Grove (everything else).
 const HOME=[
- {id:'network',n:'Resonance Network',g:'network',i:'nodes',room:'res',v:'network'},
- {id:'myhome',n:'My Home',g:'companion',i:'home',room:'res',v:'life'},
+ {id:'network',n:'Resonance Network',g:'network',i:'nodes',room:'resonance',v:'network'},
+ {id:'myhome',n:'My Home',g:'companion',i:'home',room:'resonance',v:'life'},
 ];
 const AR={n:'Agentic Reality',g:'engine',i:'swarm'};
 const GROVE={id:'grove',n:'Grove',g:'path',apps:[...A.filter(a=>a.id!=='network'),...FOLDER.apps]};
@@ -195,7 +196,7 @@ function open(app){
  const go=()=>{prepare(app.room,f);if(app.v&&r.go){try{r.go(f.contentWindow,app.v);}catch{}}$('loading').hidden=true;};
  Object.values(frames).forEach(x=>x.classList.remove('show'));
  if(!f){f=document.createElement('iframe');f.title=app.n;f.src=r.src;frames[app.room]=f;$('loading').hidden=false;$('stage').append(f);
-  f.addEventListener('load',()=>{prepare(app.room,f);setTimeout(()=>{const a=current;if(a&&a.room===app.room)go();},app.room==='res'?600:50);});}
+  f.addEventListener('load',()=>{prepare(app.room,f);setTimeout(()=>{const a=current;if(a&&a.room===app.room)go();},app.room==='resonance'?600:50);});}
  else go();
  f.classList.add('show');current=app;
  const k=opened.findIndex(o=>o.id===app.id);if(k>=0)opened.splice(k,1);opened.unshift(app);
