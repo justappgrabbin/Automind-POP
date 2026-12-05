@@ -6,6 +6,7 @@ import { CapabilityRegistryService } from '../vendor/synthai/registry/capability
 import { AddressService, ADDRESS_FIELDS } from '../vendor/synthai/services/address-service.mjs';
 import { locatePerspective, perspectiveProvider } from './perspective.mjs';
 import { comparePosition, positionCapability } from './position-comparison.mjs';
+import { buildFourCharts, fourChartsCapability, fourChartsProvider } from './four-charts.mjs';
 
 const capability = 'resolve_address';
 const provider = 'recovered:yniv-addressing-engine';
@@ -65,6 +66,12 @@ export async function openRuntime(statePath) {
     run: ({ input }) => comparePosition(address, input),
   });
 
+  // Glued Nov 26: the four charts from v64 (Evolution on Fagan-Bradley).
+  execution.register({
+    id: fourChartsCapability,
+    run: ({ input }) => buildFourCharts(input),
+  });
+
   let running = false;
   async function runMission(path, operation) {
     if (running) throw new Error('A mission is already running');
@@ -84,6 +91,14 @@ export async function openRuntime(statePath) {
     latest: () => state.get('address.latest', null),
     latestPerspective: () => state.get('perspective.latest', null),
     latestPosition: () => state.get('position.latest', null),
+    latestCharts: () => state.get('charts.latest', null),
+    async fourCharts(request) {
+      const input = structuredClone(request);
+      return runMission('charts.latest', async () => {
+        const output = await execution.execute(fourChartsCapability, input);
+        return { id: randomUUID(), capability: fourChartsCapability, provider: fourChartsProvider, input, ...output };
+      });
+    },
     async comparePosition(request) {
       const input = structuredClone(request);
       return runMission('position.latest', async () => {

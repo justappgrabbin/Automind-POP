@@ -6,8 +6,17 @@ import {fileURLToPath} from 'node:url';
 import {resolve,dirname,extname,sep} from 'node:path';
 import {openRuntime} from './runtime.mjs';
 import {VAULT_DOCUMENTS, COACH_TRACKS} from './personal-core.mjs';
+import {findPlace} from './place-lookup.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const assets=new Map([['/',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/index.html',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/portable.html',{file:'web/portable.html',type:'text/html; charset=utf-8'}],['/src/personal-core.mjs',{file:'src/personal-core.mjs',type:'text/javascript; charset=utf-8'}]]);
+const assets=new Map([['/',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/index.html',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/portable.html',{file:'web/portable.html',type:'text/html; charset=utf-8'}],['/src/personal-core.mjs',{file:'src/personal-core.mjs',type:'text/javascript; charset=utf-8'}],
+ // Four-chart sign-up (glued from the Nov 26 automind-glue copy): page, its modules and the v64 chart code it runs in the browser.
+ ['/web/signup.html',{file:'web/signup.html',type:'text/html; charset=utf-8'}],
+ ['/src/signup-core.mjs',{file:'src/signup-core.mjs',type:'text/javascript; charset=utf-8'}],
+ ['/src/four-charts.mjs',{file:'src/four-charts.mjs',type:'text/javascript; charset=utf-8'}],
+ ['/src/place-lookup.mjs',{file:'src/place-lookup.mjs',type:'text/javascript; charset=utf-8'}],
+ ['/vendor/v64-charts/charts.js',{file:'vendor/v64-charts/charts.js',type:'text/javascript; charset=utf-8'}],
+ ['/vendor/v64-charts/address.js',{file:'vendor/v64-charts/address.js',type:'text/javascript; charset=utf-8'}],
+ ['/vendor/v64-charts/vendor/astronomy-engine/astronomy.js',{file:'vendor/v64-charts/vendor/astronomy-engine/astronomy.js',type:'text/javascript; charset=utf-8'}]]);
 const swarmPrefix='/vendor/synthia-swarm/';
 const swarmRoot=resolve(root,'vendor/synthia-swarm');
 const swarmTypes=new Map(Object.entries({
@@ -19,7 +28,7 @@ const swarmTypes=new Map(Object.entries({
 }));
 const workspacePolicy="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'";
 const swarmPolicy="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'";
-const actions=Object.freeze({'resolve-address':'resolve','locate-perspective':'perspective','compare-position':'comparePosition'});
+const actions=Object.freeze({'resolve-address':'resolve','locate-perspective':'perspective','compare-position':'comparePosition','four-charts':'fourCharts'});
 const errorBody=error=>JSON.stringify({ok:false,error:error.message});
 export function createWorkspaceServer({statePath=resolve(root,'.automind-pop.local-state.json'),runtimeFactory=openRuntime}={}){
  let runtimePromise;
@@ -41,6 +50,7 @@ export function createWorkspaceServer({statePath=resolve(root,'.automind-pop.loc
      }
     }
    }
+   if(req.method==='GET'&&path==='/api/place'){const q=new URL(req.url,'http://localhost').searchParams.get('q')??'';if(q.length>80){respond(400,errorBody(new RangeError('Place name too long')));return;}respond(200,JSON.stringify({ok:true,places:findPlace(q)}));return;}
    if(req.method==='GET'&&path==='/api/capabilities'){respond(200,JSON.stringify({ok:true,capabilities:Object.keys(actions),personal:['mimo','mylife','pocket-sage','sage-coach'],mode:'local-only'}));return;}
    if(req.method==='GET'&&path==='/api/personal-source'){
     const url=new URL(req.url,'http://localhost'),group=url.searchParams.get('group'),name=url.searchParams.get('name');

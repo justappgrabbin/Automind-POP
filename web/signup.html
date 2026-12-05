@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21152d"><title>AutoMind POP · Sign up</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#eee8f3;background:#140f1c}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0%,#3d244c,#140f1c 55%)}button,input,textarea,select{font:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 18px;border-bottom:1px solid #54435b;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:14px 0 8px}p{line-height:1.55;color:#cbc0d1}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 16px;border-bottom:1px solid #403346}nav button{white-space:nowrap}
+button,.button{border:1px solid #6e5778;background:#382a43;color:#f5eefa;border-radius:12px;padding:10px 12px;cursor:pointer}
+button.active,.primary{background:#8d65af;color:#140c1e;border-color:#a782c9;font-weight:650}button:hover{filter:brightness(1.13)}
+main{max-width:900px;margin:0 auto;padding:24px 18px 72px}.panel{padding:18px;background:#241b2e;border:1px solid #51405a;border-radius:20px;margin-bottom:15px}.muted{color:#b7a9c4}
+label{display:block;color:#dfcbe5;font-size:.92rem;margin:12px 0 6px}input:not([type=checkbox]),textarea,select{width:100%;background:#191321;color:#f6f0fa;border:1px solid #675574;border-radius:11px;padding:10px;outline-offset:2px}
+textarea{min-height:100px;resize:vertical}input[type=checkbox]{accent-color:#be9ad8;width:17px;height:17px;vertical-align:middle}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{border:1px solid #51405a;background:#2b2034;border-radius:13px;padding:14px}.tile p{margin-bottom:0}
+output,.result{display:block;background:#18111f;padding:14px;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+small{color:#baa9c7}.hidden{display:none!important}a{color:#d8abf9}.pill{border:1px solid #675574;border-radius:20px;padding:4px 9px;font-size:.8rem}
+</style></head>
+</head>
+<body><header><h1>AutoMind <span style="color:#d8aafa">POP</span> · Sign up</h1><span class="pill" id="persistStatus">Session only</span></header>
+<nav aria-label="Pages"><a class="button" href="/">Back to the workspace</a></nav>
+<main>
+<section class="panel"><h2>Your four charts</h2>
+<p>Your birth date, time and place build four charts: Movement on the mean draconic node, Design on the true draconic node, Being tropical, and Evolution sidereal on Fagan-Bradley. They are worked out here, on this device. Your birth data is never sent anywhere.</p>
+<label for="name">Name you go by</label><input id="name" autocomplete="nickname">
+<div class="grid"><div><label for="bdate">Birth date</label><input id="bdate" type="date"></div>
+<div><label for="btime">Birth time</label><input id="btime" type="time" value="12:00"></div></div>
+<label for="place">Birth place (a city)</label><input id="place" placeholder="e.g. Los Angeles" autocomplete="off">
+<label for="zone">Time zone of that place</label><select id="zone"></select>
+<small id="placeNote"></small>
+<label for="goals">What you want to reach (one per line)</label><textarea id="goals" placeholder="Launch my studio&#10;Find two collaborators"></textarea>
+<label><input id="storageConsent" type="checkbox"> Save my sign-up in this browser</label>
+<div class="actions"><button id="build" class="primary">Build my four charts</button></div>
+<output id="status" aria-live="polite"></output></section>
+<section class="panel hidden" id="result"><h2>Your charts</h2><div class="grid" id="charts"></div><p class="muted" id="how"></p></section>
+</main>
+<script type="module">
+import {createPersonalRecord,validateRecord} from '../src/personal-core.mjs';
+import {signUp,isSignedUp} from '../src/signup-core.mjs';
+import {findPlace,allZones} from '../src/place-lookup.mjs';
+const KEY='automind-pop-personal-v1'; // the workspace's own record, so sign-up, goals and export stay in one place
+const el=id=>document.getElementById(id),get=id=>el(id).value;
+let record=createPersonalRecord();
+try{const raw=localStorage.getItem(KEY);if(raw){record=validateRecord(JSON.parse(raw));record.consented=true;}}catch(e){el('status').textContent='Could not restore local data: '+e.message;}
+function persist(){if(record.consented)localStorage.setItem(KEY,JSON.stringify(record));el('storageConsent').checked=record.consented;el('persistStatus').textContent=record.consented?'Saved on this device':'Session only';}
+const here=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+function fillZones(list,pick){const z=el('zone');z.innerHTML='';for(const p of list){const o=document.createElement('option');o.value=p.zone;o.textContent=p.city+(p.region?' ('+p.region+')':'');z.append(o);}if(pick)z.value=pick;}
+const everyZone=()=>allZones().map(zone=>({zone,city:zone.split('/').at(-1).replace(/_/g,' '),region:zone.split('/').slice(0,-1).join(' / ').replace(/_/g,' ')}));
+function showZones(){const q=get('place').trim(),hits=q?findPlace(q):[];
+ if(hits.length){fillZones(hits,hits[0].zone);el('placeNote').textContent='Picked the closest time zone; change it if your town sits in another one.';}
+ else{fillZones(everyZone(),el('zone').value||here);el('placeNote').textContent=q?'No time zone is named after that place. Pick the one your town uses.':'';}}
+el('place').oninput=showZones;
+const b=record.birthProfile?.birthData;
+if(b){el('bdate').value=b.date;el('btime').value=b.time;el('place').value=b.location;}
+el('name').value=record.displayName||'';el('goals').value='';
+showZones();el('zone').value=b?.timezone||el('zone').value||here;
+persist();
+el('storageConsent').onchange=()=>{record.consented=el('storageConsent').checked;if(!record.consented)localStorage.removeItem(KEY);persist();};
+async function charts(birth){
+ // Use the computer's own runtime when it is running (keeps a receipt in its state); otherwise work it out right here.
+ try{const r=await fetch('/api/mission',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({capability:'four-charts',input:birth})});
+  const j=await r.json();if(r.ok&&j.ok)return {result:j.result,how:'Worked out by the AutoMind runtime on this computer, receipt '+j.result.id+'.'};
+  if(r.status===400)throw new Error(j.error);}catch(e){if(e instanceof Error&&!/fetch|Failed|NetworkError|JSON|Unexpected/i.test(e.message))throw e;}
+ const {buildFourCharts}=await import('../src/four-charts.mjs');return {result:buildFourCharts(birth),how:'Worked out in this browser, offline.'};}
+el('build').onclick=async()=>{try{
+ const birth={date:get('bdate'),time:get('btime')||'12:00',zone:get('zone')};
+ if(!birth.date)throw new Error('Enter your birth date');
+ const goals=get('goals').split('\n').map(s=>s.trim()).filter(Boolean);
+ const consented=record.consented;
+ record=signUp(record,{displayName:get('name'),birth:{date:birth.date,time:birth.time,location:get('place'),timezone:birth.zone},goals});record.consented=consented;persist();
+ el('status').textContent='Building…';const {result,how}=await charts(birth);
+ const box=el('charts');box.innerHTML='';
+ for(const d of ['Movement','Design','Being','Evolution']){const c=result.charts[d],t=document.createElement('div');t.className='tile';
+  const sun=c.personality[0],dsun=c.design[0];t.innerHTML='<h3></h3><p></p>';t.querySelector('h3').textContent=d;
+  t.querySelector('p').textContent=c.system+'. Sun '+sun.gate+'.'+sun.line+', Design Sun '+dsun.gate+'.'+dsun.line+'.';box.append(t);}
+ el('how').textContent=how+' Evolution uses Fagan-Bradley, '+result.ayanamsa.degreesAtJ2000.toFixed(4)+'° at J2000. Design moment '+result.designUtc.slice(0,16).replace('T',' ')+' UTC.';
+ el('result').classList.remove('hidden');
+ el('status').textContent=(isSignedUp(record)?'Signed up':'Saved')+(record.consented?' and saved on this device.':' for this session. Tick the box to keep it.')+(goals.length?' Goals added to Projects.':'');
+}catch(e){el('status').textContent='Could not build: '+e.message;}};
+</script></body></html>
