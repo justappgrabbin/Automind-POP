@@ -142,6 +142,9 @@ const server = createServer(async (req, res) => {
       for (const [name, {dir}] of Object.entries(statics)) status[name] = existsSync(dir);
       res.writeHead(200, {'content-type': 'application/json'}); res.end(JSON.stringify({ok: true, parts: status})); return;
     }
+    // The phone OS is AutoMind's home screen; the POP workspace stays at /web/index.html.
+    if (req.method === 'GET' && (path === '/' || path === '/index.html')) return serveStatic(res, resolve(root, 'web/os'), 'index.html');
+    if (req.method === 'GET' && path.startsWith('/os/')) return serveStatic(res, resolve(root, 'web/os'), path.slice(4));
     if (path === '/mcp' || path.startsWith('/mcp/')) return forward(req, res, ports.mcp, req.url);
     const at = roomOf(req);
     if (at && proxied[at.room]) {

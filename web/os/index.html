@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/os/manifest.webmanifest">
+<link rel="icon" href="/os/icon.svg" type="image/svg+xml">
+<title>AutoMind</title>
+<style>
+:root{--bg:#120c1c;--ink:#f6f0fb;--dim:#b9aac8;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);
+ --companion:#e98fb3;--you:#9d8cff;--path:#f2b45c;--network:#4fd1c5;--build:#6fa8ff;--engine:#b07cf0;--system:#8f8aa0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow:hidden}
+#device{position:fixed;inset:0;display:flex;flex-direction:column;
+ background:radial-gradient(120% 70% at 85% -10%,#5b2f7a 0%,transparent 60%),radial-gradient(90% 60% at -10% 110%,#173f5f 0%,transparent 60%),linear-gradient(#1a1128,#0e0916)}
+@media(min-width:700px){#device{inset:auto;left:50%;top:50%;width:420px;height:min(900px,96vh);transform:translate(-50%,-50%);border-radius:44px;border:10px solid #050308;box-shadow:0 30px 90px #000a}
+ body{background:#07050b}}
+.status{height:calc(34px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 22px 0;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;flex:none;z-index:5}
+.status .dots{display:flex;gap:6px;align-items:center}
+.status .dot{width:7px;height:7px;border-radius:50%;background:#6f6780}.status .dot.on{background:#7ee2a8}
+#home{flex:1;overflow-y:auto;padding:8px 18px 120px;scroll-behavior:smooth}
+.greet{padding:10px 4px 18px}.greet h1{margin:0;font-size:30px;letter-spacing:-.02em}.greet p{margin:4px 0 0;color:var(--dim)}
+.group{margin:0 0 20px}.group h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 4px 10px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);padding:0;cursor:pointer;font:inherit}
+.icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;position:relative;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--c) 92%,#fff 8%),color-mix(in srgb,var(--c) 55%,#000 45%));
+ box-shadow:0 8px 18px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.app:active .icon{transform:scale(.9)}
+.icon svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app span{font-size:11.5px;max-width:76px;text-align:center;line-height:1.15;color:#ece4f4}
+.icon .badge{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ff6b6b;border:2px solid var(--bg);display:none}
+.folder .icon{background:var(--glass);border:1px solid var(--line);box-shadow:none;grid-template-columns:1fr 1fr;padding:9px;gap:4px}
+.folder .icon i{display:block;border-radius:5px;width:100%;height:100%}
+.dock{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));padding:12px 14px;border-radius:30px;background:rgba(30,20,44,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;z-index:4}
+.dock .app span{display:none}
+/* App window */
+.window{position:absolute;inset:0;display:flex;flex-direction:column;background:#0d0914;z-index:10;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);border-radius:inherit;overflow:hidden}
+.window.open{transform:none}
+.bar{flex:none;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;gap:8px;background:rgba(20,13,30,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar button{background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.bar button:active{background:var(--glass)}
+.bar .title{flex:1;font-weight:650;text-align:center;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .mini{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--c)}
+.bar .mini svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stage{flex:1;position:relative;background:#0b0811}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0811;visibility:hidden}
+.stage iframe.show{visibility:visible}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px}
+.homebar{flex:none;height:calc(22px + env(safe-area-inset-bottom));display:grid;place-items:center;background:rgba(20,13,30,.92);cursor:pointer}
+.homebar i{width:120px;height:5px;border-radius:5px;background:#f6f0fb;opacity:.75}
+/* Folder sheet */
+.sheet{position:absolute;inset:0;z-index:8;background:rgba(8,5,12,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;place-items:center}
+.sheet.open{display:grid}
+.sheet .card{width:min(360px,92%);max-height:80%;overflow:auto;background:rgba(40,28,56,.85);border:1px solid var(--line);border-radius:28px;padding:18px}
+.sheet h3{margin:0 0 14px;text-align:center;font-size:17px}
+.sheet .grid{grid-template-columns:repeat(3,1fr)}
+/* Switcher */
+.switcher{position:absolute;inset:0;z-index:9;background:rgba(8,5,12,.7);backdrop-filter:blur(14px);display:none;flex-direction:column;padding:60px 18px 30px;gap:10px;overflow:auto}
+.switcher.open{display:flex}.switcher h3{margin:0 4px 6px;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.switcher .row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--glass);border:1px solid var(--line);cursor:pointer}
+.switcher .row .icon{width:42px;height:42px;border-radius:12px}.switcher .row .icon svg{width:22px;height:22px}
+.switcher .row b{flex:1}.switcher .row small{color:var(--dim)}
+.switcher .close{background:none;border:0;color:var(--dim);font-size:20px;cursor:pointer;padding:4px 8px}
+.empty{color:var(--dim);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="device">
+ <div class="status"><span id="clock">--:--</span><span class="dots" id="parts" title="AutoMind parts running"></span></div>
+ <main id="home">
+  <div class="greet"><h1 id="hello">AutoMind</h1><p>Your resonance network</p></div>
+  <div id="groups"></div>
+ </main>
+ <nav class="dock" id="dock" aria-label="Dock"></nav>
+ <section class="sheet" id="sheet" aria-modal="true"><div class="card"><h3 id="sheetTitle"></h3><div class="grid" id="sheetGrid"></div></div></section>
+ <section class="switcher" id="switcher"><h3>Open apps</h3><div id="switchList"></div></section>
+ <section class="window" id="window" aria-label="App">
+  <div class="bar"><button id="back" aria-label="Back">‹ Back</button><div class="title" id="appTitle"></div><button id="recent" aria-label="Open apps">▢</button></div>
+  <div class="stage" id="stage"><div class="loading" id="loading">Opening…</div></div>
+  <div class="homebar" id="homebar" title="Home"><i></i></div>
+ </section>
+</div>
+<script>
+// Icons: simple line glyphs drawn for AutoMind.
+const G={
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+ book:'<path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h9"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+ leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 13 11"/>',
+ body:'<path d="M12 3 4 9l2 10h12l2-10z"/><path d="M12 3v16M4 9h16"/>',
+ moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+ star:'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ fork:'<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7M12 13v4"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>',
+ nodes:'<circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="m7 11 10-4M7 13l10 4"/>',
+ flask:'<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+ shelf:'<path d="M4 4v16M9 4v16M14 5l4 15M4 20h16"/>',
+ terminal:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+ desk:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+ puzzle:'<path d="M10 4a2 2 0 0 1 4 0v2h4v4h-2a2 2 0 0 0 0 4h2v4h-4v-2a2 2 0 0 0-4 0v2H6v-4h2a2 2 0 0 0 0-4H6V6h4z"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ swarm:'<circle cx="7" cy="8" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="18" cy="15" r="1.6"/><circle cx="7" cy="17" r="1.6"/><path d="m8.4 8.8 2.6 3M13.4 12.4l3.2 2M10.6 13.8 8.3 16"/>',
+ atom:'<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+ lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ home:'<path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ scale:'<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6h6zM18 8l-3 6h6z"/>',
+};
+// Rooms: each is one running part of AutoMind; apps open a section of a room.
+const R={
+ pop:{src:'/web/index.html',hide:'header,nav{display:none!important}main{max-width:none!important;padding:12px 14px 40px!important}',go:(w,v)=>w.document.querySelector(`[data-tab="${v}"]`)?.click()},
+ res:{src:'/rooms/resonance/',hide:'.site-header,.mobile-nav,.desktop-nav{display:none!important}body{padding-bottom:0!important}',go:(w,v)=>w.document.querySelector(`[data-view-target="${v}"]`)?.click()},
+ computer:{src:'/rooms/computer/'}, synthia:{src:'/rooms/synthia/'}, studio:{src:'/rooms/autoassembler/'},
+ swarm:{src:'/vendor/synthia-swarm/living.html'}, r65:{src:'/rooms/r65/'},
+};
+const A=[
+ // Companion — intake and your own words
+ {id:'companion',n:'Companion',g:'companion',i:'spark',room:'pop',v:'discover'},
+ {id:'mylife',n:'MyLife',g:'companion',i:'book',room:'res',v:'life'},
+ {id:'coach',n:'Coach',g:'companion',i:'compass',room:'res',v:'coach'},
+ {id:'daily',n:'Daily',g:'companion',i:'sun',room:'res',v:'daily'},
+ // You — your configuration
+ {id:'design',n:'Design',g:'you',i:'body',room:'res',v:'chart'},
+ {id:'jyotish',n:'Jyotish',g:'you',i:'moon',room:'res',v:'jyotish'},
+ {id:'stellar',n:'Stellar',g:'you',i:'star',room:'res',v:'stellar'},
+ {id:'address',n:'Address',g:'you',i:'pin',room:'pop',v:'compute'},
+ // Path — Pathways to Purpose
+ {id:'practice',n:'Practice',g:'path',i:'leaf',room:'res',v:'cultivation'},
+ {id:'projects',n:'Projects',g:'path',i:'flag',room:'pop',v:'goals'},
+ {id:'decide',n:'Decide',g:'path',i:'fork',room:'res',v:'decide'},
+ {id:'ideas',n:'Ideas',g:'path',i:'bulb',room:'res',v:'ideas'},
+ // Network — people and nodes
+ {id:'network',n:'Network',g:'network',i:'nodes',room:'res',v:'network'},
+ {id:'experiments',n:'Experiments',g:'network',i:'flask',room:'res',v:'experiments'},
+ {id:'library',n:'Library',g:'network',i:'shelf',room:'res',v:'library'},
+ // Build — make things
+ {id:'computer',n:'Computer',g:'build',i:'terminal',room:'computer'},
+ {id:'synthia',n:'Synthia',g:'build',i:'desk',room:'synthia'},
+ {id:'studio',n:'Studio',g:'build',i:'puzzle',room:'studio'},
+ {id:'apps',n:'Apps',g:'build',i:'grid',room:'res',v:'apps'},
+ // Engine
+ {id:'swarm',n:'Swarm',g:'engine',i:'swarm',room:'swarm'},
+ {id:'r65',n:'Primitives',g:'engine',i:'atom',room:'r65'},
+ // System
+ {id:'settings',n:'Settings',g:'system',i:'gear',room:'res',v:'settings'},
+ {id:'data',n:'My Data',g:'system',i:'lock',room:'pop',v:'data'},
+];
+// Earlier versions stay reachable in one folder.
+const FOLDER={id:'classic',n:'Classic',g:'system',apps:[
+ {id:'c-home',n:'POP Home',g:'system',i:'home',room:'pop',v:'home'},
+ {id:'c-vault',n:'MyLife Vault',g:'system',i:'book',room:'pop',v:'vault'},
+ {id:'c-decide',n:'Pocket Sage',g:'system',i:'scale',room:'pop',v:'decide'},
+ {id:'c-coach',n:'Sage Coach',g:'system',i:'chat',room:'pop',v:'coach'},
+ {id:'c-swarmtab',n:'Swarm Tab',g:'system',i:'swarm',room:'pop',v:'swarm'},
+]};
+const GROUPS=[['companion','Companion'],['you','You'],['path','Path'],['network','Network'],['build','Build'],['engine','Engine'],['system','System']];
+const DOCK=['companion','design','network','computer'];
+const $=id=>document.getElementById(id);
+function icon(app){return `<div class="icon" style="--c:var(--${app.g})"><svg viewBox="0 0 24 24">${G[app.i]}</svg></div>`;}
+function tile(app){const b=document.createElement('button');b.className='app';b.innerHTML=icon(app)+`<span>${app.n}</span>`;b.onclick=()=>open(app);return b;}
+function folderTile(f){const b=document.createElement('button');b.className='app folder';
+ b.innerHTML=`<div class="icon">${f.apps.slice(0,4).map(a=>`<i style="background:var(--${a.i==='book'?'companion':a.i==='scale'?'path':a.i==='swarm'?'engine':'you'})"></i>`).join('')}</div><span>${f.n}</span>`;
+ b.onclick=()=>{$('sheetTitle').textContent=f.n;const g=$('sheetGrid');g.innerHTML='';f.apps.forEach(a=>g.append(tile(a)));$('sheet').classList.add('open');};return b;}
+// Home screen: Resonance Network, your home, Agentic Reality, and the Grove (everything else).
+const HOME=[
+ {id:'network',n:'Resonance Network',g:'network',i:'nodes',room:'res',v:'network'},
+ {id:'myhome',n:'My Home',g:'companion',i:'home',room:'res',v:'life'},
+];
+const AR={n:'Agentic Reality',g:'engine',i:'swarm'};
+const GROVE={id:'grove',n:'Grove',g:'path',apps:[...A.filter(a=>a.id!=='network'),...FOLDER.apps]};
+{const grid=document.createElement('div');grid.className='grid';grid.style.gridTemplateColumns='repeat(2,1fr)';grid.style.gap='22px';
+ HOME.forEach(a=>grid.append(tile(a)));
+ const ar=document.createElement('button');ar.className='app';ar.style.opacity='.55';ar.innerHTML=icon(AR)+'<span>Agentic Reality<br><small>not built yet</small></span>';ar.disabled=true;grid.append(ar);
+ const gv=document.createElement('button');gv.className='app';gv.innerHTML=icon({g:'path',i:'grid'})+'<span>Grove</span>';
+ gv.onclick=()=>{$('sheetTitle').textContent='Grove';const g=$('sheetGrid');g.innerHTML='';GROVE.apps.forEach(a=>g.append(tile(a)));$('sheet').classList.add('open');};
+ grid.append(gv);$('groups').append(grid);}
+$('dock').style.display='none';
+$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').classList.remove('open');};
+
+// Windows: one live frame per room, kept alive so apps resume where you left them.
+const frames={},opened=[];let current=null;
+function prepare(room,frame){const r=R[room];if(!r.hide)return;try{const d=frame.contentDocument;if(!d.getElementById('am-os')){const s=d.createElement('style');s.id='am-os';s.textContent=r.hide;d.head.append(s);}}catch{}}
+function open(app){
+ $('sheet').classList.remove('open');$('switcher').classList.remove('open');
+ const r=R[app.room];let f=frames[app.room];
+ $('appTitle').innerHTML=`<span style="display:inline-flex;align-items:center;gap:8px"><span class="mini" style="--c:var(--${app.g})"><svg viewBox="0 0 24 24">${G[app.i]}</svg></span>${app.n}</span>`;
+ const go=()=>{prepare(app.room,f);if(app.v&&r.go){try{r.go(f.contentWindow,app.v);}catch{}}$('loading').hidden=true;};
+ Object.values(frames).forEach(x=>x.classList.remove('show'));
+ if(!f){f=document.createElement('iframe');f.title=app.n;f.src=r.src;frames[app.room]=f;$('loading').hidden=false;$('stage').append(f);
+  f.addEventListener('load',()=>{prepare(app.room,f);setTimeout(()=>{const a=current;if(a&&a.room===app.room)go();},app.room==='res'?600:50);});}
+ else go();
+ f.classList.add('show');current=app;
+ const k=opened.findIndex(o=>o.id===app.id);if(k>=0)opened.splice(k,1);opened.unshift(app);
+ $('window').classList.add('open');history.pushState({app:app.id},'',`#${app.id}`);
+}
+function home(){$('window').classList.remove('open');current=null;}
+$('back').onclick=()=>history.back();$('homebar').onclick=()=>{home();history.pushState({},'','#');};
+addEventListener('popstate',e=>{const id=(location.hash||'').slice(1);const app=[...A,...FOLDER.apps].find(a=>a.id===id);if(app&&(!current||current.id!==id))open(app);else if(!app)home();});
+$('recent').onclick=()=>{const l=$('switchList');l.innerHTML='';
+ if(!opened.length)l.innerHTML='<div class="empty">No open apps</div>';
+ opened.forEach(a=>{const row=document.createElement('div');row.className='row';row.innerHTML=icon(a)+`<b>${a.n}</b><small>${a.g}</small>`;row.onclick=()=>open(a);l.append(row);});
+ $('switcher').classList.add('open');};
+$('switcher').onclick=e=>{if(e.target.id==='switcher')$('switcher').classList.remove('open');};
+
+// Status bar: clock and which parts of AutoMind are running.
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});};tick();setInterval(tick,15000);
+async function parts(){try{const r=await fetch('/api/automind/parts');const {parts:p}=await r.json();
+ $('parts').innerHTML=Object.entries(p).map(([k,v])=>`<span class="dot ${v?'on':''}" title="${k}: ${v?'running':'not running'}"></span>`).join('');}catch{}}
+parts();setInterval(parts,20000);
+const h=new Date().getHours();$('hello').textContent=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+// Open a deep link like /#design directly.
+const start=(location.hash||'').slice(1);const startApp=[...A,...FOLDER.apps].find(a=>a.id===start);if(startApp){history.replaceState({},'','#');open(startApp);}
+if('serviceWorker' in navigator){}  // no offline cache: every app talks to its live part
+</script>
+</body>
+</html>
