@@ -70,7 +70,7 @@ async function startParts() {
     env: {...env, RESONANCE_DATA_ROOT: resolve(dataRoot, 'resonance'), RESONANCE_DB: resolve(dataRoot, 'resonance/resonance.db'),
       RESONANCE_MODEL_ROOT: resolve(dataRoot, 'resonance/models'), RESONANCE_SEARCH_ROOT: resolve(dataRoot, 'resonance/searches'),
       RESONANCE_STELLAR_ROOT: resolve(dataRoot, 'resonance/stellar-lab'), HF_HOME: resolve(dataRoot, 'resonance/huggingface'),
-      RESONANCE_MODEL_AUTO_DOWNLOAD: env.RESONANCE_MODEL_AUTO_DOWNLOAD ?? '0'},
+      RESONANCE_MODEL_AUTO_DOWNLOAD: env.RESONANCE_MODEL_AUTO_DOWNLOAD ?? '1'},
   });
   const computerDir = resolve(root, 'vendor/computer-bridge');
   const computerEnv = {...env, COMPUTER_DATA_DIR: resolve(dataRoot, 'computer'), COMPUTER_PUBLIC_URL: `${publicUrl}/rooms/computer`,
