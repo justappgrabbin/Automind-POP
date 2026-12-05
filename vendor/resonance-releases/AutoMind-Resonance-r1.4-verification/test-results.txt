@@ -1,0 +1,32 @@
+Resonance Network r1.4 release checks
+UTC 2026-11-29 21:43:42
+
+$ python3 -m unittest discover -s tests -v
+test_inconclusive_repeats_layer_and_dose (test_cultivation.CultivationIntegrationTests.test_inconclusive_repeats_layer_and_dose) ... ok
+test_outcomes_drive_next_practice_without_self_observation (test_cultivation.CultivationIntegrationTests.test_outcomes_drive_next_practice_without_self_observation) ... ok
+test_daily_checkin_upsert_and_cultivation_evidence (test_knowledge.KnowledgeIntegrationTests.test_daily_checkin_upsert_and_cultivation_evidence) ... ok
+test_real_local_pods_members_and_messages_without_demo_data (test_knowledge.KnowledgeIntegrationTests.test_real_local_pods_members_and_messages_without_demo_data) ... ok
+test_complete_optional_coaching_workflows_and_resident_records (test_r14_capabilities.R14CapabilityTests.test_complete_optional_coaching_workflows_and_resident_records) ... ok
+test_human_design_structure_bodygraph_relationship_and_transit (test_r14_capabilities.R14CapabilityTests.test_human_design_structure_bodygraph_relationship_and_transit) ... ok
+test_jyotish_is_independent_sidereal_calculation (test_r14_capabilities.R14CapabilityTests.test_jyotish_is_independent_sidereal_calculation) ... ok
+test_knowledge_ingestion_and_exact_quote_retrieval (test_r14_capabilities.R14CapabilityTests.test_knowledge_ingestion_and_exact_quote_retrieval) ... ok
+test_native_decision_workflow_with_controlled_language_provider (test_r14_capabilities.R14CapabilityTests.test_native_decision_workflow_with_controlled_language_provider) ... ok
+test_offline_decision_workflow_is_explicitly_not_model_generated (test_r14_capabilities.R14CapabilityTests.test_offline_decision_workflow_is_explicitly_not_model_generated) ... ok
+test_open_prediction_is_sealed_without_mutating_original (test_r14_capabilities.R14CapabilityTests.test_open_prediction_is_sealed_without_mutating_original) ... ok
+test_personal_profile_and_endeavors_persist (test_r14_capabilities.R14CapabilityTests.test_personal_profile_and_endeavors_persist) ... ok
+test_chart_creation_generates_no_behavioral_prediction (test_resonance.ResonanceTests.test_chart_creation_generates_no_behavioral_prediction) ... ok
+test_full_chart_and_design_offset (test_resonance.ResonanceTests.test_full_chart_and_design_offset) ... ok
+test_network_retains_shared_gate_detail (test_resonance.ResonanceTests.test_network_retains_shared_gate_detail) ... ok
+test_prediction_is_immutable (test_resonance.ResonanceTests.test_prediction_is_immutable) ... ok
+test_supported_contradicted_and_inconclusive (test_resonance.ResonanceTests.test_supported_contradicted_and_inconclusive) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 7.113s
+
+OK
+
+$ node --check src/main.js
+PASS: src/main.js syntax
+
+$ python3 -m compileall -q automind/resonance tests
+PASS: Python compilation

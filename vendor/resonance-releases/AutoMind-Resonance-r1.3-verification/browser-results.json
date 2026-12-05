@@ -1,0 +1,167 @@
+{
+  "version": "r1.3",
+  "checks": [
+    {
+      "check": "r1.3 opens with the preserved empty network",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Resident dialog open and close controls work",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Existing model and five-source panels open",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Local model catalog reports uninstalled weights honestly; no download was started",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All five in-container license dialogs open with content and close",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Source consent grant/revoke works; external refresh was not executed",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Adaptive search honestly stays disabled while the local coder is unavailable",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "First resident calculation prerecords four immutable predictions",
+      "result": "pass",
+      "detail": "90c4b228d6ac40449836a4e140aca29b"
+    },
+    {
+      "check": "Daily view starts with real empty log and pod states",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All fifteen tag controls toggle; clarity and growth remain selected",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Check-in saves scores, note, and selected tags to real history",
+      "result": "pass",
+      "detail": "ec4fa71bf69a427ba9a8b657fc7b1b01"
+    },
+    {
+      "check": "Same-date save updates without duplication and history Edit restores the record",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Pod creation stores one creator, zero messages, and no demo metrics",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Second resident is created additively",
+      "result": "pass",
+      "detail": "112aca6da8c94a1a888e58942f2ecd45"
+    },
+    {
+      "check": "Nonmember post is rejected with 403; joining enables the composer",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Joined resident stores a message; real author and message count render",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Switching residents preserves the shared local pod record",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Opted-out cultivation review still creates no practice",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Daily note becomes exact-verified evidence in the prerecorded cultivation prediction",
+      "result": "pass",
+      "detail": "f28af55ed07e4cf3a8d485ad690b2016"
+    },
+    {
+      "check": "Open cultivation prediction is not duplicated by another review",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Supported human observation advances to Layer 3 dose 3 without self-observation",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Contradicted human observation retains Layer 3 and reduces dose to 2",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Opt-out and re-enable preserve the open immutable practice",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Experiments view and all-resident filter remain functional",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Unfinished idea intake still adds a prediction-first experience",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Two-resident network inspection remains functional",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "375px daily history, tags, and pod controls have no horizontal overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Phone check-in saves a second real date without layout overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Mobile cultivation opens and closes without recording an outcome",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Every mobile navigation destination renders without page overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Zero console, page, and failed-request errors throughout the complete pass",
+      "result": "pass",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "check_count": 31,
+  "external_operations_not_executed": [
+    "model weight install/uninstall",
+    "external source refresh",
+    "legacy Lastapp service calls"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+ "63-4": {
+  "name": "Logic",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of mental ease mixed with doubt"
+ },
+ "17-62": {
+  "name": "Acceptance",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of an organisational being"
+ },
+ "31-7": {
+  "name": "The Alpha",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of leadership, for good or bad"
+ },
+ "15-5": {
+  "name": "Rhythm",
+  "circuit": "Collective",
+  "type": "Generated",
+  "keynote": "A design of being in the flow"
+ },
+ "9-52": {
+  "name": "Concentration",
+  "circuit": "Collective",
+  "type": "Generated",
+  "keynote": "A design of determination, focus"
+ },
+ "18-58": {
+  "name": "Judgement",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of insatiability"
+ },
+ "16-48": {
+  "name": "The Wavelength",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of talent"
+ },
+ "64-47": {
+  "name": "Abstraction",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of mental activity and clarity"
+ },
+ "11-56": {
+  "name": "Curiosity",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of a searcher"
+ },
+ "35-36": {
+  "name": "Transitoriness",
+  "circuit": "Collective",
+  "type": "Manifested",
+  "keynote": "A design of being a \u201cJack of all Trades\u201d"
+ },
+ "30-41": {
+  "name": "Recognition",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of focused energy"
+ },
+ "42-53": {
+  "name": "Maturation",
+  "circuit": "Collective",
+  "type": "Generated",
+  "keynote": "A design of balanced development, cyclic"
+ },
+ "46-29": {
+  "name": "Discovery",
+  "circuit": "Collective",
+  "type": "Generated",
+  "keynote": "A design of succeeding where others fail"
+ },
+ "33-13": {
+  "name": "The Prodigal",
+  "circuit": "Collective",
+  "type": "Projected",
+  "keynote": "A design of a witness"
+ },
+ "32-54": {
+  "name": "Transformation",
+  "circuit": "Communal",
+  "type": null,
+  "keynote": "A design of being driven (Ambition)"
+ },
+ "26-44": {
+  "name": "Surrender",
+  "circuit": "Communal",
+  "type": null,
+  "keynote": "A design of a transmitter"
+ },
+ "21-45": {
+  "name": "Money",
+  "circuit": "Communal",
+  "type": null,
+  "keynote": "A design of the materialist"
+ },
+ "40-37": {
+  "name": "Community",
+  "circuit": "Communal",
+  "type": null,
+  "keynote": "A design of being a part seeking a whole"
+ },
+ "49-19": {
+  "name": "Synthesis",
+  "circuit": "Communal",
+  "type": null,
+  "keynote": "A design of sensitivity"
+ },
+ "59-6": {
+  "name": "Mating",
+  "circuit": "Communal",
+  "type": "Generated",
+  "keynote": "A design focused on reproduction (intimacy)"
+ },
+ "27-50": {
+  "name": "Preservation",
+  "circuit": "Communal",
+  "type": "Generated",
+  "keynote": "A design of custodianship (caring)"
+ },
+ "61-24": {
+  "name": "Awareness",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of a thinker"
+ },
+ "43-23": {
+  "name": "Structuring",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of individuality"
+ },
+ "8-1": {
+  "name": "Inspiration",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of a creative role model"
+ },
+ "2-14": {
+  "name": "The Beat",
+  "circuit": "Individualistic",
+  "type": null,
+  "keynote": "A design of being keeper of the keys"
+ },
+ "3-60": {
+  "name": "Mutation",
+  "circuit": "Individualistic",
+  "type": "Generated",
+  "keynote": "A design of energy which fluctuates and initiates"
+ },
+ "28-38": {
+  "name": "Struggle",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of stubbornness"
+ },
+ "55-39": {
+  "name": "Emoting",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of moodiness"
+ },
+ "20-57": {
+  "name": "The Brain Wave",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of penetrating awareness"
+ },
+ "12-22": {
+  "name": "Openness",
+  "circuit": "Individualistic",
+  "type": "Manifested",
+  "keynote": "A design of a social being"
+ },
+ "10-34": {
+  "name": "Exploration",
+  "circuit": "Individualistic",
+  "type": null,
+  "keynote": "A design of following one\u2019s convictions"
+ },
+ "25-51": {
+  "name": "Initiation",
+  "circuit": "Individualistic",
+  "type": "Projected",
+  "keynote": "A design of needing to be first"
+ },
+ "20-10": {
+  "name": "Awakening",
+  "circuit": "Self-survival",
+  "type": "Projected",
+  "keynote": null
+ },
+ "34-57": {
+  "name": "Power",
+  "circuit": "Integration",
+  "type": "Generated",
+  "keynote": null
+ },
+ "34-20": {
+  "name": "Charisma",
+  "circuit": "Integration",
+  "type": "Manifesting Generated",
+  "keynote": null
+ },
+ "57-10": {
+  "name": "Perfected Form",
+  "circuit": "Integration",
+  "type": "Projected",
+  "keynote": null
+ }
+}

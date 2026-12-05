@@ -1,0 +1,14 @@
+{
+  "model_id": "coder-qwen-0.5b",
+  "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "task": "coder",
+  "provider": "local-qwen",
+  "device": "cpu",
+  "prompt": "Write a Python function add(a, b) that returns their sum, with a one-line docstring.",
+  "output": "```python\ndef add(a, b):\n    \"\"\"\n    Add two numbers a and b.\n\n    Parameters:\n    a (int): The first number.\n    b (int): The second number.\n\n    Returns:\n    int: The sum of a and b.\n    \"\"\"\n    return a + b\n```",
+  "elapsed_seconds": 14.397,
+  "input_tokens": 50,
+  "output_tokens": 63,
+  "boundary": "Real local inference exercise only; generated code was not executed and no solution-quality claim is made.",
+  "wall_seconds_including_load": 16.599
+}

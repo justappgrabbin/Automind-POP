@@ -190,3 +190,16 @@ Synthia Living Swarm share a browser entry point. The Swarm runs its original
 browser runtime, and the Computer dispatches its existing address, perspective,
 and position methods. The Linux Compose service binds its published port to
 loopback and stores mission state in a named volume.
+
+## 2026-12-05 — One-app assembly
+
+All supplied parts now run as one AutoMind application on port 8787 (`npm start`): POP workspace,
+Resonance Network r1.6, Computer Bridge r1.1 (+ Resonance plan import from the Computer/Resonance assembly),
+Synthia organism (Codex2 checkpoint), Autoassembler, r65 primitives. Earlier releases retained.
+Verified in this environment: every room loads in Chromium at 1280px with no console errors; POP
+address mission runs; Resonance and Synthia `/api/status` resolve to their own parts; Synthia reads
+Resonance residents; Computer API with owner token creates a project; a resident and a project survive a
+full stop/start. Test suites: POP 17/17, Resonance 47/47, Synthia reassembly 35/35, integration 35/35, 3/3, 7/7
+(Synthia's isolated runtime requires the pinned Docker node image, pulled by `npm run setup`).
+Not covered: the private continuation bundle (needs AutoMind-POP-Unified and Drive-Update bundles), and
+Docker/compose packaging of the whole app (native start only).

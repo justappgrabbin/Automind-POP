@@ -1,0 +1,14 @@
+{
+  "fixture": "Synthetic verification resident and synthetic choice events; not a human observation or scientific finding.",
+  "automatic": {
+    "notice": "No research design generated: local Qwen output could not be validated (ValueError: Model options do not exactly match the prediction alternatives). No fallback or remote model was used.",
+    "valid_design_count": 0
+  },
+  "resident_idea": {
+    "notice": "No research design generated: local Qwen output could not be validated (ValueError: Model returned an invalid experience). No fallback or remote model was used.",
+    "valid_design_count": 0
+  },
+  "sealed_observation": {},
+  "status": "completed",
+  "wall_seconds": 63.768
+}

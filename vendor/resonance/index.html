@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta name="description" content="AutoMind Resonance Network — predictions, playable experiences, and observed outcomes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b0b0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2300baff' stroke-width='3'/%3E%3Cpath d='M22 45 32 17 42 45M26 36h12' fill='none' stroke='%23f4f1eb' stroke-width='3'/%3E%3C/svg%3E">
+  <title>AutoMind · Resonance Network</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" data-view-target="network" aria-label="Open network">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>AUTOMIND <b>/ RESONANCE</b></span>
+    </button>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <button class="nav-button active" data-view-target="network">Network</button>
+      <button class="nav-button" data-view-target="chart">Human Design</button>
+      <button class="nav-button" data-view-target="jyotish">Jyotish</button>
+      <button class="nav-button" data-view-target="life">MyLife</button>
+      <button class="nav-button" data-view-target="decide">Decide</button>
+      <button class="nav-button" data-view-target="library">Library</button>
+      <button class="nav-button" data-view-target="coach">Coach</button>
+      <button class="nav-button" data-view-target="ideas">Ideas</button>
+      <button class="nav-button" data-view-target="daily">Daily</button>
+      <button class="nav-button" data-view-target="cultivation">Practice</button>
+      <button class="nav-button" data-view-target="experiments">Experiments <span id="experimentCount">0</span></button>
+      <button class="nav-button" data-view-target="stellar">Stellar</button>
+      <button class="nav-button" data-view-target="apps">Apps</button>
+      <button class="nav-button" data-view-target="settings">Settings</button>
+    </nav>
+    <div class="engine-status" id="engineStatus">Connecting</div>
+  </header>
+
+  <main>
+    <section id="networkView" class="view active" aria-labelledby="networkTitle">
+      <div class="section-heading">
+        <div>
+          <p class="index-label">RESIDENT FIELD / LIVE RECORD</p>
+          <h1 id="networkTitle">Understand yourself.<br>Build a life in relation.</h1>
+          <p class="lede">Explore charts, possibilities, endeavors, decisions, knowledge, relationships, and complementary contributions in one resident-owned environment. Research remains optional and keeps its predictions sealed until independent responses are complete.</p>
+        </div>
+        <button class="primary-action" id="addResidentButton">Add resident <span aria-hidden="true">＋</span></button>
+      </div>
+      <div class="network-layout">
+        <div class="network-field" id="networkField">
+          <svg id="networkSvg" viewBox="0 0 900 520" role="img" aria-label="Resident connection network"></svg>
+          <div class="empty-state" id="networkEmpty">
+            <p>No residents yet.</p>
+            <button class="text-action" id="emptyAddButton">Create the first resident record</button>
+          </div>
+        </div>
+        <aside class="resident-inspector" id="residentInspector" aria-live="polite">
+          <p class="index-label">COORDINATE INSPECTOR</p>
+          <h2>Select a resident</h2>
+          <p>Shared gates describe structural overlap in the calculated records. They are not presented as evidence of a relationship.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ideasView" class="view" aria-labelledby="ideasTitle" hidden>
+      <div class="section-heading compact">
+        <div>
+          <p class="index-label">OPEN INQUIRY / IDEA INTAKE</p>
+          <h1 id="ideasTitle">Throw an idea at it.</h1>
+          <p class="lede">You do not need a finished experiment. Bring the unfinished thought; AutoMind develops testable predictions and playable candidates through native adaptive search, with optional local Qwen language and code generation when its weights are ready.</p>
+        </div>
+      </div>
+      <form id="ideaForm" class="idea-composer">
+        <label for="ideaResident">Resident whose calculated record seeds the hypotheses</label>
+        <select id="ideaResident" required></select>
+        <label for="ideaText">What are you curious about?</label>
+        <textarea id="ideaText" rows="6" required minlength="3" placeholder="I wonder whether…"></textarea>
+        <div class="composer-footer">
+          <div><p id="ideaMode">Checking engine configuration…</p><button class="text-action" id="treeSearchButton" type="button">Run adaptive tree search</button></div>
+          <button class="primary-action" id="generateButton" type="submit">Generate experiments <span aria-hidden="true">→</span></button>
+        </div>
+        <section id="searchResult" class="search-result" aria-live="polite" aria-labelledby="searchResultTitle" hidden></section>
+      </form>
+      <details class="model-panel" id="modelPanel">
+        <summary>Local models</summary>
+        <p>Tiny Qwen models run on this device. One model per task can be enabled. Install now downloads the official weights on demand from the linked Qwen page; uninstall removes only those local weights. No OpenAI key is required. The complete English readers remain available whether or not a download succeeds.</p>
+        <div id="modelList" aria-live="polite"></div>
+      </details>
+      <details class="model-panel" id="resourcePanel">
+        <summary>Development resource inventory</summary>
+        <p>Seven additional repositories remain visible with their own roles and limits. Inspection is not represented as integration, execution, or resident usability.</p>
+        <div id="developmentResources" class="resource-inventory" aria-live="polite"></div>
+      </details>
+      <details class="model-panel" id="sourcePanel">
+        <summary>Bundled sources & permissions</summary>
+        <p>All six integrated GitHub repositories and their notices are inside the Linux container; uploaded originals are bundled separately. External refresh is denied until you enable it per source. Refreshes write only to container data; bundled originals never change.</p>
+        <div id="sourceList" aria-live="polite"></div>
+      </details>
+      <div class="ledger-heading">
+        <h2>Prediction ledger</h2><span id="predictionCount">0 records</span>
+      </div>
+      <div id="predictionLedger" class="prediction-ledger"></div>
+    </section>
+
+    <section id="dailyView" class="view" aria-labelledby="dailyTitle" hidden>
+      <div class="section-heading compact">
+        <div>
+          <p class="index-label">DAILY RECORD / RESIDENT OBSERVATIONS</p>
+          <h1 id="dailyTitle">A day becomes evidence.</h1>
+          <p class="lede">Check in without outsourcing the observation. Your note stays attached to its date and can become exact-verifiable evidence for the next cultivation review. Nothing here is scored as scientific validation.</p>
+        </div>
+      </div>
+      <div class="cultivation-selector">
+        <label for="dailyResident">Resident recording this day</label>
+        <select id="dailyResident"></select>
+      </div>
+      <div id="dailyEmpty" class="empty-inline" hidden>
+        <p>Add a resident before recording a daily check-in.</p>
+        <button class="text-action" id="dailyAddButton" type="button">Add resident</button>
+      </div>
+      <div id="dailyContent" hidden>
+        <div class="checkin-layout">
+          <form id="dailyLogForm" class="checkin-form">
+            <div class="daily-form-heading">
+              <div><p class="index-label">ONE RECORD PER RESIDENT / DATE</p><h2>How was today?</h2></div>
+              <span id="dailySaveState" class="status">New record</span>
+            </div>
+            <label for="dailyLogDate">Check-in date</label>
+            <input id="dailyLogDate" name="log_date" type="date" required>
+            <div class="score-control">
+              <div class="score-label"><label for="resonanceScore">Resonance</label><output id="resonanceScoreValue" for="resonanceScore">2 / 4</output></div>
+              <input id="resonanceScore" name="resonance_score" type="range" min="0" max="4" step="1" value="2">
+              <div class="range-scale" aria-hidden="true"><span>0 · absent</span><span>4 · strong</span></div>
+            </div>
+            <div class="score-control">
+              <div class="score-label"><label for="moodScore">Mood</label><output id="moodScoreValue" for="moodScore">2 / 4</output></div>
+              <input id="moodScore" name="mood_score" type="range" min="0" max="4" step="1" value="2">
+              <div class="range-scale" aria-hidden="true"><span>0 · low</span><span>4 · high</span></div>
+            </div>
+            <label for="dailyNote">Reflection <span class="optional-label">optional</span></label>
+            <textarea id="dailyNote" name="note" rows="5" maxlength="5000" placeholder="What actually happened? Specific observations can be verified later."></textarea>
+            <fieldset class="daily-tags">
+              <legend>Tags <span class="optional-label">up to 15</span></legend>
+              <div id="dailyTagList" class="tag-list"></div>
+            </fieldset>
+            <p class="form-note">Saving the same resident and date updates that check-in while preserving its original ID and creation time. Data remains in local SQLite; no old external app service is called.</p>
+            <button class="primary-action full" id="saveDailyLogButton" type="submit">Save daily check-in</button>
+          </form>
+          <section class="daily-history" aria-labelledby="dailyHistoryTitle">
+            <div class="daily-section-heading"><div><p class="index-label">ACTUAL LOCAL RECORDS</p><h2 id="dailyHistoryTitle">Check-in history</h2></div><span id="dailyLogCount">0 records</span></div>
+            <div id="dailyLogHistory" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <section class="pods-section" aria-labelledby="podsTitle">
+          <div class="daily-section-heading pods-heading">
+            <div><p class="index-label">RESONANCE NETWORK / LOCAL PODS</p><h2 id="podsTitle">Small rooms, real messages.</h2><p>Pods use actual local members and stored messages. There is no automatic matching, imported demo conversation, or fabricated sync rate.</p></div>
+            <button class="play-button" id="togglePodComposer" type="button" aria-expanded="false" aria-controls="podComposer">Create a pod</button>
+          </div>
+          <form id="podComposer" class="pod-composer" hidden>
+            <div class="form-grid">
+              <div><label for="podName">Pod name</label><input id="podName" name="name" required maxlength="120" autocomplete="off" placeholder="Name this room"></div>
+              <div><label for="podTheme">Resonance theme</label><input id="podTheme" name="resonance_theme" required maxlength="200" autocomplete="off" placeholder="What brings this pod together?"></div>
+            </div>
+            <label for="podDescription">Description</label>
+            <textarea id="podDescription" name="description" required maxlength="2000" rows="3" placeholder="What will members do here?"></textarea>
+            <label for="podGuidance">Guidance <span class="optional-label">optional</span></label>
+            <textarea id="podGuidance" name="guidance" maxlength="2000" rows="3" placeholder="A clear agreement for participation"></textarea>
+            <div class="pod-form-footer"><p class="form-note">You join automatically as the first member. Other residents must join before posting.</p><button class="primary-action" id="createPodButton" type="submit">Create local pod</button></div>
+          </form>
+          <div class="pods-layout">
+            <div id="podList" class="pod-list" aria-live="polite"></div>
+            <section id="podConversation" class="pod-conversation" aria-labelledby="podConversationTitle" hidden>
+              <div id="podConversationMeta"></div>
+              <div id="podMessages" class="pod-messages" aria-live="polite"></div>
+              <form id="podMessageForm" class="pod-message-form">
+                <label for="podMessage">Message as <span id="podMessageResident"></span></label>
+                <textarea id="podMessage" name="message" rows="3" required minlength="1" maxlength="4000" placeholder="Write a real message to this pod"></textarea>
+                <button class="primary-action full" id="sendPodMessageButton" type="submit">Store message</button>
+              </form>
+              <p id="podJoinPrompt" class="form-note" hidden>Join this pod before sending a message.</p>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="chartView" class="view" aria-labelledby="chartTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">HUMAN DESIGN / STRUCTURE + TIME</p><h1 id="chartTitle">The whole chart,<br>not a coordinate shortcut.</h1><p class="lede">Explore activations, centers, channels, definition, authority, profile, relationship composites, and transits. Every coordinate retains its own dimension; no parity or behavioral shortcut is used.</p></div></div>
+      <div class="workspace-selector"><label for="chartResident">Resident chart</label><select id="chartResident"></select></div>
+      <section class="reader-panel" aria-labelledby="hdReaderTitle"><p class="index-label">ENGLISH READER / STRUCTURED ENGINE CONTEXT</p><h2 id="hdReaderTitle">A complete reading, not an open placeholder.</h2><p id="hdReading">Add a resident to receive a complete English structural reading.</p><p id="hdReadingMeta" class="form-note">The deterministic reader always works. Tiny local Qwen can rewrite it in narrative English without calculating the chart.</p><button id="hdReadingButton" class="text-action" type="button" disabled>Generate English narrative with local Qwen</button></section>
+      <div id="humanDesignContent" class="chart-workspace">
+        <div><div id="bodygraph" class="bodygraph" aria-label="Calculated BodyGraph"></div><div id="chartSummary" class="metric-strip"></div><p id="chartCalculationBoundary" class="form-note"></p></div>
+        <div><div class="subsection-heading"><h2>Stellar coordinate activations</h2><span>Zodiac positions · separate gate mapping</span></div><p class="form-note">These are the original Resonance / Stellar Proximology coordinates, not the native pyhd activation table. The 360° coordinate is zodiac longitude; gate and hexagram fields are mappings over it, not another 360° wheel.</p><div id="activationTable" class="data-table-wrap"></div></div>
+      </div>
+      <section id="nativeHumanDesign" class="native-hd-workspace" aria-labelledby="nativeHdTitle">
+        <div class="subsection-heading"><div><p class="index-label">HUMAN DESIGN LLM 0.7.1 / NATIVE REPOSITORY</p><h2 id="nativeHdTitle">The complete reading engine, connected.</h2></div><span>MIT · English active layer</span></div>
+        <p id="nativeHdProvenance" class="context-note">The actual Human Design LLM chart, BodyGraph, whole-chart reader, report maps, relationship, timing, uncertainty, and consultation grounding run here. Consultation uses local Qwen only.</p>
+        <div class="native-report-controls"><label for="nativeReportType">Reading</label><select id="nativeReportType"><option value="overview">Whole-chart reading</option><option value="body">Body and energy</option><option value="channels">Channels and abilities</option><option value="wealth">Resources and sustainable work</option><option value="talent">Talents and developed strengths</option><option value="relationship">Relationship patterns</option><option value="mission">Mission and life direction</option><option value="professional">Professional chart facts</option></select><button id="nativeReportButton" class="primary-action" type="button">Read this report</button></div>
+        <div id="nativeReport" class="native-report" aria-live="polite"></div>
+        <details class="model-panel"><summary>Birth-time uncertainty sampling</summary><p class="form-note">Recalculate the native chart across a time range to see exactly which fields change. This does not guess a correct birth time.</p><div class="uncertainty-grid"><label>Minutes before<input id="uncertaintyBefore" type="number" min="0" max="720" value="30"></label><label>Minutes after<input id="uncertaintyAfter" type="number" min="0" max="720" value="30"></label><label>Sample interval<input id="uncertaintyInterval" type="number" min="5" max="120" value="30"></label></div><button id="uncertaintyButton" class="text-action" type="button">Sample this birth-time range</button><div id="uncertaintyResult" class="result-region"></div></details>
+        <details class="model-panel"><summary>Continue a grounded consultation</summary><p class="form-note">The native product package grounds the conversation in your calculated chart. A complete answer requires the enabled local Qwen ideas model. If it is unavailable, you will see the real condition—never a scripted consultation or remote redirection.</p><label for="nativeConsultFocus">Focus</label><select id="nativeConsultFocus"><option value="overview">Whole chart</option><option value="talent">Talent</option><option value="career">Career</option><option value="relationship">Relationships</option><option value="decision">Decision</option><option value="growth">Growth</option></select><label for="nativeConsultQuestion">Your question</label><textarea id="nativeConsultQuestion" rows="4" maxlength="4000" placeholder="What would you like to examine in your actual circumstances?"></textarea><button id="nativeConsultButton" class="primary-action full" type="button">Ask local Qwen with native chart grounding</button><div id="nativeConsultResult" class="native-consult-result" aria-live="polite"></div><div id="nativeConsultHistory" class="native-consult-history"></div></details>
+      </section>
+      <section class="address-workspace" aria-labelledby="addressTitle">
+        <div class="subsection-heading"><div><p class="index-label">STELLAR PROXIMOLOGY / DEPENDENT ADDRESS</p><h2 id="addressTitle">Thirteen fields. Five linked perspectives.</h2></div><span>No collapsed sums or parity</span></div>
+        <div id="perspectiveViews" class="perspective-grid"></div>
+        <details class="model-panel" open><summary>Canonical addresses for every activation</summary><p id="addressBoundary" class="form-note"></p><div id="canonicalAddresses" class="data-table-wrap"></div></details>
+      </section>
+      <div class="split-workflow">
+        <section><p class="index-label">RELATIONSHIP COMPOSITE</p><h2>Two charts, one structural field.</h2><label for="relationshipOther">Compare with</label><select id="relationshipOther"></select><button class="primary-action full" id="compareChartsButton" type="button">Calculate relationship</button><div id="relationshipResult" class="result-region"></div></section>
+        <section><p class="index-label">TRANSIT OVERLAY</p><h2>Coordinates at a chosen time.</h2><label for="transitDatetime">Local chart time</label><input id="transitDatetime" type="datetime-local"><button class="primary-action full" id="calculateTransitButton" type="button">Calculate transit</button><div id="transitResult" class="result-region"></div></section>
+      </div>
+    </section>
+
+    <section id="jyotishView" class="view" aria-labelledby="jyotishTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">JYOTISH / SIDEREAL + VIMSHOTTARI</p><h1 id="jyotishTitle">A distinct Vedic<br>calculation environment.</h1><p class="lede">Lahiri sidereal positions, whole-sign houses, nakshatras and padas, navamsha, life-domain mappings, and Vimshottari periods. Bazi remains a separate system.</p></div></div>
+      <div class="workspace-selector"><label for="jyotishResident">Resident chart</label><select id="jyotishResident"></select></div>
+      <section class="reader-panel" aria-labelledby="jyotishReaderTitle"><p class="index-label">ENGLISH READER / VEDIC ENGINE CONTEXT</p><h2 id="jyotishReaderTitle">Read the cycles and life domains in context.</h2><p id="jyotishReading">Add a resident to receive a complete English Jyotish reading.</p><p id="jyotishReadingMeta" class="form-note">The deterministic reader always works. Tiny local Qwen can rewrite it in narrative English without calculating positions or periods.</p><button id="jyotishReadingButton" class="text-action" type="button" disabled>Generate English narrative with local Qwen</button></section>
+      <div id="jyotishSummary" class="metric-strip"></div>
+      <div class="chart-workspace"><div><div class="subsection-heading"><h2>Grahas and navamsha</h2><span>Sidereal / Lahiri</span></div><div id="jyotishPositions" class="data-table-wrap"></div></div><div><div class="subsection-heading"><h2>Life-domain houses</h2><span>Whole sign</span></div><div id="jyotishHouses" class="life-house-list"></div></div></div>
+      <div class="subsection-heading"><h2>Vimshottari mahadashas</h2><span>Traditional calendrical sequence</span></div><div id="dashaTimeline" class="dasha-timeline"></div>
+    </section>
+
+    <section id="lifeView" class="view" aria-labelledby="lifeTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">MYLIFE VAULT / PERSONAL OPERATING SYSTEM</p><h1 id="lifeTitle">Your life is larger<br>than a practice ladder.</h1><p class="lede">Organize philosophy, aspirations, work, relationships, investment principles, skills, availability, and long-term plans. These are your records—not rules imposed on you.</p></div></div>
+      <div class="workspace-selector"><label for="lifeResident">Resident workspace</label><select id="lifeResident"></select></div>
+      <p class="context-note"><strong>How to use this workspace:</strong> describe your direction in English, name the skills you offer and the help you want, and turn possibilities into endeavors you control. Every native template now includes an English guide while its original source text remains preserved.</p>
+      <form id="lifeProfileForm" class="life-profile-form">
+        <div class="life-field-grid">
+          <div><label for="lifeCurrentState">Current state</label><input id="lifeCurrentState" name="current_state" placeholder="How things are now"></div>
+          <div><label for="lifeDream">Aspiration</label><textarea id="lifeDream" name="dream" rows="3"></textarea></div>
+          <div><label for="lifeChallenge">Current challenge</label><textarea id="lifeChallenge" name="challenge" rows="3"></textarea></div>
+          <div><label for="lifePhilosophy">Philosophy and why</label><textarea id="lifePhilosophy" name="philosophy" rows="4"></textarea></div>
+          <div><label for="lifeIdentity">Identity in your own words</label><textarea id="lifeIdentity" name="identity" rows="3"></textarea></div>
+          <div><label for="lifeStrengths">Strengths and skills you offer</label><textarea id="lifeStrengths" name="skills" rows="3" placeholder="Separate skills with commas"></textarea></div>
+          <div><label for="lifeNeeds">Support or complementary needs</label><textarea id="lifeNeeds" name="needs" rows="3" placeholder="Separate needs with commas"></textarea></div>
+          <div><label for="lifeAvailability">Availability</label><textarea id="lifeAvailability" name="availability" rows="2"></textarea></div>
+          <div><label for="lifeCareer">Career direction and work preferences</label><textarea id="lifeCareer" name="career" rows="4"></textarea></div>
+          <div><label for="lifeBurnout">Burnout signals and recovery</label><textarea id="lifeBurnout" name="burnout" rows="3"></textarea></div>
+          <div><label for="lifeRelationships">Relationship principles and protocols</label><textarea id="lifeRelationships" name="relationships" rows="4"></textarea></div>
+          <div><label for="lifeInvestment">Investment principles and risk rules</label><textarea id="lifeInvestment" name="investment_principles" rows="4"></textarea></div>
+          <div><label for="lifeQuarter">Quarter goals</label><textarea id="lifeQuarter" name="quarter_goals" rows="3"></textarea></div>
+          <div><label for="lifeRoadmap">Long-term roadmap</label><textarea id="lifeRoadmap" name="roadmap" rows="4"></textarea></div>
+        </div>
+        <button class="primary-action" id="saveLifeProfileButton" type="submit">Save personal workspace</button>
+      </form>
+      <div class="endeavor-layout">
+        <form id="endeavorForm" class="endeavor-form"><p class="index-label">ENDEAVORS / REAL RECORDS</p><h2>Pursue something that matters.</h2><label for="endeavorTitle">Endeavor</label><input id="endeavorTitle" name="title" required maxlength="200"><label for="endeavorDomain">Domain</label><select id="endeavorDomain" name="domain"><option>project</option><option>career</option><option>relationship</option><option>learning</option><option>contribution</option><option>health practice</option></select><label for="endeavorPurpose">Purpose</label><textarea id="endeavorPurpose" name="purpose" rows="3"></textarea><label for="endeavorNext">Next action</label><textarea id="endeavorNext" name="next_action" rows="2"></textarea><label for="endeavorMilestone">Milestone</label><input id="endeavorMilestone" name="milestone"><label for="endeavorReview">Review date</label><input id="endeavorReview" name="review_date" type="date"><button class="primary-action full" type="submit">Create endeavor</button></form>
+        <div><div class="subsection-heading"><h2>Active and possible paths</h2><span id="endeavorCount">0 records</span></div><div id="endeavorList" class="record-list"></div></div>
+      </div>
+      <section class="assistance-panel" aria-labelledby="assistanceTitle">
+        <p class="index-label">PRACTICAL AUTOMIND / RESIDENT-CHOSEN DIRECTION</p><h2 id="assistanceTitle">Turn your actual context into a workable next step.</h2>
+        <p class="form-note">This assembles MyLife, endeavors, daily observations, exact library quotes, and Evidence Memory into a native planning aid. It does not claim a model ran or that you completed anything.</p>
+        <button class="primary-action" id="buildAssistanceButton" type="button">Build practical assistance</button>
+        <button class="primary-action" id="exportAssistanceButton" type="button" hidden>Download Computer plan draft</button>
+        <div id="assistanceResult" class="assistance-result" aria-live="polite"></div>
+      </section>
+      <details class="model-panel"><summary>Open MyLife native templates</summary><p>Complete optional source templates are available here. They are resources, not universal rules.</p><div id="mylifeTemplates" class="template-list"></div></details>
+    </section>
+
+    <section id="decideView" class="view" aria-labelledby="decideTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">DECISION CABINET / NATIVE DELIBERATION</p><h1 id="decideTitle">Competing arguments.<br>Consequences in view.</h1><p class="lede">The native Cabinet runs its council and decision-map workflows. Tiny local Qwen supplies language only when enabled; complete English decision context is always provided, including when model weights are unavailable.</p></div></div>
+      <div class="workspace-selector"><label for="decideResident">Resident deliberating</label><select id="decideResident"></select></div>
+      <p class="context-note"><strong>How to read a council:</strong> advisors offer competing perspectives, not commands. Compare options, costs, second-order effects, reversibility, and evolution signals. Your decision and later outcome review remain yours.</p>
+      <form id="deliberationForm" class="deliberation-form"><label for="decisionQuestion">Decision</label><textarea id="decisionQuestion" rows="3" required minlength="3" placeholder="What are you actually deciding?"></textarea><label for="decisionBackground">Facts, constraints, hopes, and what you have tried</label><textarea id="decisionBackground" rows="6"></textarea><fieldset><legend>Advisors</legend><div id="advisorList" class="advisor-list"></div></fieldset><button class="primary-action" id="deliberateButton" type="submit">Convene council & map consequences</button></form>
+      <div id="deliberationResult" class="deliberation-result" aria-live="polite"></div>
+      <div class="subsection-heading"><h2>Decision journal</h2><span>Native Cabinet persistence</span></div><div id="decisionJournal" class="record-list"></div>
+    </section>
+
+    <section id="libraryView" class="view" aria-labelledby="libraryTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">KNOWLEDGE / INGEST + EXTRACT + RETRIEVE</p><h1 id="libraryTitle">Bring the material.<br>Keep the source.</h1><p class="lede">Ingest text, Markdown, CSV, JSON, HTML, PDF, or DOCX into persistent local records. Extraction is deterministic; retrieval returns exact source quotes rather than invented answers.</p></div></div>
+      <div class="workspace-selector"><label for="libraryResident">Resident library</label><select id="libraryResident"></select></div>
+      <p class="context-note"><strong>How to use the library:</strong> ingest a source, read its English extractive summary and keywords, then search for exact quoted passages. Retrieval supports your reading; it does not invent an answer or replace the document.</p>
+      <div class="ingest-layout"><form id="knowledgeTextForm"><h2>Ingest a document</h2><label for="knowledgeTitle">Title</label><input id="knowledgeTitle" required maxlength="300"><label for="knowledgeText">Document text</label><textarea id="knowledgeText" rows="9" required></textarea><button class="primary-action full" type="submit">Ingest text</button></form><form id="knowledgeFileForm"><h2>Or upload a file</h2><label for="knowledgeFile">Local document</label><input id="knowledgeFile" type="file" accept=".txt,.md,.csv,.json,.html,.htm,.pdf,.docx" required><p class="form-note">Up to 10 MB. Files are processed by this local application; no external service is called.</p><button class="primary-action full" type="submit">Extract & ingest file</button></form></div>
+      <div class="library-layout"><div><div class="subsection-heading"><h2>Ingested sources</h2><span id="documentCount">0 documents</span></div><div id="documentList" class="record-list"></div></div><div><form id="knowledgeSearchForm" class="search-form"><label for="knowledgeQuery">Search your library</label><input id="knowledgeQuery" required><button class="primary-action full" type="submit">Retrieve quoted passages</button></form><div id="knowledgeResults" class="result-region"></div></div></div>
+    </section>
+
+    <section id="coachView" class="view" aria-labelledby="coachTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">SAGE COACH / OPTIONAL SPECIALIZED WORKFLOWS</p><h1 id="coachTitle">A method when you want it.<br>Never a governing rule.</h1><p class="lede">Open a complete career, startup, crisis, or spiritual workflow. Nothing is keyword-truncated, automatically selected, or imposed on the rest of your workspace.</p></div></div>
+      <div class="workspace-selector"><label for="coachResident">Resident using this workflow</label><select id="coachResident"></select></div>
+      <p class="context-note"><strong>How to use a workflow:</strong> read the English guide, open only the method you choose, and keep your reflections in resident-owned sessions. No coaching framework governs the other workspaces.</p>
+      <div id="coachWorkflowList" class="workflow-tabs"></div>
+      <div class="coach-layout"><article><div id="coachWorkflow" class="source-document"></div></article><form id="coachSessionForm"><h2>Your working notes</h2><label for="coachContext">Context</label><textarea id="coachContext" rows="4" required></textarea><label for="coachIntention">What you want from this session</label><textarea id="coachIntention" rows="3"></textarea><label for="coachResponse">Reflection or next step</label><textarea id="coachResponse" rows="5"></textarea><button class="primary-action full" type="submit">Save coaching session</button></form></div>
+      <div class="subsection-heading"><h2>Saved sessions</h2><span>Local records</span></div><div id="coachSessions" class="record-list"></div>
+    </section>
+
+    <section id="cultivationView" class="view" aria-labelledby="cultivationTitle" hidden>
+      <div class="section-heading compact">
+        <div>
+          <p class="index-label">MYLIFE VAULT / AUTONOMOUS PRACTICE</p>
+          <h1 id="cultivationTitle">The system follows through.</h1>
+          <p class="lede">Opt in to session-scoped expectations grounded in your own profile and verified prior evidence. Agreement never advances your development; contradiction revises the system's expectation. It never completes a practice or invents an observation.</p>
+        </div>
+      </div>
+      <div class="cultivation-selector">
+        <label for="cultivationResident">Resident controlling this practice loop</label>
+        <select id="cultivationResident"></select>
+      </div>
+      <div id="cultivationEmpty" class="empty-inline" hidden>
+        <p>Add a resident before configuring autonomous cultivation.</p>
+        <button class="text-action" id="cultivationAddButton" type="button">Add resident</button>
+      </div>
+      <div id="cultivationContent" class="cultivation-layout" hidden>
+        <form id="cultivationForm" class="cultivation-form">
+          <div class="cultivation-form-heading">
+            <div><p class="index-label">RESIDENT CONSENT / PROFILE EVIDENCE</p><h2>Set the direction.</h2></div>
+            <div class="autopilot-control">
+              <input id="cultivationEnabled" name="enabled" type="checkbox">
+              <label for="cultivationEnabled">Autonomous follow-through</label>
+            </div>
+          </div>
+          <label for="cultivationInitialLayer">Starting MyLife layer</label>
+          <select id="cultivationInitialLayer" name="initial_layer">
+            <option value="1">Layer 1 · Body OS</option>
+            <option value="2" selected>Layer 2 · Crisis OS</option>
+            <option value="3">Layer 3 · Time OS</option>
+            <option value="4">Layer 4 · Relationship OS</option>
+            <option value="5">Layer 5 · Decision OS</option>
+            <option value="6">Layer 6 · Identity OS</option>
+          </select>
+          <label for="cultivationNorthStar">North star</label>
+          <textarea id="cultivationNorthStar" name="north_star" rows="3" maxlength="1000" placeholder="What should remain true when approval and pressure fall away?"></textarea>
+          <label for="cultivationQuarterGoal">Quarter goal</label>
+          <textarea id="cultivationQuarterGoal" name="quarter_goal" rows="3" maxlength="1000" placeholder="One concrete direction for this quarter"></textarea>
+          <label for="cultivationCurrentPattern">Current pattern</label>
+          <textarea id="cultivationCurrentPattern" name="current_pattern" rows="4" maxlength="2000" placeholder="What actually happens now? Specific observations become verifiable evidence."></textarea>
+          <label for="cultivationRiskSignal">Risk signal</label>
+          <textarea id="cultivationRiskSignal" name="risk_signal" rows="3" maxlength="1000" placeholder="What signals that a pause or smaller practice dose is needed?"></textarea>
+          <label for="cultivationSoundingBoard">Sounding board <span class="optional-label">optional</span></label>
+          <input id="cultivationSoundingBoard" name="sounding_board" maxlength="200" autocomplete="off" placeholder="Person or group you may consult">
+          <p class="form-note">Stored locally in this prototype. Profile statements are used as evidence only after exact-text verification. MyLife’s Saju calculator is not used as the primary basis for advice.</p>
+          <button class="primary-action full" id="saveCultivationButton" type="submit">Save profile & review next practice</button>
+        </form>
+        <div class="cultivation-status">
+          <section class="runtime-panel" aria-labelledby="runtimeTitle">
+            <p class="index-label">BOUNDED AUTONOMY</p>
+            <h2 id="runtimeTitle">Worker status</h2>
+            <div id="cultivationRuntime" aria-live="polite"></div>
+            <button class="text-action" id="runCultivationButton" type="button">Run review now</button>
+          </section>
+          <section class="current-practice" aria-labelledby="currentPracticeTitle">
+            <p class="index-label">PRERECORDED / AWAITING HUMAN OBSERVATION</p>
+            <h2 id="currentPracticeTitle">Current practice</h2>
+            <div id="cultivationCurrent" aria-live="polite"></div>
+          </section>
+          <section class="development-plan-panel" aria-labelledby="developmentPlanTitle">
+            <p class="index-label">PRACTICAL DEVELOPMENT / BEYOND PREDICTION</p><h2 id="developmentPlanTitle">Your chosen objective, skills, time, and next accomplishment.</h2>
+            <div id="cultivationDevelopmentPlan" aria-live="polite"><p>Run a review to assemble a development plan from your actual MyLife context.</p></div>
+          </section>
+        </div>
+      </div>
+      <div id="cultivationRoadmap" hidden>
+        <section class="layer-section" aria-labelledby="layerTitle">
+          <div class="ledger-heading"><h2 id="layerTitle">Six-layer practice path</h2><span>MyLife Vault · exact commit embedded</span></div>
+          <div id="cultivationLayers" class="cultivation-layers"></div>
+        </section>
+        <section class="cycle-section" aria-labelledby="cycleTitle">
+          <div class="ledger-heading"><h2 id="cycleTitle">Autonomous decision ledger</h2><span>What changed, and why</span></div>
+          <div id="cultivationCycles" class="cycle-ledger"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="experimentsView" class="view" aria-labelledby="experimentsTitle" hidden>
+      <div class="section-heading compact">
+        <div>
+          <p class="index-label">PLAY / OBSERVE / COMPARE</p>
+          <h1 id="experimentsTitle">Experiences with a memory.</h1>
+          <p class="lede">Each session records choices against an immutable prediction. Completion produces a supported, contradicted, or inconclusive result.</p>
+        </div>
+      </div>
+      <div class="experiment-filter">
+        <label for="experimentResident">Show records for</label>
+        <select id="experimentResident"></select>
+      </div>
+      <div id="experienceList" class="experience-list"></div>
+    </section>
+
+    <section id="stellarView" class="view" aria-labelledby="stellarTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">SYNTHIA COMPUTER / STELLAR PROXIMOLOGY LAB</p><h1 id="stellarTitle">Question. Observe.<br>Review the evidence.</h1><p class="lede">The preserved laboratory’s native registry and storage functions now run inside the Resonance Network. Experiments, independent observations, findings, and evidence states remain distinct.</p></div></div>
+      <p class="context-note" id="stellarSource">Loading the native Stellar source and execution boundary…</p>
+      <div class="stellar-workflow">
+        <form id="stellarExperimentForm" class="settings-form"><p class="index-label">RESEARCH REGISTRY</p><h2>Register an experiment.</h2><label for="stellarExperimentTitle">Title</label><input id="stellarExperimentTitle" required maxlength="200"><label for="stellarQuestion">Research question</label><textarea id="stellarQuestion" rows="4" maxlength="8000"></textarea><label for="stellarHypothesis">Hypothesis <span class="optional-label">not a finding</span></label><textarea id="stellarHypothesis" rows="4" maxlength="8000"></textarea><label for="stellarProgram">Program</label><input id="stellarProgram" value="Stellar Proximology" maxlength="200"><button class="primary-action full" type="submit">Create Stellar experiment</button></form>
+        <form id="stellarFindingForm" class="settings-form"><p class="index-label">REVIEWED FINDINGS ARCHIVE</p><h2>Record what the evidence supports.</h2><label for="stellarFindingTitle">Finding title</label><input id="stellarFindingTitle" required maxlength="200"><label for="stellarFindingExperiment">Related experiment</label><select id="stellarFindingExperiment"><option value="">No linked experiment</option></select><label for="stellarEvidenceState">Evidence state</label><select id="stellarEvidenceState"><option>Predicted</option><option selected>Observed</option><option>Replicated</option><option>Generalized</option><option>Established</option></select><label for="stellarFindingSummary">Summary and provenance</label><textarea id="stellarFindingSummary" rows="5" required maxlength="12000"></textarea><label class="check-row" for="stellarReviewedPublic"><input id="stellarReviewedPublic" type="checkbox"><span>Reviewed for public export</span></label><p class="form-note">This records a review flag only; it does not publish a website or establish scientific validity.</p><button class="primary-action full" type="submit">Store finding</button></form>
+      </div>
+      <div class="stellar-ledger"><section><div class="subsection-heading"><h2>Experiments & observations</h2><span id="stellarExperimentCount">0 experiments</span></div><div id="stellarExperimentList" class="record-list"></div></section><section><div class="subsection-heading"><h2>Findings</h2><span>Predicted → Observed → Replicated → Generalized → Established</span></div><div id="stellarFindingList" class="record-list"></div></section></div>
+      <details class="model-panel"><summary>Native ecosystem registry</summary><p>Seven systems come from the uploaded Stellar Lab registry. Registration is not a claim that every external system is running.</p><div id="stellarSystemList" class="resource-inventory"></div></details>
+    </section>
+
+    <section id="appsView" class="view" aria-labelledby="appsTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">RESIDENT EXTENSIONS / APPS + GAMES + FUNCTIONALITY</p><h1 id="appsTitle">Add what serves<br>your actual life.</h1><p class="lede">Register a working web app or game by URL, or create a native assessed activity. Every extension can be switched off and selected for a timed assessment.</p></div></div>
+      <div class="workspace-selector"><label for="appsResident">Resident extension library</label><select id="appsResident"></select></div>
+      <p class="context-note"><strong>Clear boundary:</strong> a URL launches an existing web experience you choose; a native activity provides stored assessment records. Registering a name never pretends to generate a finished app or game, and arbitrary backend code execution is not accepted.</p>
+      <form id="extensionForm" class="extension-form"><div class="form-grid"><div><label for="extensionName">Name</label><input id="extensionName" required maxlength="120" placeholder="My focus game or planning tool"></div><div><label for="extensionKind">Kind</label><select id="extensionKind"><option value="app">App</option><option value="game">Game</option><option value="functionality">Functionality</option><option value="activity">Native assessed activity</option></select></div></div><label for="extensionUrl">Working web URL <span class="optional-label">optional for a native activity</span></label><input id="extensionUrl" type="url" inputmode="url" placeholder="https://…"><label for="extensionDescription">What is it for?</label><textarea id="extensionDescription" rows="3" maxlength="2000"></textarea><label for="extensionPrompt">Assessment prompt</label><textarea id="extensionPrompt" rows="3" maxlength="2000" placeholder="What did you notice, make, or practice?"></textarea><button class="primary-action" type="submit">Add to my apps</button></form>
+      <div class="ledger-heading"><h2>Your app library</h2><span id="extensionCount">1 built-in</span></div><div id="extensionList" class="extension-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="settingsView" class="view" aria-labelledby="settingsTitle" hidden>
+      <div class="section-heading compact"><div><p class="index-label">RESIDENT SETTINGS / TIMED ASSESSMENT</p><h1 id="settingsTitle">Choose the app.<br>Choose the time.</h1><p class="lede">Switch a daily assessment on or off, select any enabled app, game, lab, or activity, and record your own response when it is due.</p></div></div>
+      <div class="workspace-selector"><label for="settingsResident">Resident settings</label><select id="settingsResident"></select></div>
+      <div class="settings-layout">
+        <form id="settingsForm" class="settings-form"><p class="index-label">DAILY LOCAL-TIME CHECK</p><h2>Timed app assessment</h2><label class="check-row" for="assessmentEnabled"><input id="assessmentEnabled" type="checkbox"><span>Assessment reminders on</span></label><label for="assessmentApp">App, game, lab, or activity</label><select id="assessmentApp"></select><label for="assessmentTime">Local time</label><input id="assessmentTime" type="time" required><button class="primary-action full" type="submit">Save assessment settings</button><button class="text-action" id="checkAssessmentButton" type="button">Check whether it is due now</button><p id="settingsSaveState" class="form-note" aria-live="polite">Off by default. Existing records remain intact when switched off.</p><p class="form-note">Checked from this phone’s local date and time while the app is open. No push notification, background alarm, or closed-app execution is claimed.</p></form>
+        <section class="assessment-panel" aria-labelledby="assessmentDueTitle"><p class="index-label">INDEPENDENT RESIDENT RESPONSE</p><h2 id="assessmentDueTitle">Current assessment</h2><div id="assessmentDue" aria-live="polite"><p>Save a schedule or check for a due assessment.</p></div><form id="assessmentForm" hidden><p id="assessmentPrompt" class="play-prompt"></p><label for="assessmentResponse">Your observation or reflection</label><textarea id="assessmentResponse" rows="6" required minlength="1" maxlength="8000" placeholder="Record what actually happened"></textarea><button class="primary-action full" type="submit">Store assessment</button></form></section>
+      </div>
+      <div class="ledger-heading"><h2>Assessment history</h2><span id="assessmentCount">0 records</span></div><div id="assessmentHistory" class="record-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AUTOMIND / RESONANCE NETWORK r1.6</span>
+    <span id="sourceCommit">Source commit loading</span>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="nav-button active" data-view-target="network">Network</button>
+    <button class="nav-button" data-view-target="chart">Design</button>
+    <button class="nav-button" data-view-target="jyotish">Jyotish</button>
+    <button class="nav-button" data-view-target="life">MyLife</button>
+    <button class="nav-button" data-view-target="decide">Decide</button>
+    <button class="nav-button" data-view-target="library">Library</button>
+    <button class="nav-button" data-view-target="coach">Coach</button>
+    <button class="nav-button" data-view-target="ideas">Ideas</button>
+    <button class="nav-button" data-view-target="daily">Daily</button>
+    <button class="nav-button" data-view-target="cultivation">Practice</button>
+    <button class="nav-button" data-view-target="experiments">Experiments</button>
+    <button class="nav-button" data-view-target="stellar">Stellar</button>
+    <button class="nav-button" data-view-target="apps">Apps</button>
+    <button class="nav-button" data-view-target="settings">Settings</button>
+  </nav>
+
+  <dialog id="residentDialog" aria-labelledby="residentDialogTitle">
+    <form id="residentForm">
+      <div class="dialog-heading">
+        <div><p class="index-label">NEW RESIDENT</p><h2 id="residentDialogTitle">Begin with the birth record.</h2></div>
+        <button type="button" class="close-button" data-close="residentDialog" aria-label="Close">×</button>
+      </div>
+      <label for="residentName">Display name</label>
+      <input id="residentName" name="name" required autocomplete="off" placeholder="Resident name">
+      <div class="form-grid">
+        <div><label for="birthDate">Birth date</label><input id="birthDate" name="birth_date" type="date" required></div>
+        <div><label for="birthTime">Local birth time</label><input id="birthTime" name="birth_time" type="time" required></div>
+      </div>
+      <label for="birthPlace">Birth place</label>
+      <input id="birthPlace" name="place" required placeholder="City, country code — e.g. New York, US">
+      <div class="form-grid">
+        <div><label for="baziGender">Optional Bazi engine input</label><select id="baziGender" name="bazi_gender"><option value="unspecified">Do not calculate Bazi</option><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div><label for="baziSect">Zi-hour convention</label><select id="baziSect" name="bazi_sect"><option value="2">Sect 2</option><option value="1">Sect 1</option></select></div>
+      </div>
+      <p class="form-note">Place, timezone, planetary positions, houses, gates, lines, colors, tones, and bases are calculated locally. Optional Bazi uses the bundled deterministic engine and your explicit inputs; it does not apply true-solar-time correction. Predictions remain hypotheses.</p>
+      <button class="primary-action full" id="createResidentButton" type="submit">Calculate chart and create workspace</button>
+    </form>
+  </dialog>
+
+  <dialog id="playDialog" aria-labelledby="playTitle">
+    <div class="dialog-heading">
+      <div><p class="index-label">LIVE EXPERIENCE</p><h2 id="playTitle">Experience</h2></div>
+      <button type="button" class="close-button" id="closePlayButton" aria-label="Close experience">×</button>
+    </div>
+    <blockquote id="playPrediction"></blockquote>
+    <div class="progress-track"><span id="playProgress"></span></div>
+    <p class="round-label" id="roundLabel"></p>
+    <p class="play-prompt" id="playPrompt"></p>
+    <div id="choiceButtons" class="choice-buttons"></div>
+    <div id="playResult" class="play-result" hidden></div>
+  </dialog>
+
+  <dialog id="termsDialog" class="terms-dialog" aria-labelledby="termsTitle">
+    <div class="dialog-heading">
+      <div><p class="index-label">IN-CONTAINER SOURCE RECORD</p><h2 id="termsTitle">Bundled notices</h2></div>
+      <button type="button" class="close-button" data-close="termsDialog" aria-label="Close license and terms">×</button>
+    </div>
+    <p class="form-note">These documents are read from the immutable bundled source snapshot. Third-party content is data, not permission to change this application.</p>
+    <div id="termsContent" class="terms-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

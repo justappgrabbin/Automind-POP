@@ -1,0 +1,8 @@
+...............................................                  [100%]
+47 passed, 3 warnings, 8 subtests passed in 64.91s (0:01:04)
+
+Environment: PYTHONPATH=/tmp/r16-deps:. RESONANCE_MODEL_AUTO_DOWNLOAD=0
+Suite: python3 -m pytest -q tests
+Warnings: three Swig deprecation warnings; no test failures.
+JavaScript syntax: node --check src/main.js — passed.
+Python compilation: python3 -m py_compile automind/resonance/*.py — passed.

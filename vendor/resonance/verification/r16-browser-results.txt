@@ -1,0 +1,324 @@
+PASS Initial seven-resource inventory: passed
+PASS Fourteen phone destinations rendered: passed
+PASS Open resident dialog: QA Adaya Synthetic: passed
+PASS Resident workspace created: QA Adaya Synthetic: 05abd09a100d4033891db57be4921a72
+PASS Five linked perspectives: QA Adaya Synthetic: passed
+PASS 24 activation rows: QA Adaya Synthetic: passed
+PASS Thirteen address columns: QA Adaya Synthetic: passed
+PASS Native BodyGraph rendered: QA Adaya Synthetic: passed
+PASS Native provenance visible: QA Adaya Synthetic: passed
+PASS Open resident dialog: QA Second Synthetic: passed
+PASS Resident workspace created: QA Second Synthetic: 3115e650d751426791dc111d90b6a51e
+PASS Five linked perspectives: QA Second Synthetic: passed
+PASS 24 activation rows: QA Second Synthetic: passed
+PASS Thirteen address columns: QA Second Synthetic: passed
+PASS Native BodyGraph rendered: QA Second Synthetic: passed
+PASS Native provenance visible: QA Second Synthetic: passed
+PASS Distinct synthetic resident records: passed
+PASS Native report selection: overview: passed
+PASS English native report: overview: passed
+PASS Native report selection: body: passed
+PASS English native report: body: passed
+PASS Native report selection: channels: passed
+PASS English native report: channels: passed
+PASS Native report selection: wealth: passed
+PASS English native report: wealth: passed
+PASS Native report selection: talent: passed
+PASS English native report: talent: passed
+PASS Native report selection: relationship: passed
+PASS English native report: relationship: passed
+PASS Native report selection: mission: passed
+PASS English native report: mission: passed
+PASS Native report selection: professional: passed
+PASS English native report: professional: passed
+PASS Native report button recalculates selected reading: passed
+PASS Primary chart summary uses native Human Design LLM facts: passed
+PASS Primary English reader does not blend legacy Stellar structure: passed
+PASS Distinct wheel offsets and node conventions are disclosed: passed
+PASS Zodiac degrees are not presented as a separate hexagram wheel: passed
+PASS Navigation resets report selector to the rendered overview: passed
+PASS Navigation report title matches the overview selector: passed
+PASS Navigation native map matches the whole-chart overview contract: passed
+PASS Native uncertainty samples all rendered: passed
+PASS Birth-time uncertainty inputs and sampling: passed
+PASS Consultation local-only refusal is explicit: passed
+PASS Unavailable consultation is not persisted: passed
+PASS Consultation unavailable-model behavior has no remote fallback: passed
+PASS Native relationship reader sections: passed
+PASS Native timing reader sections: passed
+PASS Complete deterministic Jyotish reader: passed
+PASS Jyotish unavailable-model reader remains complete: passed
+PASS MyLife practical assistance uses actual next action: passed
+PASS All twelve MyLife English readers: passed
+PASS MyLife active templates contain no Korean or Chinese: passed
+PASS Native decision map options and consequences: passed
+PASS Library exact-quote retrieval after real DOCX upload: passed
+PASS Four optional coaching workflows: passed
+PASS Coach English reader 1: passed
+PASS Coach English reader 2: passed
+PASS Coach English reader 3: passed
+PASS Coach English reader 4: passed
+PASS Coach active surface contains no Chinese: passed
+PASS Cultivation practical development plan: passed
+PASS Manual cultivation review: passed
+PASS Cultivation practice declares three independent responses: ROUND 1 OF 3
+PASS Playable choice round 1: passed
+PASS Playable choice round 2: passed
+PASS Playable choice round 3: passed
+PASS Three independent cultivation responses recorded: 3
+PASS Observed session outcome calculated: passed
+PASS Experience result opens prediction ledger: passed
+PASS Unavailable idea model returns zero designs: passed
+PASS Adaptive search remains enabled without Qwen weights: passed
+PASS Native search retrieved bundled paper records: passed
+PASS Native search retrieved bundled technique records: passed
+PASS Native search executed the original data previewer: ACTUAL SEARCH RUN / NATIVE
+
+Native adaptive search completed
+
+AutoMind native deterministic computation
+
+EXECUTED BRANCHES
+draft → draft → improve
+NODES / VALID
+3 / 3
+RETRIEVAL
+4 papers · 5 techniques
+DATA PREVIEW
+completed
+CONFIGURATION
+papers + tricks retrieval · preview analysis
+EXPLORATION
+technique 65% · HPO 25–60%
+BEST ARTIFACT QUALITY
+0.970
+Independent evaluation checks
+structural validity
+1.00
+
+Required prediction, options, rounds, prompts and expectation fields validated.
+
+executability
+1.00
+
+Dry-run accepted both options across 3 rounds and computed an observable proportion 0.667.
+
+neutrality
+0.85
+
+Target/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.
+
+traceability
+1.00
+
+All thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.
+
+resident relevance
+1.00
+
+A session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.
+
+functional usefulness
+1.00
+
+Narrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.
+
+Qwen contribution: none; native search executed without model weights · Remote inference: none
+
+A valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.
+
+PLAY THE SAVED SEARCH EXPERIENCE
+
+Search evaluates artifact quality only; it does not establish empirical truth or life guidance.
+PASS Native search exposes restored retrieval and analysis configuration: passed
+PASS Native search exposes nonzero exploration probabilities: passed
+PASS Native search executed adaptive branches: ACTUAL SEARCH RUN / NATIVE
+
+Native adaptive search completed
+
+AutoMind native deterministic computation
+
+EXECUTED BRANCHES
+draft → draft → improve
+NODES / VALID
+3 / 3
+RETRIEVAL
+4 papers · 5 techniques
+DATA PREVIEW
+completed
+CONFIGURATION
+papers + tricks retrieval · preview analysis
+EXPLORATION
+technique 65% · HPO 25–60%
+BEST ARTIFACT QUALITY
+0.970
+Independent evaluation checks
+structural validity
+1.00
+
+Required prediction, options, rounds, prompts and expectation fields validated.
+
+executability
+1.00
+
+Dry-run accepted both options across 3 rounds and computed an observable proportion 0.667.
+
+neutrality
+0.85
+
+Target/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.
+
+traceability
+1.00
+
+All thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.
+
+resident relevance
+1.00
+
+A session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.
+
+functional usefulness
+1.00
+
+Narrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.
+
+Qwen contribution: none; native search executed without model weights · Remote inference: none
+
+A valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.
+
+PLAY THE SAVED SEARCH EXPERIENCE
+
+Search evaluates artifact quality only; it does not establish empirical truth or life guidance.
+PASS Native search persisted a validated best artifact: passed
+PASS Native search reports no remote inference: passed
+PASS Saved native-search experience is immediately playable: passed
+PASS Native adaptive search without Qwen: ACTUAL SEARCH RUN / NATIVE
+
+Native adaptive search completed
+
+AutoMind native deterministic computation
+
+EXECUTED BRANCHES
+draft → draft → improve
+NODES / VALID
+3 / 3
+RETRIEVAL
+4 papers · 5 techniques
+DATA PREVIEW
+completed
+CONFIGURATION
+papers + tricks retrieval · preview analysis
+EXPLORATION
+technique 65% · HPO 25–60%
+BEST ARTIFACT QUALITY
+0.970
+Independent evaluation checks
+structural validity
+1.00
+
+Required prediction, options, rounds, prompts and expectation fields validated.
+
+executability
+1.00
+
+Dry-run accepted both options across 3 rounds and computed an observable proportion 0.667.
+
+neutrality
+0.85
+
+Target/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.
+
+traceability
+1.00
+
+All thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.
+
+resident relevance
+1.00
+
+A session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.
+
+functional usefulness
+1.00
+
+Narrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.
+
+Qwen contribution: none; native search executed without model weights · Remote inference: none
+
+A valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.
+
+PLAY THE SAVED SEARCH EXPERIENCE
+
+Search evaluates artifact quality only; it does not establish empirical truth or life guidance.
+PASS Native-search experience round 1 has two neutral options: passed
+PASS Native-search experience round 2 has two neutral options: passed
+PASS Native-search experience round 3 has two neutral options: passed
+PASS Native-search experience executed all generated rounds: 3
+PASS Native-search prediction produced an observed outcome: passed
+PASS Native-search outcome returns to the prediction ledger: passed
+PASS Four designated Qwen checkpoints: passed
+PASS Official Qwen weight links: passed
+PASS Exact model exercise controls present: passed
+PASS Model exercises gated without weights: passed
+PASS Six refreshable GitHub sources include Human Design LLM: passed
+PASS Human Design LLM MIT license readable: passed
+PASS Second resident sees pod join control: passed
+PASS Second-resident pod membership persisted: passed
+PASS Second resident can post after joining: passed
+PASS Five ordered evidence states: passed
+PASS Finding review flag visible: passed
+PASS Seven-system native registry: passed
+PASS Add game: QA Focus Game: passed
+PASS Add app: QA Planning App: passed
+PASS Add functionality: QA Notes Function: passed
+PASS Add activity: QA Walk Activity: passed
+PASS Built-in plus four extensions: passed
+PASS URL launcher retains safe working destination: passed
+PASS URL launcher safe metadata: passed
+PASS Disable extension preserves card: passed
+PASS Re-enabled game is available for timed assessment: passed
+PASS Re-enable extension: passed
+PASS Built-in Stellar launcher: passed
+PASS Manual native activity assessment and history: passed
+PASS Selected game becomes due at chosen local time: passed
+PASS One timed response per app and local date: passed
+PASS Assessment history survives schedule off: passed
+PASS Phone destination: network: passed
+PASS Phone no horizontal page overflow: network: scrollWidth=390
+PASS Phone destination: chart: passed
+PASS Phone no horizontal page overflow: chart: scrollWidth=390
+PASS Phone destination: jyotish: passed
+PASS Phone no horizontal page overflow: jyotish: scrollWidth=390
+PASS Phone destination: life: passed
+PASS Phone no horizontal page overflow: life: scrollWidth=390
+PASS Phone destination: decide: passed
+PASS Phone no horizontal page overflow: decide: scrollWidth=390
+PASS Phone destination: library: passed
+PASS Phone no horizontal page overflow: library: scrollWidth=390
+PASS Phone destination: coach: passed
+PASS Phone no horizontal page overflow: coach: scrollWidth=390
+PASS Phone destination: ideas: passed
+PASS Phone no horizontal page overflow: ideas: scrollWidth=390
+PASS Phone destination: experiments: passed
+PASS Phone no horizontal page overflow: experiments: scrollWidth=390
+PASS Phone destination: cultivation: passed
+PASS Phone no horizontal page overflow: cultivation: scrollWidth=390
+PASS Phone destination: daily: passed
+PASS Phone no horizontal page overflow: daily: scrollWidth=390
+PASS Phone destination: stellar: passed
+PASS Phone no horizontal page overflow: stellar: scrollWidth=390
+PASS Phone destination: apps: passed
+PASS Phone no horizontal page overflow: apps: scrollWidth=390
+PASS Phone destination: settings: passed
+PASS Phone no horizontal page overflow: settings: scrollWidth=390
+PASS Desktop no horizontal overflow: chart: passed
+PASS Desktop no horizontal overflow: life: passed
+PASS Desktop no horizontal overflow: stellar: passed
+PASS Desktop no horizontal overflow: settings: passed
+PASS Cold resize preserves native report state: passed
+PASS Entire active native Human Design surface is English: passed
+PASS Zero browser console errors: []
+PASS Zero uncaught page errors: []
+PASS Zero HTTP 404 responses: []
+VERIFIED 152 assertions

@@ -1,0 +1,2 @@
+SOURCE=https://github.com/zjunlp/AutoMind.git
+COMMIT=1a1ba234ee2bd1e831c6757cd2ec01c2e4ccf52e

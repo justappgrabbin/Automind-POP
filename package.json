@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "start": "node src/workspace-server.mjs"
+    "setup": "bash scripts/setup-automind.sh",
+    "start": "node scripts/start-automind.mjs",
+    "start:workspace": "node src/workspace-server.mjs"
   }
 }

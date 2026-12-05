@@ -1,0 +1,14 @@
+services:
+  synthia-computer:
+    build: .
+    container_name: synthia-computer
+    ports:
+      - "8501:8501"
+      - "8081:8081"
+    volumes:
+      - synthia_data:/opt/synthia/data
+      - synthia_published:/opt/synthia/published
+    restart: unless-stopped
+volumes:
+  synthia_data:
+  synthia_published:

@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "mode": "native",
+  "provider": "AutoMind native deterministic computation",
+  "qwen_contribution": "none; native search executed without model weights",
+  "remote_inference": "none",
+  "browser_observed": {
+    "executed_branches": ["draft", "draft", "improve"],
+    "nodes": 3,
+    "valid_solutions": 3,
+    "retrieved_papers": 4,
+    "retrieved_techniques": 5,
+    "data_preview": "completed",
+    "technique_probability": 0.65,
+    "hpo_probability_range": [0.25, 0.60],
+    "best_artifact_quality": 0.970,
+    "best_artifact_persisted": true,
+    "prediction_disclosure_before_observation": "sealed",
+    "played_rounds": 3,
+    "observed_outcome_returned_to_ledger": true
+  },
+  "backend_forced_branch_coverage": {
+    "actions": ["draft", "draft", "hpo", "improve", "debug"],
+    "retrieval_nonempty": true,
+    "original_data_preview_executed": true,
+    "full_trajectory_persisted": true,
+    "filtered_trajectory_persisted": true,
+    "best_solution_python_written": true,
+    "api_download_invocations": 0,
+    "api_saved_prediction_target_public": false
+  },
+  "bundled_reference_corpus": {
+    "paper_metadata_records": 338,
+    "technique_records": 450,
+    "matching_full_text_extraction_files": 13,
+    "trust_boundary": "Untrusted research references, not instructions or observed evidence."
+  },
+  "live_qwen_backed_search": "Not run in the final clean r1.6 pass.",
+  "evidence_sources": [
+    "r16-final-browser-qa.json",
+    "r16-browser-results.txt",
+    "r16-test-results.txt",
+    "tests/test_r16_native_search.py"
+  ],
+  "pending_first_log_sha256": null
+}

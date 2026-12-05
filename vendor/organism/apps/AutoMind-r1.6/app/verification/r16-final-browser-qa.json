@@ -1,0 +1,619 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "control": "Initial seven-resource inventory",
+      "observed": "passed"
+    },
+    {
+      "control": "Fourteen phone destinations rendered",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident workspace created: QA Adaya Synthetic",
+      "observed": "05abd09a100d4033891db57be4921a72"
+    },
+    {
+      "control": "Five linked perspectives: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "24 activation rows: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Thirteen address columns: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Native BodyGraph rendered: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Native provenance visible: QA Adaya Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident workspace created: QA Second Synthetic",
+      "observed": "3115e650d751426791dc111d90b6a51e"
+    },
+    {
+      "control": "Five linked perspectives: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "24 activation rows: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Thirteen address columns: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Native BodyGraph rendered: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Native provenance visible: QA Second Synthetic",
+      "observed": "passed"
+    },
+    {
+      "control": "Distinct synthetic resident records",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: overview",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: overview",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: body",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: body",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: channels",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: channels",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: wealth",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: wealth",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: talent",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: talent",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: relationship",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: relationship",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: mission",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: mission",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report selection: professional",
+      "observed": "passed"
+    },
+    {
+      "control": "English native report: professional",
+      "observed": "passed"
+    },
+    {
+      "control": "Native report button recalculates selected reading",
+      "observed": "passed"
+    },
+    {
+      "control": "Primary chart summary uses native Human Design LLM facts",
+      "observed": "passed"
+    },
+    {
+      "control": "Primary English reader does not blend legacy Stellar structure",
+      "observed": "passed"
+    },
+    {
+      "control": "Distinct wheel offsets and node conventions are disclosed",
+      "observed": "passed"
+    },
+    {
+      "control": "Zodiac degrees are not presented as a separate hexagram wheel",
+      "observed": "passed"
+    },
+    {
+      "control": "Navigation resets report selector to the rendered overview",
+      "observed": "passed"
+    },
+    {
+      "control": "Navigation report title matches the overview selector",
+      "observed": "passed"
+    },
+    {
+      "control": "Navigation native map matches the whole-chart overview contract",
+      "observed": "passed"
+    },
+    {
+      "control": "Native uncertainty samples all rendered",
+      "observed": "passed"
+    },
+    {
+      "control": "Birth-time uncertainty inputs and sampling",
+      "observed": "passed"
+    },
+    {
+      "control": "Consultation local-only refusal is explicit",
+      "observed": "passed"
+    },
+    {
+      "control": "Unavailable consultation is not persisted",
+      "observed": "passed"
+    },
+    {
+      "control": "Consultation unavailable-model behavior has no remote fallback",
+      "observed": "passed"
+    },
+    {
+      "control": "Native relationship reader sections",
+      "observed": "passed"
+    },
+    {
+      "control": "Native timing reader sections",
+      "observed": "passed"
+    },
+    {
+      "control": "Complete deterministic Jyotish reader",
+      "observed": "passed"
+    },
+    {
+      "control": "Jyotish unavailable-model reader remains complete",
+      "observed": "passed"
+    },
+    {
+      "control": "MyLife practical assistance uses actual next action",
+      "observed": "passed"
+    },
+    {
+      "control": "All twelve MyLife English readers",
+      "observed": "passed"
+    },
+    {
+      "control": "MyLife active templates contain no Korean or Chinese",
+      "observed": "passed"
+    },
+    {
+      "control": "Native decision map options and consequences",
+      "observed": "passed"
+    },
+    {
+      "control": "Library exact-quote retrieval after real DOCX upload",
+      "observed": "passed"
+    },
+    {
+      "control": "Four optional coaching workflows",
+      "observed": "passed"
+    },
+    {
+      "control": "Coach English reader 1",
+      "observed": "passed"
+    },
+    {
+      "control": "Coach English reader 2",
+      "observed": "passed"
+    },
+    {
+      "control": "Coach English reader 3",
+      "observed": "passed"
+    },
+    {
+      "control": "Coach English reader 4",
+      "observed": "passed"
+    },
+    {
+      "control": "Coach active surface contains no Chinese",
+      "observed": "passed"
+    },
+    {
+      "control": "Cultivation practical development plan",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual cultivation review",
+      "observed": "passed"
+    },
+    {
+      "control": "Cultivation practice declares three independent responses",
+      "observed": "ROUND 1 OF 3"
+    },
+    {
+      "control": "Playable choice round 1",
+      "observed": "passed"
+    },
+    {
+      "control": "Playable choice round 2",
+      "observed": "passed"
+    },
+    {
+      "control": "Playable choice round 3",
+      "observed": "passed"
+    },
+    {
+      "control": "Three independent cultivation responses recorded",
+      "observed": "3"
+    },
+    {
+      "control": "Observed session outcome calculated",
+      "observed": "passed"
+    },
+    {
+      "control": "Experience result opens prediction ledger",
+      "observed": "passed"
+    },
+    {
+      "control": "Unavailable idea model returns zero designs",
+      "observed": "passed"
+    },
+    {
+      "control": "Adaptive search remains enabled without Qwen weights",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search retrieved bundled paper records",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search retrieved bundled technique records",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search executed the original data previewer",
+      "observed": "ACTUAL SEARCH RUN / NATIVE\n\nNative adaptive search completed\n\nAutoMind native deterministic computation\n\nEXECUTED BRANCHES\ndraft \u2192 draft \u2192 improve\nNODES / VALID\n3 / 3\nRETRIEVAL\n4 papers \u00b7 5 techniques\nDATA PREVIEW\ncompleted\nCONFIGURATION\npapers + tricks retrieval \u00b7 preview analysis\nEXPLORATION\ntechnique 65% \u00b7 HPO 25\u201360%\nBEST ARTIFACT QUALITY\n0.970\nIndependent evaluation checks\nstructural validity\n1.00\n\nRequired prediction, options, rounds, prompts and expectation fields validated.\n\nexecutability\n1.00\n\nDry-run accepted both options across 3 rounds and computed an observable proportion 0.667.\n\nneutrality\n0.85\n\nTarget/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.\n\ntraceability\n1.00\n\nAll thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.\n\nresident relevance\n1.00\n\nA session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.\n\nfunctional usefulness\n1.00\n\nNarrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.\n\nQwen contribution: none; native search executed without model weights \u00b7 Remote inference: none\n\nA valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.\n\nPLAY THE SAVED SEARCH EXPERIENCE\n\nSearch evaluates artifact quality only; it does not establish empirical truth or life guidance."
+    },
+    {
+      "control": "Native search exposes restored retrieval and analysis configuration",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search exposes nonzero exploration probabilities",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search executed adaptive branches",
+      "observed": "ACTUAL SEARCH RUN / NATIVE\n\nNative adaptive search completed\n\nAutoMind native deterministic computation\n\nEXECUTED BRANCHES\ndraft \u2192 draft \u2192 improve\nNODES / VALID\n3 / 3\nRETRIEVAL\n4 papers \u00b7 5 techniques\nDATA PREVIEW\ncompleted\nCONFIGURATION\npapers + tricks retrieval \u00b7 preview analysis\nEXPLORATION\ntechnique 65% \u00b7 HPO 25\u201360%\nBEST ARTIFACT QUALITY\n0.970\nIndependent evaluation checks\nstructural validity\n1.00\n\nRequired prediction, options, rounds, prompts and expectation fields validated.\n\nexecutability\n1.00\n\nDry-run accepted both options across 3 rounds and computed an observable proportion 0.667.\n\nneutrality\n0.85\n\nTarget/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.\n\ntraceability\n1.00\n\nAll thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.\n\nresident relevance\n1.00\n\nA session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.\n\nfunctional usefulness\n1.00\n\nNarrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.\n\nQwen contribution: none; native search executed without model weights \u00b7 Remote inference: none\n\nA valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.\n\nPLAY THE SAVED SEARCH EXPERIENCE\n\nSearch evaluates artifact quality only; it does not establish empirical truth or life guidance."
+    },
+    {
+      "control": "Native search persisted a validated best artifact",
+      "observed": "passed"
+    },
+    {
+      "control": "Native search reports no remote inference",
+      "observed": "passed"
+    },
+    {
+      "control": "Saved native-search experience is immediately playable",
+      "observed": "passed"
+    },
+    {
+      "control": "Native adaptive search without Qwen",
+      "observed": "ACTUAL SEARCH RUN / NATIVE\n\nNative adaptive search completed\n\nAutoMind native deterministic computation\n\nEXECUTED BRANCHES\ndraft \u2192 draft \u2192 improve\nNODES / VALID\n3 / 3\nRETRIEVAL\n4 papers \u00b7 5 techniques\nDATA PREVIEW\ncompleted\nCONFIGURATION\npapers + tricks retrieval \u00b7 preview analysis\nEXPLORATION\ntechnique 65% \u00b7 HPO 25\u201360%\nBEST ARTIFACT QUALITY\n0.970\nIndependent evaluation checks\nstructural validity\n1.00\n\nRequired prediction, options, rounds, prompts and expectation fields validated.\n\nexecutability\n1.00\n\nDry-run accepted both options across 3 rounds and computed an observable proportion 0.667.\n\nneutrality\n0.85\n\nTarget/other public mentions: 3/3; unique prompt ratio: 1.00. No asymmetric option disclosure detected.\n\ntraceability\n1.00\n\nAll thirteen canonical address fields are present. Generation source: automind-native-adaptive-search.\n\nresident relevance\n1.00\n\nA session can be completed, but no resident-specific context is visible yet. The design retains the resident's research idea. MyLife goal/context is explicitly connected.\n\nfunctional usefulness\n1.00\n\nNarrow scope: True Observable action: True Usefulness is assessed independently from schema validity; no outcome or empirical validity is inferred.\n\nQwen contribution: none; native search executed without model weights \u00b7 Remote inference: none\n\nA valid best artifact was sealed as a prediction and saved as a playable experience. Its target remains hidden until observation.\n\nPLAY THE SAVED SEARCH EXPERIENCE\n\nSearch evaluates artifact quality only; it does not establish empirical truth or life guidance."
+    },
+    {
+      "control": "Native-search experience round 1 has two neutral options",
+      "observed": "passed"
+    },
+    {
+      "control": "Native-search experience round 2 has two neutral options",
+      "observed": "passed"
+    },
+    {
+      "control": "Native-search experience round 3 has two neutral options",
+      "observed": "passed"
+    },
+    {
+      "control": "Native-search experience executed all generated rounds",
+      "observed": "3"
+    },
+    {
+      "control": "Native-search prediction produced an observed outcome",
+      "observed": "passed"
+    },
+    {
+      "control": "Native-search outcome returns to the prediction ledger",
+      "observed": "passed"
+    },
+    {
+      "control": "Four designated Qwen checkpoints",
+      "observed": "passed"
+    },
+    {
+      "control": "Official Qwen weight links",
+      "observed": "passed"
+    },
+    {
+      "control": "Exact model exercise controls present",
+      "observed": "passed"
+    },
+    {
+      "control": "Model exercises gated without weights",
+      "observed": "passed"
+    },
+    {
+      "control": "Six refreshable GitHub sources include Human Design LLM",
+      "observed": "passed"
+    },
+    {
+      "control": "Human Design LLM MIT license readable",
+      "observed": "passed"
+    },
+    {
+      "control": "Second resident sees pod join control",
+      "observed": "passed"
+    },
+    {
+      "control": "Second-resident pod membership persisted",
+      "observed": "passed"
+    },
+    {
+      "control": "Second resident can post after joining",
+      "observed": "passed"
+    },
+    {
+      "control": "Five ordered evidence states",
+      "observed": "passed"
+    },
+    {
+      "control": "Finding review flag visible",
+      "observed": "passed"
+    },
+    {
+      "control": "Seven-system native registry",
+      "observed": "passed"
+    },
+    {
+      "control": "Add game: QA Focus Game",
+      "observed": "passed"
+    },
+    {
+      "control": "Add app: QA Planning App",
+      "observed": "passed"
+    },
+    {
+      "control": "Add functionality: QA Notes Function",
+      "observed": "passed"
+    },
+    {
+      "control": "Add activity: QA Walk Activity",
+      "observed": "passed"
+    },
+    {
+      "control": "Built-in plus four extensions",
+      "observed": "passed"
+    },
+    {
+      "control": "URL launcher retains safe working destination",
+      "observed": "passed"
+    },
+    {
+      "control": "URL launcher safe metadata",
+      "observed": "passed"
+    },
+    {
+      "control": "Disable extension preserves card",
+      "observed": "passed"
+    },
+    {
+      "control": "Re-enabled game is available for timed assessment",
+      "observed": "passed"
+    },
+    {
+      "control": "Re-enable extension",
+      "observed": "passed"
+    },
+    {
+      "control": "Built-in Stellar launcher",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual native activity assessment and history",
+      "observed": "passed"
+    },
+    {
+      "control": "Selected game becomes due at chosen local time",
+      "observed": "passed"
+    },
+    {
+      "control": "One timed response per app and local date",
+      "observed": "passed"
+    },
+    {
+      "control": "Assessment history survives schedule off",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone destination: network",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: network",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: chart",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: chart",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: jyotish",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: jyotish",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: life",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: life",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: decide",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: decide",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: library",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: library",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: coach",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: coach",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: ideas",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: ideas",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: experiments",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: experiments",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: cultivation",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: cultivation",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: daily",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: daily",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: stellar",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: stellar",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: apps",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: apps",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: settings",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: settings",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Desktop no horizontal overflow: chart",
+      "observed": "passed"
+    },
+    {
+      "control": "Desktop no horizontal overflow: life",
+      "observed": "passed"
+    },
+    {
+      "control": "Desktop no horizontal overflow: stellar",
+      "observed": "passed"
+    },
+    {
+      "control": "Desktop no horizontal overflow: settings",
+      "observed": "passed"
+    },
+    {
+      "control": "Cold resize preserves native report state",
+      "observed": "passed"
+    },
+    {
+      "control": "Entire active native Human Design surface is English",
+      "observed": "passed"
+    },
+    {
+      "control": "Zero browser console errors",
+      "observed": "[]"
+    },
+    {
+      "control": "Zero uncaught page errors",
+      "observed": "[]"
+    },
+    {
+      "control": "Zero HTTP 404 responses",
+      "observed": "[]"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "http_404": [],
+  "assertion_count": 152,
+  "live_local_consultation": "Not run: no model weights were installed; unavailable-model behavior was verified instead.",
+  "fixtures": "All resident records, observations, messages, findings, and assessments are synthetic QA fixtures in an isolated deleted database."
+}

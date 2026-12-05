@@ -13,3 +13,12 @@
 [submodule "vendor/semantic-model-generator"]
 	path = vendor/semantic-model-generator
 	url = https://github.com/Snowflake-Labs/semantic-model-generator.git
+[submodule "vendor/organism/computer/donors/Back-up-"]
+	path = vendor/organism/computer/donors/Back-up-
+	url = https://github.com/justappgrabbin/Back-up-.git
+[submodule "vendor/organism/sources/Simlish"]
+	path = vendor/organism/sources/Simlish
+	url = https://github.com/justappgrabbin/Simlish.git
+[submodule "vendor/organism/sources/Generative-address-system"]
+	path = vendor/organism/sources/Generative-address-system
+	url = https://github.com/justappgrabbin/Generative-address-system.git

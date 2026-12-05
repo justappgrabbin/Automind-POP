@@ -1,0 +1,25 @@
+services:
+  computer:
+    build: .
+    env_file: .env
+    environment:
+      COMPUTER_DATA_DIR: /data
+      COMPUTER_CORS_ORIGINS: ${COMPUTER_CORS_ORIGINS:-}
+      COMPUTER_PUBLIC_URL: ${COMPUTER_PUBLIC_URL:-http://127.0.0.1:8787}
+      MCP_PUBLIC_URL: ${MCP_PUBLIC_URL:-http://127.0.0.1:8788/mcp}
+      MCP_INTERNAL_URL: http://127.0.0.1:8788/mcp
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-qwen2.5-coder:7b}
+      MODEL_API_KEY: ${MODEL_API_KEY:-local-not-required}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-}
+    ports:
+      - "${COMPUTER_BIND:-127.0.0.1}:8787:8787"
+      - "${COMPUTER_BIND:-127.0.0.1}:8788:8788"
+    volumes:
+      - computer-data:/data
+    restart: unless-stopped
+
+volumes:
+  computer-data:

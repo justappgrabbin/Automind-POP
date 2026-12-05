@@ -3,3 +3,14 @@ __pycache__/
 .venv/
 .pop/
 .automind-pop.local-state.json
+
+# AutoMind one-app assembly: environments, installs, builds and local data are recreated by `npm run setup`
+.venv-*/
+local-data/
+node_modules/
+vendor/autoassembler/dist/
+vendor/computer-bridge/dist/
+vendor/computer-bridge-r1.0/dist/
+vendor/organism/computer/shell/kimi-linux/dist/
+vendor/resonance/sources/here-evidence-memory/dist/
+__pycache__/

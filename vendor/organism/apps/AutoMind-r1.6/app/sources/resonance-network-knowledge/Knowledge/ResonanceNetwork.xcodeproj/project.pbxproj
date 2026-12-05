@@ -1,0 +1,447 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1188E32CE356592C274792A2 /* DailyCheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3EF233D23E8E497EDB364D /* DailyCheckInView.swift */; };
+		1FDC60546C8CE46F09A7C0DA /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 957360B211E3899DDF8B5F1D /* HomeDashboardView.swift */; };
+		2150FC121EABE4F190A4489B /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4450D29D74C2AF599455795E /* WelcomeView.swift */; };
+		23A47E5D33E723D439767B46 /* BirthDataInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13ABFB0B2D584DC60B7F07E /* BirthDataInputView.swift */; };
+		2B5CE1F21C178F2742C0F432 /* NetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607C6E1E7B091C50E5BFCB3D /* NetworkService.swift */; };
+		30A1F550B42EA8D8CD493540 /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A3E9C0FBA19338E0FF82EB /* AppLogger.swift */; };
+		457D9862907AD381C5979C74 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A9DE17C759BEF645C7421004 /* Assets.xcassets */; };
+		6A5572E2F2FEFAE250F8D90D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB8412452CFF6AC536E3A0C5 /* ProfileView.swift */; };
+		9285306A523939FFEB21B2F2 /* PodsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC8BC8ADACDD8181E7C2104E /* PodsView.swift */; };
+		9F5894071C60CCE75DA31612 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB9AC8B011680698ECC8CB8 /* ThemeManager.swift */; };
+		A466F30AA94F2B8D03144B82 /* PodSpaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D78B7C221487224806FFDE23 /* PodSpaceView.swift */; };
+		AD71FEF4261B7A0FAC8953DD /* WalkthroughView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9BD3AF75CF62CDBFA4E911C /* WalkthroughView.swift */; };
+		BA9FC29093944434F334E11E /* LogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF3393CB495FC8B839DD5E04 /* LogsView.swift */; };
+		BCB30784FBB195523C86C547 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A83D428907CB3E43E589DD3 /* AppConstants.swift */; };
+		BE9CAF1A363F2D2A5C2762A5 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5EB8997844690BFAB5AD7B /* Models.swift */; };
+		CACF348B8AAB865ADE181625 /* QuestionnaireView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FA232AA3E38FA9DD05B1C9 /* QuestionnaireView.swift */; };
+		D647CDBEFED0DCE14CC53D9D /* ResonanceNetworkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943A8897AA12A9A0699AD387 /* ResonanceNetworkApp.swift */; };
+		ED40417959896F026FF30112 /* Pods_ResonanceNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2ADD6AB133408047D7D5DE4D /* Pods_ResonanceNetwork.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		15FA232AA3E38FA9DD05B1C9 /* QuestionnaireView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionnaireView.swift; sourceTree = "<group>"; };
+		2098240FC1C83C64C5BC4F0C /* Pods-ResonanceNetwork.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ResonanceNetwork.debug.xcconfig"; path = "Target Support Files/Pods-ResonanceNetwork/Pods-ResonanceNetwork.debug.xcconfig"; sourceTree = "<group>"; };
+		2ADD6AB133408047D7D5DE4D /* Pods_ResonanceNetwork.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ResonanceNetwork.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		36C066576178FA8F61602311 /* ResonanceNetwork.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ResonanceNetwork.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4450D29D74C2AF599455795E /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		4A83D428907CB3E43E589DD3 /* AppConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
+		55456AD2282455746247DBBC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		607C6E1E7B091C50E5BFCB3D /* NetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkService.swift; sourceTree = "<group>"; };
+		8A987526DEE874628466209A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		943A8897AA12A9A0699AD387 /* ResonanceNetworkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResonanceNetworkApp.swift; sourceTree = "<group>"; };
+		957360B211E3899DDF8B5F1D /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
+		9BB9AC8B011680698ECC8CB8 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		A9DE17C759BEF645C7421004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BD90D0EF8945A7F454E97808 /* Pods-ResonanceNetwork.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ResonanceNetwork.release.xcconfig"; path = "Target Support Files/Pods-ResonanceNetwork/Pods-ResonanceNetwork.release.xcconfig"; sourceTree = "<group>"; };
+		BF3393CB495FC8B839DD5E04 /* LogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogsView.swift; sourceTree = "<group>"; };
+		C2A3E9C0FBA19338E0FF82EB /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLogger.swift; sourceTree = "<group>"; };
+		C9BD3AF75CF62CDBFA4E911C /* WalkthroughView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalkthroughView.swift; sourceTree = "<group>"; };
+		CD3EF233D23E8E497EDB364D /* DailyCheckInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCheckInView.swift; sourceTree = "<group>"; };
+		D78B7C221487224806FFDE23 /* PodSpaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodSpaceView.swift; sourceTree = "<group>"; };
+		E13ABFB0B2D584DC60B7F07E /* BirthDataInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthDataInputView.swift; sourceTree = "<group>"; };
+		EB8412452CFF6AC536E3A0C5 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		EE5EB8997844690BFAB5AD7B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		FC8BC8ADACDD8181E7C2104E /* PodsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PodsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0C54F9FED8B6599E4FC0399 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED40417959896F026FF30112 /* Pods_ResonanceNetwork.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		336EDE6EDC07D59AC8D9C38B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8A987526DEE874628466209A /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4711B0D467D7E51E782F6C71 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				36C066576178FA8F61602311 /* ResonanceNetwork.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		692F5D88BC234CCE629BFC69 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				2098240FC1C83C64C5BC4F0C /* Pods-ResonanceNetwork.debug.xcconfig */,
+				BD90D0EF8945A7F454E97808 /* Pods-ResonanceNetwork.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		6B78485AEF49B8815E589B95 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2ADD6AB133408047D7D5DE4D /* Pods_ResonanceNetwork.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		6DB5BD716A3CFF8C3448A4C4 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4A83D428907CB3E43E589DD3 /* AppConstants.swift */,
+				C2A3E9C0FBA19338E0FF82EB /* AppLogger.swift */,
+				E13ABFB0B2D584DC60B7F07E /* BirthDataInputView.swift */,
+				CD3EF233D23E8E497EDB364D /* DailyCheckInView.swift */,
+				957360B211E3899DDF8B5F1D /* HomeDashboardView.swift */,
+				55456AD2282455746247DBBC /* Info.plist */,
+				BF3393CB495FC8B839DD5E04 /* LogsView.swift */,
+				EE5EB8997844690BFAB5AD7B /* Models.swift */,
+				607C6E1E7B091C50E5BFCB3D /* NetworkService.swift */,
+				D78B7C221487224806FFDE23 /* PodSpaceView.swift */,
+				FC8BC8ADACDD8181E7C2104E /* PodsView.swift */,
+				EB8412452CFF6AC536E3A0C5 /* ProfileView.swift */,
+				15FA232AA3E38FA9DD05B1C9 /* QuestionnaireView.swift */,
+				943A8897AA12A9A0699AD387 /* ResonanceNetworkApp.swift */,
+				9BB9AC8B011680698ECC8CB8 /* ThemeManager.swift */,
+				C9BD3AF75CF62CDBFA4E911C /* WalkthroughView.swift */,
+				4450D29D74C2AF599455795E /* WelcomeView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		9949D3FCB4D409D313065824 = {
+			isa = PBXGroup;
+			children = (
+				A9DE17C759BEF645C7421004 /* Assets.xcassets */,
+				336EDE6EDC07D59AC8D9C38B /* Resources */,
+				6DB5BD716A3CFF8C3448A4C4 /* Sources */,
+				4711B0D467D7E51E782F6C71 /* Products */,
+				692F5D88BC234CCE629BFC69 /* Pods */,
+				6B78485AEF49B8815E589B95 /* Frameworks */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F954D8BE091C762315EA9F44 /* ResonanceNetwork */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C2AB407B9234F3DA16711FC /* Build configuration list for PBXNativeTarget "ResonanceNetwork" */;
+			buildPhases = (
+				63A75AA61B6A365B72979E98 /* [CP] Check Pods Manifest.lock */,
+				B9E308A92B47804676485145 /* Sources */,
+				7D453F07419F32789CCA93DD /* Resources */,
+				A0C54F9FED8B6599E4FC0399 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ResonanceNetwork;
+			productName = ResonanceNetwork;
+			productReference = 36C066576178FA8F61602311 /* ResonanceNetwork.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E8D4876E5217038F52E9CE9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 9504D2ED954F9CDF611A0B92 /* Build configuration list for PBXProject "ResonanceNetwork" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9949D3FCB4D409D313065824;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 54;
+			productRefGroup = 4711B0D467D7E51E782F6C71 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F954D8BE091C762315EA9F44 /* ResonanceNetwork */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D453F07419F32789CCA93DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				457D9862907AD381C5979C74 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		63A75AA61B6A365B72979E98 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-ResonanceNetwork-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B9E308A92B47804676485145 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCB30784FBB195523C86C547 /* AppConstants.swift in Sources */,
+				30A1F550B42EA8D8CD493540 /* AppLogger.swift in Sources */,
+				23A47E5D33E723D439767B46 /* BirthDataInputView.swift in Sources */,
+				1188E32CE356592C274792A2 /* DailyCheckInView.swift in Sources */,
+				1FDC60546C8CE46F09A7C0DA /* HomeDashboardView.swift in Sources */,
+				BA9FC29093944434F334E11E /* LogsView.swift in Sources */,
+				BE9CAF1A363F2D2A5C2762A5 /* Models.swift in Sources */,
+				2B5CE1F21C178F2742C0F432 /* NetworkService.swift in Sources */,
+				A466F30AA94F2B8D03144B82 /* PodSpaceView.swift in Sources */,
+				9285306A523939FFEB21B2F2 /* PodsView.swift in Sources */,
+				6A5572E2F2FEFAE250F8D90D /* ProfileView.swift in Sources */,
+				CACF348B8AAB865ADE181625 /* QuestionnaireView.swift in Sources */,
+				D647CDBEFED0DCE14CC53D9D /* ResonanceNetworkApp.swift in Sources */,
+				9F5894071C60CCE75DA31612 /* ThemeManager.swift in Sources */,
+				AD71FEF4261B7A0FAC8953DD /* WalkthroughView.swift in Sources */,
+				2150FC121EABE4F190A4489B /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		26C87658DB90D6F5864D3600 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2098240FC1C83C64C5BC4F0C /* Pods-ResonanceNetwork.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				BUNDLE_DISPLAY_NAME = "Resonance Network";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				INFOPLIST_FILE = Sources/Info.plist;
+				INFOPLIST_KEY_PrivacyManifestPath = Resources/PrivacyInfo.xcprivacy;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AlexisMcmillion.ResonanceNetwork;
+				PRODUCT_NAME = ResonanceNetwork;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		360902D0E328BF20566DF369 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		72F7BA921A6D84C5381515CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F9402322137FBC26C23355E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD90D0EF8945A7F454E97808 /* Pods-ResonanceNetwork.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				BUNDLE_DISPLAY_NAME = "Resonance Network";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				INFOPLIST_FILE = Sources/Info.plist;
+				INFOPLIST_KEY_PrivacyManifestPath = Resources/PrivacyInfo.xcprivacy;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.AlexisMcmillion.ResonanceNetwork;
+				PRODUCT_NAME = ResonanceNetwork;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C2AB407B9234F3DA16711FC /* Build configuration list for PBXNativeTarget "ResonanceNetwork" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26C87658DB90D6F5864D3600 /* Debug */,
+				F9402322137FBC26C23355E4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9504D2ED954F9CDF611A0B92 /* Build configuration list for PBXProject "ResonanceNetwork" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				360902D0E328BF20566DF369 /* Debug */,
+				72F7BA921A6D84C5381515CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6E8D4876E5217038F52E9CE9 /* Project object */;
+}

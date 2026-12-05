@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.synthai.computer'
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+    ndkVersion "27.0.12077973"
+    defaultConfig {
+        applicationId 'org.synthai.computer'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        manifestPlaceholders = [computerLabel: 'Synthia Computer']
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    externalNativeBuild { cmake { path 'CMakeLists.txt'; version '3.22.1' } }
+    sourceSets { main { jniLibs.srcDirs = ['libnode/bin', 'src/main/jniLibs'] } }
+    androidResources { noCompress += 'runtimepart' }
+    packaging { jniLibs { useLegacyPackaging = true } }
+    buildTypes {
+        debug {
+            if (project.hasProperty('autoMindPilot')) {
+                applicationIdSuffix '.automindpilot'
+                manifestPlaceholders = [computerLabel: 'Synthia Computer · AutoMind Pilot']
+            }
+        }
+        release { minifyEnabled false }
+    }
+}
+
+dependencies { implementation 'org.tukaani:xz:1.10' }
+
+if (project.hasProperty('autoMindPilot')) {
+    tasks.named('preBuild').configure {
+        doFirst {
+            [
+                'src/main/assets/computer-assets.zip',
+                'src/main/assets/web/runtime/automind-r16-arm64/part-000.runtimepart',
+                'src/main/jniLibs/arm64-v8a/libproot.so'
+            ].each { asset ->
+                if (!file(asset).isFile() || file(asset).length() == 0) {
+                    throw new GradleException("Missing AutoMind pilot asset: " + asset)
+                }
+            }
+        }
+    }
+}

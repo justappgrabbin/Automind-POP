@@ -1,0 +1,33 @@
+{
+  "settingsResident": "4f71a84e68e243c1a4b81768a599700b",
+  "appsResident": "4f71a84e68e243c1a4b81768a599700b",
+  "options": [
+    {
+      "text": "Stellar Proximology Lab \u00b7 lab",
+      "value": "stellar-lab",
+      "disabled": false
+    },
+    {
+      "text": "QA Focus Game \u00b7 game",
+      "value": "737f8d7cc58443ad97f15be88a0ecc57",
+      "disabled": false
+    },
+    {
+      "text": "QA Planning App \u00b7 app",
+      "value": "406fa988a8f84fe388238ea04a9a2477",
+      "disabled": false
+    },
+    {
+      "text": "QA Notes Function \u00b7 functionality",
+      "value": "f5a5bc51b5a54538962e7233b47a87ca",
+      "disabled": false
+    },
+    {
+      "text": "QA Walk Activity \u00b7 activity",
+      "value": "b8df53a1031c47408ef2d0b1d8e5d943",
+      "disabled": false
+    }
+  ],
+  "enabled": false,
+  "time": "18:00"
+}

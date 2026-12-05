@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "deliberate_response_order": "body completed before delayed overview",
+  "report_requests": [
+    "overview",
+    "body"
+  ],
+  "final_visible_map": "NATIVE MAP / BODY",
+  "all_models_off": true,
+  "all_download_jobs_idle": true,
+  "model_configuration_posts": [],
+  "unexpected_fetch_progress": false,
+  "console_errors": [],
+  "page_errors": []
+}

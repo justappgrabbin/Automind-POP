@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "control": "Initial resource inventory",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog 1",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 automatic-generation condition",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 five perspectives",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 thirteen-field address rows",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 address columns",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog 2",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 automatic-generation condition",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 five perspectives",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 thirteen-field address rows",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 address columns",
+      "observed": "passed"
+    },
+    {
+      "control": "Electromagnetic and composite output",
+      "observed": "passed"
+    },
+    {
+      "control": "Transit calculation",
+      "observed": "passed"
+    },
+    {
+      "control": "MyLife AutoMind assistance",
+      "observed": "passed"
+    },
+    {
+      "control": "Evidence Memory observable output",
+      "observed": "passed"
+    },
+    {
+      "control": "Library exact-quote retrieval",
+      "observed": "passed"
+    },
+    {
+      "control": "Cultivation development plan",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual cultivation review",
+      "observed": "passed"
+    },
+    {
+      "control": "Unavailable model produces explicit failure",
+      "observed": "passed"
+    },
+    {
+      "control": "Resource boundary disclosure",
+      "observed": "passed"
+    },
+    {
+      "control": "Exact model exercise gated by installation",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone chart remains usable",
+      "observed": "passed"
+    },
+    {
+      "control": "No horizontal page overflow",
+      "observed": "passed"
+    }
+  ],
+  "console_errors": []
+}

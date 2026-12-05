@@ -1,3 +1,31 @@
+# AutoMind — one application
+
+Everything runs as one AutoMind app at one address. AutoMind POP is the front door and keeps all of
+its own tabs (MIMO, MYLIFE, Decide, Coach, Projects, Computer missions, My data, Synthia Swarm).
+The other parts are rooms in the same navigation, each running its own original code and data:
+
+| Room | Part | Source |
+| --- | --- | --- |
+| Resonance Network | AutoMind × Resonance Network r1.6 (residents, Human Design, Jyotish, MyLife, Decide, Library, Coach, Ideas, cultivation, Stellar Lab) | `vendor/resonance` (newest release; GitHub `automind-resonance-network` is r1.5 — its `bootstrap.sh` is carried over). Releases r1.0–r1.5 with their verification records: `vendor/resonance-releases` |
+| Computer Bridge | AutoMind Personal Computer r1.1 (mission control, editor and revisions, artifacts, Application Runner, State Space, MCP for agents) with the Resonance plan import | `vendor/computer-bridge`; r1.0 kept in `vendor/computer-bridge-r1.0` |
+| Synthia Organism | Codex2 Synthia Computer desktop, construction worker, learning, generative structure analysis; reads the same Resonance residents | `vendor/organism` (+ pinned donors Back-up-, Simlish, Generative-address-system) |
+| Autoassembler | AutoMind Studio — Drive locator, mesh assembler, layout editor, quantizer | `vendor/autoassembler` |
+| r65 Primitives | Synthia r65, r65.1, r65.2 primitive sets | `vendor/synthia-r65-primitive` |
+
+```sh
+npm run setup     # once: Python envs, builds, donor submodules, Synthia's Docker worker
+npm start         # http://127.0.0.1:8787
+```
+
+Data lives under `local-data/automind/` (`AUTOMIND_DATA_ROOT` to move it). The Computer Bridge owner
+token is in `local-data/automind/computer/secrets/.admin-token`; leave its API URL blank when signing in.
+Agents connect to the Computer's MCP at `http://127.0.0.1:8787/mcp` with the agent token.
+`npm run start:workspace` still starts the POP workspace alone, exactly as before.
+
+How the one address works: `src/automind-server.mjs` starts each part on an internal loopback port and
+serves it under `/rooms/<name>/`. A room's own absolute requests (for example `/api/status`, which both
+Resonance and Synthia have) are returned to the room the page came from, so the originals run unchanged.
+
 # AutoMind POP
 
 ## Run the Linux workspace

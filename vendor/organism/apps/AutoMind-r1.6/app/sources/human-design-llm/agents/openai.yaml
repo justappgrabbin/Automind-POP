@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Design LLM"
+  short_description: "人类图排盘、BodyGraph、全盘天赋与使命解读，以及基于真实盘面的 AI 咨询。"
+  default_prompt: "Use $human-design to calculate my Human Design BodyGraph, then explain my decisions, talents, profile path, relationships, work, and life direction from the whole chart without inventing chart facts."
