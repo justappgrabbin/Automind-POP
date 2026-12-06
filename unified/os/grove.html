@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c1c"><title>Grove · AutoMind</title><link rel="stylesheet" href="/os/grove.css"></head>
+<body><main><h1>Grove</h1><p class="sub">Apps and tools</p><div id="groups"></div></main>
+<script type="module">
+import { APPS } from '/os/apps.js';
+const g = document.getElementById('groups');
+for (const [label, apps] of APPS) {
+  const h = document.createElement('h2'); h.textContent = label;
+  const list = document.createElement('div'); list.className = 'grid';
+  for (const [name, href] of apps) { const a = document.createElement('a'); a.href = href; a.textContent = name; list.append(a); }
+  g.append(h, list);
+}
+</script><script src="/os/taskbar.js"></script></body></html>

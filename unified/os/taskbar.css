@@ -1,0 +1,7 @@
+.am-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:grid;grid-template-columns:repeat(5,1fr);height:calc(60px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);background:rgba(18,12,28,.96);border-top:1px solid rgba(255,255,255,.16);font:11px/1.2 system-ui,sans-serif}
+.am-bar a,.am-bar span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b9aac8;text-decoration:none;border-radius:12px}
+.am-bar a[aria-current]{color:#f6f0fb}.am-bar a[aria-current] svg{stroke:#c9a7ef}
+.am-bar span{opacity:.45}
+.am-bar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am-bar-pad{height:calc(66px + env(safe-area-inset-bottom))}
+.am-swarm .swarm-taskbar{bottom:calc(60px + env(safe-area-inset-bottom))!important}
