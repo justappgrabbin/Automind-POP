@@ -1,19 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { DockerProjectRunner } from './construction-worker.mjs';
+import { LocalProjectRunner } from './construction-worker.mjs';
 import { PaperRuntimeSandbox } from '../engines/unified-execution-spine/src/pure-synthia/integration/paper-runtime-sandbox.js';
 
 /** Preserve the existing semantic execution pipeline and virtual-file contract,
  * but execute its JavaScript realizations only inside the qualified container.
  * Original donor source remains unchanged. No host-eval fallback is permitted. */
 export class IsolatedLegacySandbox extends PaperRuntimeSandbox {
-  constructor() { super({ allowHostFallback: false }); this.runner = new DockerProjectRunner(); }
+  constructor() { super({ allowHostFallback: false }); this.runner = new LocalProjectRunner(); }
   async executeJavaScript(source, { payload = {}, context = {}, files = [] } = {}) {
     if (files.length) await this.mount(files);
     const availability = await this.runner.available();
-    if (!availability.available) throw new Error('ISOLATED_RUNTIME_UNAVAILABLE: prepare the pinned local Docker worker; host execution is disabled');
+    if (!availability.available) throw new Error('ISOLATED_RUNTIME_UNAVAILABLE: the local runner is not available');
     const input = { source: String(source), payload, context, files: this.vfs.snapshot().map(file => ({ path: file.path, bytes: Array.from(file.bytes ?? []) })) };
     const wrapper = `const fs=require('node:fs');
-const input=JSON.parse(fs.readFileSync('/work/input.json','utf8'));
+const input=JSON.parse(fs.readFileSync(require('node:path').join(process.cwd(),'input.json'),'utf8'));
 const files=new Map(input.files.map(file=>[file.path,Uint8Array.from(file.bytes)]));
 const bytes=value=>typeof value==='string'?new TextEncoder().encode(value):Uint8Array.from(value);
 const vfs={readBytes:path=>files.get(path),readText:path=>new TextDecoder().decode(files.get(path)),write:(path,value)=>files.set(path,bytes(value)),exists:path=>files.has(path),list:prefix=>[...files.keys()].filter(path=>path.startsWith(prefix)),remove:path=>files.delete(path)};

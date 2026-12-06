@@ -39,6 +39,8 @@ async def _lifespan(a):
     async with _resonance_lifespan(a):
         yield
 app.router.lifespan_context = _lifespan
+from .synthia_proxy import SynthiaProxy
+app.add_middleware(SynthiaProxy)
 @app.get("/manifest.webmanifest", include_in_schema=False)
 def manifest():
     return FileResponse(ROOT / "unified/manifest.webmanifest", media_type="application/manifest+json")

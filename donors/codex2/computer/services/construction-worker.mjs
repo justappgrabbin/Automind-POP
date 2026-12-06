@@ -1,25 +1,37 @@
-import { mkdir, mkdtemp, writeFile, rm, chmod } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { spawn } from 'node:child_process';
 import { digest, safePath } from './project-research.mjs';
-const exec = promisify(execFile);
 let executionQueue = Promise.resolve();
-export const NODE_IMAGE = 'node@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee';
 const KEY = 'computer.construction';
-const dockerEnv = () => {
-  const env = { ...process.env };
-  for (const key of ['DOCKER_HOST', 'DOCKER_CONTEXT', 'DOCKER_TLS', 'DOCKER_TLS_VERIFY', 'DOCKER_CERT_PATH']) delete env[key];
-  return env;
-};
-const docker = args => exec('docker', [process.platform === 'win32' ? '--host=npipe:////./pipe/docker_engine' : '--host=unix:///var/run/docker.sock', ...args], { env: dockerEnv(), timeout: 65000, maxBuffer: 250000 });
-export class DockerProjectRunner {
-  async cancel(jobId) { await docker(['rm', '-f', `synthia-${jobId}`]).catch(() => {}); }
-  async available() {
-    try { await docker(['image', 'inspect', NODE_IMAGE]); return { available: true, image: NODE_IMAGE }; }
-    catch (error) { return { available: false, image: NODE_IMAGE, reason: String(error.message).slice(0, 1000) }; }
-  }
+// Runs on the device itself (phone or computer) — no Docker. Each job gets a
+// throwaway copy of the files, a clean environment with no credentials or proxy
+// settings, a memory cap and a hard 60-second kill; the copy is deleted afterwards.
+// Unlike the earlier Docker runner it cannot cut network access (a phone app has no
+// root to do that); the result records the isolation that actually applied.
+const RUN_ENV = () => ({ PATH: process.env.PATH || '/usr/local/bin:/usr/bin:/bin', HOME: '', LANG: 'C.UTF-8', CI: '1', NODE_OPTIONS: '--max-old-space-size=256' });
+const ISOLATION = 'local-process/disposable-copy/clean-env/node-permission-fs-jail/memory-capped/60s-kill (network not blocked)';
+// Node's permission model confines file reads/writes to the job folder (plus Node's own install for npm).
+const NODE_PREFIX = dirname(dirname(process.execPath));
+const jail = dir => `--permission --allow-fs-read=${dir}/* --allow-fs-read=${dir} --allow-fs-read=${NODE_PREFIX}/* --allow-fs-write=${dir}/* --allow-fs-write=${dir} --allow-child-process --max-old-space-size=256`;
+const children = new Map();
+function runShell(command, cwd, env, timeoutMs, jobId) {
+  return new Promise(resolve => {
+    const child = spawn('sh', ['-c', command], { cwd, env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    if (jobId) children.set(jobId, child.pid);
+    let stdout = '', stderr = '', killed = false;
+    const cap = (a, d) => (a + d).slice(-250000);
+    child.stdout.on('data', d => { stdout = cap(stdout, d); });
+    child.stderr.on('data', d => { stderr = cap(stderr, d); });
+    const timer = setTimeout(() => { killed = true; try { process.kill(-child.pid, 'SIGKILL'); } catch {} }, timeoutMs);
+    child.on('close', code => { clearTimeout(timer); resolve({ code, stdout, stderr, killed }); });
+    child.on('error', error => { clearTimeout(timer); resolve({ code: null, stdout, stderr: stderr + String(error.message), killed }); });
+  });
+}
+export class LocalProjectRunner {
+  async cancel(jobId) { const pid = children.get(jobId); if (pid) { try { process.kill(-pid, 'SIGKILL'); } catch {} children.delete(jobId); } }
+  async available() { return { available: true, runtime: 'local', isolation: ISOLATION }; }
   run(files, jobId, options) {
     const result = executionQueue.then(() => this.executeFiles(files, jobId, options));
     executionQueue = result.catch(() => {});
@@ -27,34 +39,19 @@ export class DockerProjectRunner {
   }
   async executeFiles(files, jobId, { command = 'npm run build && npm test', checks = ['npm run build', 'npm test'] } = {}) {
     const directory = await mkdtemp(join(tmpdir(), 'synthia-job-'));
-    const container = `synthia-${jobId}`;
     try {
-      await chmod(directory, 0o755);
       for (const file of files) {
         const target = join(directory, safePath(file.path));
-        await mkdir(dirname(target), { recursive: true }); await writeFile(target, file.content, { mode: 0o444 });
-        await chmod(target, 0o444);
-        for (let folder = dirname(target); folder !== directory; folder = dirname(folder)) await chmod(folder, 0o755);
+        await mkdir(dirname(target), { recursive: true }); await writeFile(target, file.content);
       }
-      // Source is read-only. All writes and child processes stay in a disposable
-      // container with no network, host credentials, daemon socket or host output mount.
-      const args = ['run', '--name', container, '--pull=never', '--network=none', '--read-only', '--cap-drop=ALL',
-        '--security-opt=no-new-privileges', '--pids-limit=64', '--memory=256m', '--cpus=1', '--user=65534:65534',
-        '--env=HOME=/tmp', ...['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY', 'http_proxy', 'https_proxy', 'all_proxy', 'no_proxy'].map(key => `--env=${key}=`),
-        '--tmpfs=/work:rw,exec,size=100m,mode=1777', '--tmpfs=/tmp:rw,noexec,size=16m,mode=1777',
-        '--mount', `type=bind,src=${directory},dst=/input,readonly`, '--workdir=/work', NODE_IMAGE,
-        '/usr/bin/timeout', '-s', 'KILL', '60', 'sh', '-c', 'cp -R /input/. /work/ && ' + command];
+      const env = { ...RUN_ENV(), HOME: directory, TMPDIR: directory, NODE_OPTIONS: jail(directory) };
       const startedAt = Date.now();
-      try {
-        const result = await docker(args);
-        return { ok: true, exitCode: 0, stdout: result.stdout, stderr: result.stderr, startedAt, finishedAt: Date.now(),
-          checks, image: NODE_IMAGE, isolation: 'network-none/read-only-root/non-root/resource-limited', scope: 'Declared commands exited zero; not a proof of arbitrary application behavior' };
-      } catch (error) {
-        return { ok: false, exitCode: typeof error.code === 'number' ? error.code : null, stdout: error.stdout ?? '', stderr: error.stderr ?? '',
-          error: error.message, timedOut: Boolean(error.killed), startedAt, finishedAt: Date.now(), checks, image: NODE_IMAGE };
-      }
+      const out = await runShell(command, directory, env, 60000, jobId);
+      const finishedAt = Date.now();
+      if (out.code === 0 && !out.killed) return { ok: true, exitCode: 0, stdout: out.stdout, stderr: out.stderr, startedAt, finishedAt, checks, runtime: 'local', isolation: ISOLATION, scope: 'Declared commands exited zero; not a proof of arbitrary application behavior' };
+      return { ok: false, exitCode: out.code, stdout: out.stdout, stderr: out.stderr, error: out.killed ? 'Timed out after 60 seconds' : `Command exited ${out.code}`, timedOut: out.killed, startedAt, finishedAt, checks, runtime: 'local', isolation: ISOLATION };
     } finally {
-      await docker(['rm', '-f', container]).catch(() => {});
+      children.delete(jobId);
       await rm(directory, { recursive: true, force: true });
     }
   }
@@ -63,7 +60,7 @@ export class DockerProjectRunner {
 /** Bounded PR44 checkpoint/receipt pattern on resident state, PR72-style
  * explicit proposal/approval and contained changes. No second job database. */
 export class ConstructionWorker {
-  constructor(computer, { runner = new DockerProjectRunner() } = {}) { this.computer = computer; this.runner = runner; this.pending = Promise.resolve(); }
+  constructor(computer, { runner = new LocalProjectRunner() } = {}) { this.computer = computer; this.runner = runner; this.pending = Promise.resolve(); }
   data() { return this.computer.state.get(KEY, { jobs: {}, events: [], approvals: [], artifacts: {} }); }
   async save(data, type, jobId, detail = {}) {
     data.events.push({ id: crypto.randomUUID(), at: Date.now(), type, jobId, ...detail });

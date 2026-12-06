@@ -7,7 +7,7 @@ import { ComputerRuntime } from '../ComputerRuntime.mjs';
 import { EventBus, StateStore, MemoryPersistence, Registry } from '../core/kernel.mjs';
 import { ContextualCapabilities } from '../services/contextual-capabilities.mjs';
 import { ProjectResearch, digest } from '../services/project-research.mjs';
-import { ConstructionWorker, DockerProjectRunner } from '../services/construction-worker.mjs';
+import { ConstructionWorker, LocalProjectRunner } from '../services/construction-worker.mjs';
 import { JsonFilePersistence } from '../runtime/json-file-persistence.mjs';
 import { ConversationExecution } from '../services/conversation-execution.mjs';
 
@@ -73,7 +73,7 @@ test('guarded plans reject paths, approval forgery, duplicate keys and unauthori
   research.close();
 });
 
-test('real unfinished application: import, defer, observe, repair, Docker build/tests, artifact and disk restart', { skip: process.env.SYNTHIA_DOCKER_TEST !== '1', timeout: 180000 }, async () => {
+test('real unfinished application: import, defer, observe, repair, local build/tests, artifact and disk restart', { timeout: 180000 }, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'synthia-acceptance-'));
   let research;
   const proof = [];
@@ -94,14 +94,16 @@ test('real unfinished application: import, defer, observe, repair, Docker build/
     assert.ok(before.reasons.some(reason => reason.includes('settings.mjs')));
     proof.push({ stage: 'genuine-missing-source', capability: before });
     const worker = await new ConstructionWorker(computer).boot();
-    assert.equal((await worker.runner.available()).available, true, 'Docker image must be provisioned for real acceptance');
+    assert.equal((await worker.runner.available()).available, true, 'local runner must be available');
     const sentinel = join(directory, 'host-only-marker');
     await writeFile(sentinel, 'host boundary fixture');
     const conversation = new ConversationExecution(computer);
+    // Docker hid the host file (existsSync false); the on-device runner refuses the read (ERR_ACCESS_DENIED).
+    // Either way the Legacy Run path cannot read a host-only file.
     const isolated = await conversation.executeArtifact({ name: 'isolation-check.js', type: 'javascript',
-      content: `const fs = await import('node:fs'); console.log(fs.existsSync(${JSON.stringify(sentinel)}));` });
+      content: `const fs = await import('node:fs'); let seen; try { seen = fs.existsSync(${JSON.stringify(sentinel)}); } catch (error) { seen = error.code; } console.log(String(seen));` });
     assert.equal(isolated.ok, true);
-    assert.deepEqual(isolated.result.result.stdout, ['false'], 'Legacy Run path cannot read a host-only file');
+    assert.ok(['false', 'ERR_ACCESS_DENIED'].includes(isolated.result.result.stdout[0]), 'Legacy Run path cannot read a host-only file');
     proof.push({ stage: 'legacy-execution-isolated', receipt: isolated });
     const submit = async (goal, changes, key) => {
       const job = await worker.propose({ projectId: project.id, goal, changes, requestKey: key });

@@ -15,4 +15,10 @@ export AUTOMIND_AGENT_TOKEN="${AUTOMIND_AGENT_TOKEN:-$(cat "$AUTOMIND_DATA_DIR/.
 export DASHBOARD_URL="${DASHBOARD_URL:-http://127.0.0.1:${PORT:-6969}/computer}"
 export COMPUTER_PUBLIC_URL="${COMPUTER_PUBLIC_URL:-$DASHBOARD_URL}"
 export RESONANCE_SEARCH_ROOT="${RESONANCE_SEARCH_ROOT:-$RESONANCE_DATA_ROOT/searches}"
+# Synthia organism desktop (Node), on an internal port; AutoMind serves it at /synthia/.
+export SYNTHIA_PORT="${SYNTHIA_PORT:-8765}" SYNTHIA_HOST=127.0.0.1 SYNTHIA_DATA_DIR="${SYNTHIA_DATA_DIR:-$AUTOMIND_HOME/synthia}" SYNTHIA_AUTOMIND_PORT="${PORT:-6969}"
+mkdir -p "$SYNTHIA_DATA_DIR"
+if [ -d donors/codex2/computer/node_modules ] && command -v node >/dev/null 2>&1; then
+  (cd donors/codex2/computer && exec node host/server.mjs) &
+fi
 exec "${PYTHON:-python3}" -m uvicorn unified.app:app --host "${AUTOMIND_HOST:-127.0.0.1}" --port "${PORT:-6969}"
