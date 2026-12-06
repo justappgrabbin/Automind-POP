@@ -1,0 +1,37 @@
+name: AutoMind full Linux container
+on:
+  push:
+    branches: [integration/automind-linux-selfbuild]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Verify source checkout
+        run: |
+          git submodule status --recursive
+          if git submodule status --recursive | grep -E '^[-+U]'; then exit 1; fi
+          test -f vendor/organism/computer/host/server.mjs
+      - name: Build the existing full application
+        run: docker compose -f compose.unified.yaml build
+      - name: Start and test all rooms
+        run: |
+          docker compose -f compose.unified.yaml up -d
+          node scripts/smoke-unified-linux.mjs
+          docker compose -f compose.unified.yaml exec -T automind npm test
+          docker compose -f compose.unified.yaml restart
+          node scripts/smoke-unified-linux.mjs
+          docker compose -f compose.unified.yaml images
+      - name: Record diagnostics
+        if: always()
+        run: |
+          docker compose -f compose.unified.yaml ps
+          docker compose -f compose.unified.yaml logs --tail 100
+          docker compose -f compose.unified.yaml down
