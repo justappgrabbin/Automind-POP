@@ -1,0 +1,14 @@
+.git
+**/.git
+.pop
+.venv*
+**/.venv*
+local-data
+**/node_modules
+**/__pycache__
+**/.env
+**/.env.*
+**/secrets
+**/.npm-cache
+**/.pytest_cache
+morphogenesis--research-images--*.zip

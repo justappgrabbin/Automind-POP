@@ -1,0 +1,16 @@
+services:
+  automind:
+    build:
+      context: .
+      dockerfile: Dockerfile.unified
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - automind-unified-state:/data
+    init: true
+    environment:
+      AUTOMIND_PUBLIC_URL: http://127.0.0.1:8787
+      RESONANCE_MODEL_AUTO_DOWNLOAD: "0"
+    restart: unless-stopped
+volumes:
+  automind-unified-state:
