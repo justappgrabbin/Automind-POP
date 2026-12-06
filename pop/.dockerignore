@@ -1,0 +1,8 @@
+.git
+.pop
+.venv
+.automind-pop.local-state.json
+**/__pycache__
+**/node_modules
+**/.env
+**/.env.*

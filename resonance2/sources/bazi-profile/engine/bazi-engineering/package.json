@@ -1,0 +1,14 @@
+{
+  "name": "bazi-engineering",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local Bazi engineering skill helpers for Codex.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/test_calc_bazi.cjs"
+  },
+  "dependencies": {
+    "cantian-tymext": "^0.0.26",
+    "lunar-javascript": "^1.7.7"
+  }
+}

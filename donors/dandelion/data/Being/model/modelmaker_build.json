@@ -1,0 +1,19 @@
+{
+  "name": "social",
+  "parameters": 141056,
+  "device": "cpu",
+  "context_length": 128,
+  "layers": 2,
+  "heads": 2,
+  "embedding_size": 64,
+  "vocab_size": 512,
+  "epochs": 6,
+  "loss_history": [
+    6.22443151473999,
+    6.098899483680725,
+    6.016532897949219,
+    5.949312686920166,
+    5.87751305103302,
+    5.803999543190002
+  ]
+}

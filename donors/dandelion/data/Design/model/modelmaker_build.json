@@ -1,0 +1,19 @@
+{
+  "name": "creation",
+  "parameters": 141056,
+  "device": "cpu",
+  "context_length": 128,
+  "layers": 2,
+  "heads": 2,
+  "embedding_size": 64,
+  "vocab_size": 512,
+  "epochs": 6,
+  "loss_history": [
+    6.113453780903535,
+    5.853567824644201,
+    5.639784223893109,
+    5.462667605456184,
+    5.332523626439712,
+    5.227699896868537
+  ]
+}

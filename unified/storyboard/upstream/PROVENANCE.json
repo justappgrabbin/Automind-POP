@@ -1,0 +1,26 @@
+{
+  "upstream": "shijue-aid/aid-studio",
+  "commit": "69b2664d3536d9fe1c167c19e5b58333471c5fc4",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "6c1d1f6ced16b31ba197481b87901b28f9fecb39",
+      "size": 1095
+    },
+    {
+      "path": "frontend/web/utils/episodeTimelineExportGroups.ts",
+      "sha": "203f79ef32c6e4c7650ad92ad2168411baf28b9b",
+      "size": 2545
+    },
+    {
+      "path": "frontend/web/utils/episodeTimelineMap.ts",
+      "sha": "aab072e52332cdfcd50fee7633edcd3fad9402c1",
+      "size": 17122
+    },
+    {
+      "path": "frontend/web/utils/episodeTimelineTypes.ts",
+      "sha": "721c2364d9b51668f962bb97e8c39a84240f8a2d",
+      "size": 1477
+    }
+  ]
+}

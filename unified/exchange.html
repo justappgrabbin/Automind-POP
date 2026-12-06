@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21162e"><link rel="manifest" href="/manifest.webmanifest"><title>AutoMind · Resonance Exchange</title>
+<style>
+:root{color-scheme:dark;color:#f0e6f5;background:#160f22;font:16px/1.52 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}.nav{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;padding:.75rem 1rem;background:#21162e}.nav a{color:#e5ccec}.nav [aria-current]{color:#93eace;font-weight:bold}main{max-width:44rem;margin:auto;padding:1rem 1rem 4rem}h1,h2{margin:.3rem 0}.quiet{color:#dbc9e3}.panel,article{padding:1rem;border:1px solid #554764;border-radius:1rem;background:#21172f;margin:1rem 0;overflow-wrap:anywhere}label{display:block;margin:.6rem 0}button,input,select,textarea{font:inherit;border:1px solid #8d6ca9;border-radius:.6rem;padding:.55rem;color:#f2e6fb;background:#281c3a;max-width:100%}textarea,input:not([type=checkbox]),select{display:block;width:100%;min-width:0}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}button{cursor:pointer}button.primary,[aria-pressed=true]{background:#93eace;color:#192a25;font-weight:700}pre{white-space:pre-wrap;overflow:auto;max-height:24rem}details{margin:.5rem 0}summary{cursor:pointer}[hidden]{display:none!important}
+</style></head><body>
+<nav class="nav" aria-label="AutoMind workspace"><a href="/">Resonance</a><a href="/life-tools/">Life Tools</a><a href="/computer/">Computer</a><a href="/exchange/" aria-current="page">Exchange</a></nav>
+<main><small class="quiet">RESONANCE / EXCHANGE</small><h1>Connect by choice</h1>
+<p class="quiet">Compare skills, needs and goals with people you choose. Everything stays here unless you deliberately share a reviewed summary.</p>
+<section class="panel" id="locked" hidden><h2>Owner access</h2><form id="unlock"><label>Computer owner token<input id="owner" type="password" required autocomplete="off"></label><button class="primary">Open exchange</button></form></section>
+<div class="row" aria-label="Exchange screens"><button data-tab="matches" aria-pressed="true">Matches</button><button data-tab="share" aria-pressed="false">Make a file</button><button data-tab="import" aria-pressed="false">Import a file</button><button data-tab="placement" aria-pressed="false">Local placement</button><button data-tab="direct" aria-pressed="false">Direct sharing</button></div>
+<p id="status" role="status"></p>
+<section class="panel" data-panel="matches"><h2>Find overlaps</h2><form id="compare">
+<label>Compare against this local profile<select id="compare-person"><option value="">Select a profile</option></select></label>
+<label><input id="compare-centers" type="checkbox"> Compare chart centers when the other person shared theirs</label>
+<button class="primary">Check overlap</button></form>
+<div id="results"></div><details id="graph" hidden><summary>Original graph links</summary><div id="edges"></div></details></section>
+<section class="panel" data-panel="share" hidden><h2>Review what to share</h2><p class="quiet">Use an alias if you prefer. The file is readable by anyone you give it to. It never contains birth date, birth time, location or a full chart. Nothing is sent from this screen.</p>
+<form id="make"><label>Local profile<select id="share-person" required></select></label><label>Display name or alias<input id="alias" maxlength="90" required></label>
+<label>Skills to share<textarea id="skills" maxlength="1200"></textarea></label><label>Needs to share<textarea id="needs" maxlength="1200"></textarea></label>
+<label>Goals to share<textarea id="goals" maxlength="1200"></textarea></label><label>Interests to share<textarea id="interests" maxlength="1200"></textarea></label>
+<label>Dream to share<textarea id="dream" maxlength="320"></textarea></label><label><input id="include-centers" type="checkbox"> Also include my chart center states, not the full chart</label>
+<label><input id="allow-make" type="checkbox" required> I approve these fields for a local exchange file</label><button class="primary">Make summary file</button></form>
+<details><summary>Stop sharing an earlier summary</summary><p class="quiet">Give the revocation file to the same people. It removes the imported summary from AutoMind when they import it. It cannot erase copies they already downloaded.</p>
+<form id="revoke"><label><input type="checkbox" id="allow-revoke" required> Make a revocation file for the selected profile</label><button>Make revocation file</button></form></details>
+</section>
+<section class="panel" data-panel="import" hidden><h2>Review an incoming file</h2><p class="quiet">Only import a file you received directly from someone you trust. It is not identity proof and does not execute anything.</p>
+<label>AutoMind exchange file<input id="incoming" type="file" accept=".json,application/json"></label>
+<pre id="preview" hidden></pre><form id="accept" hidden><label><input id="allow-import" type="checkbox" required> I reviewed this file and want to import it locally</label><button class="primary">Import reviewed file</button></form>
+</section>
+<section class="panel" data-panel="placement" hidden>
+<h2>Place something locally</h2><p class="quiet">Place a note or an exact file in the original relationship graph. The graph uses these labels and tags, not the file contents. Nothing in this view is shared or executed.</p>
+<form id="place"><label>Local profile<select id="place-person" required></select></label>
+<label>Title<input id="place-title" required maxlength="180"></label>
+<label>Description<textarea id="place-description" maxlength="900"></textarea></label>
+<label>Tags (separated by commas)<input id="place-tags" maxlength="350"></label>
+<label>Type<select id="place-kind"><option value="">From file type, if known</option><option>project</option><option>idea</option><option>need</option><option>offer</option><option>resource</option><option>research</option><option>art</option><option>code</option><option>media</option><option>note</option><option>other</option></select></label>
+<label>Existing address (optional)<input id="place-address" maxlength="220"></label>
+<label>Exact attachment (optional, up to 250 MiB)<input id="place-file" type="file"></label>
+<label><input id="allow-place" type="checkbox" required> Keep these details and the selected file in this app</label>
+<div class="row"><button class="primary">Save local placement</button><button type="button" id="show-placements">Show existing placements</button></div></form>
+<div id="placement-results" aria-live="polite"></div>
+</section>
+<section class="panel" data-panel="direct" hidden><h2>Direct sharing</h2>
+<p class="quiet">One private-network receiver per send. Nothing is sent automatically. The other person needs a configured AutoMind peer receiver and must give you their pairing code privately.</p>
+<details><summary>Send a reviewed summary</summary>
+<form id="peer-send"><label>Your exact exchange or revocation file<input type="file" id="peer-file" accept=".json,application/json" required></label>
+<pre id="peer-preview" hidden></pre>
+<label>Receiver's private IP and port<input id="peer-address" placeholder="http://192.168.1.20:9061" maxlength="120" required></label>
+<label>Private pairing code<input type="password" id="peer-invite" autocomplete="off" maxlength="101" required></label>
+<label><input type="checkbox" id="peer-confirm" required> I reviewed the file and the receiver address, and want to send this one file</label><button class="primary">Send to this receiver</button></form></details>
+<details><summary>Pair a sender and review received files</summary>
+<p class="quiet">Pairing lets one trusted sender put one profile in your review inbox for seven days. It does not expose this app or allow anyone to import a summary for you. Share the code privately.</p>
+<form id="peer-pair"><label>Sender label<input id="peer-label" maxlength="80" required></label><label><input id="pair-confirm" type="checkbox" required> Create a private code for this sender</label><button class="primary">Create pairing code</button></form>
+<div id="peer-code-box" hidden><label>Private code<input id="peer-code" readonly autocomplete="off"></label><button type="button" id="clear-peer-code">Hide code</button></div>
+<button type="button" id="refresh-peers">Refresh pairings and inbox</button><div id="peer-pairs"></div><div id="peer-inbox"></div>
+</details></section></main>
+<script>
+const el=id=>document.getElementById(id),value=id=>el(id).value,status=s=>el('status').textContent=s;
+let token='',incoming=null;
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
+function stored(){try{const c=JSON.parse(localStorage.getItem('automind-computer-connection-v1')||'null'),u=new URL(c?.baseUrl||'/computer',location.origin);if(u.origin===location.origin&&u.pathname.replace(/\/$/,'')==='/computer'&&typeof c?.token==='string')return c.token;}catch{}return '';}
+async function api(action,fields={}){
+ const key=token||stored();if(!key){el('locked').hidden=false;throw new Error('Enter your Computer owner token.');}
+ const r=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({action,...fields})}),j=await r.json();
+ if(!r.ok){if(r.status===401){el('locked').hidden=false;token='';}throw new Error(typeof j.detail==='string'?j.detail:'Exchange request failed.');}
+ el('locked').hidden=true;return j;
+}
+function run(target,fn){target.disabled=true;Promise.resolve().then(fn).catch(e=>status(e.message)).finally(()=>target.disabled=false);}
+function route(){const name=['share','import','placement','direct'].includes(location.hash.slice(1))?location.hash.slice(1):'matches';for(const tab of document.querySelectorAll('[data-tab]'))tab.setAttribute('aria-pressed',String(tab.dataset.tab===name));for(const panel of document.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==name;}
+for(const tab of document.querySelectorAll('[data-tab]'))tab.onclick=()=>{location.hash=tab.dataset.tab;route();};
+window.addEventListener('hashchange',route);route();
+async function setup(){
+ const {residents}=await api('roster');
+ for(const k of ['compare-person','share-person','place-person'])el(k).replaceChildren(...[node('option','Select a profile'),...residents.map(r=>{const o=node('option',r.name);o.value=r.id;return o;})]);
+ for(const k of ['compare-person','share-person','place-person'])el(k).options[0].value='';
+ if(!residents.length)status('Add a profile in Resonance before preparing a file. You can still review an incoming file.');
+}
+el('unlock').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{token=value('owner').trim();el('owner').value='';await setup();});};
+function download(packet){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=packet.revoked?'automind-stop-sharing.json':'automind-exchange.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+el('make').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ const {package:p}=await api('prepare',{resident:value('share-person'),name:value('alias'),skills:value('skills'),needs:value('needs'),goals:value('goals'),interests:value('interests'),dream:value('dream'),includeCenters:el('include-centers').checked,approved:el('allow-make').checked});
+ el('allow-make').checked=false;download(p);status('Summary file prepared. Nothing was sent.');
+});};
+el('revoke').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ const {package:p}=await api('revoke',{resident:value('share-person'),approved:el('allow-revoke').checked});
+ el('allow-revoke').checked=false;download(p);status('Revocation file prepared. Nothing was sent.');
+});};
+el('incoming').onchange=async()=>{
+ el('accept').hidden=true;el('preview').hidden=true;el('allow-import').checked=false;incoming=null;
+ try{const file=el('incoming').files[0];if(!file)return;if(file.size>62000)throw new Error('Choose an exchange file under 62 KB.');
+   const parsed=JSON.parse(await file.text());if(parsed.format!=='automind-resonance-summary-v1')throw new Error('Not an AutoMind exchange file.');
+   incoming=parsed;el('preview').textContent=JSON.stringify(parsed,null,2);el('preview').hidden=false;el('accept').hidden=false;
+ }catch(e){status(e.message);}
+};
+el('accept').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ const result=await api('accept',{package:incoming,approved:el('allow-import').checked});
+ el('incoming').value='';el('incoming').dispatchEvent(new Event('change'));status(result.revoked?'Revocation recorded. The older summary no longer appears in matches.':'Reviewed summary imported locally.');
+});};
+el('compare').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ const {matches,peers,graph}=await api('network',{resident:value('compare-person'),compareCenters:el('compare-centers').checked});
+ el('results').replaceChildren();
+ el('results').append(node('p',peers.length+' imported summaries. Matches are starting points for a conversation, not judgments about people.'));
+ if(!matches.length)el('results').append(node('p','No matching terms yet.'));
+ for(const m of matches){const card=node('article','');card.append(node('h3',m.peerName));for(const reason of m.reasons)card.append(node('p',reason));el('results').append(card);}
+ el('graph').hidden=!graph.edges.length;el('edges').replaceChildren(...graph.edges.slice(0,100).map(e=>node('p',e.relation+' → '+e.to.replace(/^term:/,''))));
+ status('Compared on this device. Nothing was sent.');
+});};
+
+async function placedItems(resident){
+  const {items}=await api('placements',{resident});
+  if(value('place-person')!==resident)return;
+  const output=el('placement-results');output.replaceChildren();
+  if(!items.length)output.append(node('p','No local items placed for this profile yet.'));
+  for(const item of items){
+    const card=node('article','');card.append(node('h3',item.title),
+      node('p',item.kind+' · '+item.placement.reason));
+    if(item.description)card.append(node('p',item.description));
+    if(item.address)card.append(node('p','Existing address: '+item.address));
+    if(item.placement.anchors.length){
+      const list=node('ul','');
+      for(const anchor of item.placement.anchors)list.append(node('li',anchor.label+' · '+anchor.terms.join(', ')));
+      card.append(list);
+    }else card.append(node('p','Retained without a relationship yet.'));
+    if(item.hasFile){
+      const get=node('button','Download exact file');get.type='button';
+      card.append(node('small',item.filename+' · '+item.bytes.toLocaleString()+' bytes · SHA-256 '+item.sha256),get);
+      get.onclick=()=>run(get,async()=>{
+        const r=await fetch('./items/'+encodeURIComponent(item.id)+'/attachment',{headers:{Authorization:'Bearer '+(token||stored())}});
+        if(!r.ok)throw new Error('Could not retrieve this local file.');
+        const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download=item.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+      });
+    }
+    output.append(card);
+  }
+}
+el('place-person').onchange=()=>el('placement-results').replaceChildren();
+el('show-placements').onclick=e=>run(e.currentTarget,async()=>{
+  if(!value('place-person'))throw new Error('Choose a local profile first.');
+  await placedItems(value('place-person'));
+});
+el('place').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+  const key=token||stored();if(!key){el('locked').hidden=false;throw new Error('Enter your Computer owner token.');}
+  const file=el('place-file').files[0],resident=value('place-person');
+  if(file&&file.size>250*1024*1024)throw new Error('This attachment is larger than 250 MiB.');
+  const meta={resident,title:value('place-title'),description:value('place-description'),tags:value('place-tags'),kind:value('place-kind'),address:value('place-address'),filename:file?.name||'',mime:file?.type||'',approved:el('allow-place').checked};
+  const r=await fetch('./items',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/octet-stream','X-AutoMind-Placement':encodeURIComponent(JSON.stringify(meta))},body:file||''});
+  const response=await r.json();if(!r.ok)throw new Error(typeof response.detail==='string'?response.detail:'Placement was not saved.');
+  for(const id of ['place-title','place-description','place-tags','place-kind','place-address','place-file'])el(id).value='';
+  el('allow-place').checked=false;
+  status('Item placed locally. Nothing was shared.');
+  await placedItems(resident);
+});};
+
+
+let peerPacket=null;
+el('peer-file').onchange=async()=>{
+ peerPacket=null;el('peer-preview').hidden=true;el('peer-confirm').checked=false;
+ const file=el('peer-file').files[0];if(!file)return;
+ try{
+   if(file.size>22500)throw new Error('Use a reviewed AutoMind exchange JSON file under 22.5 KB.');
+   const packet=JSON.parse(await file.text());
+   if(packet?.format!=='automind-resonance-summary-v1')throw new Error('Choose an AutoMind exchange file.');
+   if(el('peer-file').files[0]!==file)return;
+   peerPacket=packet;el('peer-preview').textContent=JSON.stringify(packet,null,2);el('peer-preview').hidden=false;
+ }catch(e){status(e.message);}
+};
+el('peer-address').oninput=()=>{el('peer-confirm').checked=false;};
+el('peer-invite').oninput=()=>{el('peer-confirm').checked=false;};
+el('peer-send').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ if(!peerPacket)throw new Error('Select and review the exact file first.');
+ await api('peer-send',{package:peerPacket,address:value('peer-address'),invite:value('peer-invite'),approved:el('peer-confirm').checked});
+ el('peer-invite').value='';el('peer-confirm').checked=false;
+ status('The receiver accepted this file into their review inbox. It is not imported yet.');
+});};
+el('clear-peer-code').onclick=()=>{el('peer-code').value='';el('peer-code-box').hidden=true;};
+async function peerInbox(){
+ const {pairs,pending}=await api('peer-state');
+ el('peer-pairs').replaceChildren(node('h3','Active pairings'));
+ for(const pair of pairs){
+  const card=node('article',pair.label);card.append(node('p','Expires '+new Date(pair.expires*1000).toLocaleDateString()));
+  const button=node('button','Close pairing');button.type='button';
+  button.onclick=()=>run(button,async()=>{
+   if(!window.confirm('Stop accepting new packets from '+pair.label+'?'))return;
+   await api('peer-close',{pair:pair.id,approved:true});el('clear-peer-code').click();await peerInbox();
+  });card.append(button);el('peer-pairs').append(card);
+ }
+ el('peer-inbox').replaceChildren(node('h3','Awaiting review'));
+ if(!pending.length)el('peer-inbox').append(node('p','No new files to review.'));
+ for(const item of pending){
+  const card=node('article','');
+  card.append(node('h4',item.label),node('pre',JSON.stringify(item.package,null,2)));
+  for(const [action,label] of [['peer-accept','Import reviewed file'],['peer-decline','Decline file']]){
+   const b=node('button',label);b.type='button';
+   b.onclick=()=>run(b,async()=>{
+    if(!window.confirm(label+' from '+item.label+'?'))return;
+    await api(action,{packetId:item.id,digest:item.digest,approved:true});await peerInbox();
+   });card.append(b);
+  }
+  el('peer-inbox').append(card);
+ }
+}
+el('refresh-peers').onclick=e=>run(e.currentTarget,peerInbox);
+el('peer-pair').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{
+ const result=await api('peer-create',{label:value('peer-label'),approved:el('pair-confirm').checked});
+ el('peer-code').value=result.invite;el('peer-code-box').hidden=false;el('pair-confirm').checked=false;
+ el('peer-code').focus();el('peer-code').select();
+ await peerInbox();
+});};
+
+setup().catch(e=>status(e.message));
+</script></body></html>

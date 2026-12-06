@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21162e"><link rel="manifest" href="/manifest.webmanifest"><title>AutoMind · Foundry</title>
+<style>
+:root{color-scheme:dark;color:#f0e6f5;background:#160f22;font:16px/1.55 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}.nav{display:flex;flex-wrap:wrap;gap:.25rem .8rem;padding:.75rem 1rem;background:#21162e}.nav a{color:#e5ccec}.nav [aria-current]{color:#93eace;font-weight:bold}main{max-width:46rem;margin:auto;padding:1rem 1rem 4rem}h1,h2{margin:.3rem 0}p{color:#dbc9e3}.eyebrow{font-size:.85rem;color:#93eace}.panel,article{padding:1rem;border:1px solid #554764;border-radius:1rem;background:#21172f;margin:1rem 0;overflow-wrap:anywhere}label{display:block;margin:.6rem 0}button,input,select,textarea{font:inherit;border:1px solid #8d6ca9;border-radius:.6rem;padding:.55rem;color:#f2e6fb;background:#281c3a;max-width:100%}textarea{display:block;width:100%;min-height:6rem}input:not([type=checkbox]){display:block;width:100%;min-width:0}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}button{cursor:pointer}button.primary,[aria-pressed=true]{background:#93eace;color:#192a25;font-weight:700}.compact{font-size:.9rem}pre{white-space:pre-wrap;overflow:auto;max-height:30rem}details{margin:.5rem 0}summary{cursor:pointer}.status{min-height:1.6rem}[hidden]{display:none!important}
+</style></head><body>
+<nav class="nav" aria-label="AutoMind workspace"><a href="/">Resonance</a><a href="/life-tools/">Life Tools</a><a href="/computer/">Computer</a><a href="/source-lab/">Source Lab</a><a href="/foundry/" aria-current="page">Foundry</a><a href="/exchange/">Exchange</a></nav>
+<main><p class="eyebrow">COMPUTER / FOUNDRY</p><h1>Build and verify here</h1><p><a href="/storyboard/">Open storyboard and timeline</a></p>
+<div class="row"><button data-tab="model" aria-pressed="true">Model Maker</button><button data-tab="ledger" aria-pressed="false">Encounter ledger</button><button data-tab="research" aria-pressed="false">Research</button><button data-tab="specialists" aria-pressed="false">Specialists</button><button data-tab="gguf" aria-pressed="false">Local GGUF</button><button data-tab="chitra" aria-pressed="false">Local images</button><button data-tab="evolution" aria-pressed="false">Code drafts</button></div>
+<section class="panel" id="locked" hidden><h2>Owner access</h2><form id="unlock"><label>Computer owner token<input id="owner" type="password" required autocomplete="off"></label><button class="primary">Open Foundry</button></form><p class="compact">The token is kept in this screen for this visit.</p></section>
+<p class="status" id="status" role="status"></p>
+<section class="panel" id="model-panel">
+ <h2>TRIDENT Model Maker</h2><p id="runtime">Checking the local runtime…</p>
+ <form id="design"><h3>Save a model design</h3>
+  <label>Theme<input id="theme" required maxlength="300"></label><label>Role<input id="role" required maxlength="300"></label><label>Direction<input id="direction" required maxlength="300"></label>
+  <p>Choose at least one head.</p><div class="row"><label><input type="checkbox" name="heads" value="code"> Code</label><label><input type="checkbox" name="heads" value="math"> Math</label><label><input type="checkbox" name="heads" value="research" checked> Research</label></div>
+  <label>Memory budget in MiB<input id="memory" type="number" min="1024" max="32768" value="2048"></label>
+  <label>Maximum training steps<input id="maximum" type="number" min="1" max="128" value="32"></label>
+  <button class="primary">Save design</button>
+ </form>
+ <div id="registered" hidden><p id="specification"></p><p id="active"></p><div class="row"><button id="refresh">Refresh revisions</button><button id="rollback">Roll back active revision</button></div><div id="revisions"></div></div>
+ <details id="trainbox" hidden><summary>Train a revision</summary><form id="train">
+  <p class="compact">Each JSONL line is a prompt, response and head. Use distinct prompts in the training and holdout sets.</p>
+  <label>Training JSONL<textarea id="corpus" required></textarea></label><label>Held-out evaluation JSONL<textarea id="holdout" required></textarea></label>
+  <label>Head<select id="head"></select></label><label>Steps<input id="steps" type="number" min="1" max="128" value="16"></label>
+  <label><input type="checkbox" id="trainingApproval" required> Approve these exact files for local training and evaluation</label><button class="primary">Train and evaluate</button>
+ </form></details>
+ <details id="generatebox" hidden><summary>Try the active model</summary><form id="generate"><label>Prompt<textarea id="prompt" required maxlength="2000"></textarea></label><button class="primary">Generate locally</button></form></details>
+</section>
+<section class="panel" id="ledger" hidden>
+ <h2>ARLM encounter ledger</h2><p>Start from a qualified TRIDENT revision and verified Field Tools address and perspective. The ledger preserves source references, evidence and exact encounter approval.</p>
+ <div class="row"><button id="init-ledger">Initialize ledger</button><button id="history">Read history</button></div>
+ <details><summary>Record, verify, and inspect</summary><form id="ledger-action">
+  <label>Action<select id="act"><option value="record">Record encounter</option><option value="index-evidence">Index evidence</option><option value="interpret">Interpret with evidence</option><option value="inference-artifact">Build inference artifact</option><option value="dataset-build">Audit training dataset</option><option value="approve">Approve verified encounter</option><option value="interpretation-artifacts">Inspect interpretation artifacts</option><option value="rollback">Restore an earlier ledger revision</option></select></label>
+  <label data-option="encounter" hidden>Encounter revision<input id="encounter" type="number" min="1"></label>
+  <label data-option="evidence" hidden>Evidence revision<input id="evidence" type="number" min="1"></label><label data-option="revision" hidden>Ledger revision<input id="revision" type="number" min="1"></label>
+  <label data-option="request">Original request JSON<textarea id="request"></textarea></label>
+  <label data-option="inventory" hidden>Source and case inventory JSON<textarea id="inventory"></textarea></label>
+  <label data-option="labels" hidden>Labels and approvals JSON<textarea id="labels"></textarea></label>
+  <label data-option="anchor" hidden>Exact encounter ID<input id="anchor" maxlength="128"></label>
+  <label data-option="approval"><input type="checkbox" id="ledgerApproval"> Approve this exact local operation</label>
+  <button class="primary">Run selected action</button>
+ </form></details>
+ <button id="export">Download approved rows</button>
+</section>
+<section class="panel" id="research" hidden><h2>Dandelion Research</h2><p>Compare two groups using your own CSV. The original test shuffles group labels with a fixed seed and reports an exploratory result.</p>
+<form id="compare-research"><label>CSV with a header row<textarea id="research-csv" maxlength="400000" required></textarea></label><label>Group column<input id="research-group" required maxlength="100"></label><label>Numeric outcome column<input id="research-outcome" required maxlength="100"></label><label>Iterations<input id="research-iterations" type="number" min="100" max="1500" value="500"></label><button class="primary">Compare groups</button></form>
+<div id="research-summary" role="status"></div></section>
+<section class="panel" id="specialists" hidden><h2>Dandelion specialists</h2>
+<p>Use the original tiny local models and their specialist notebooks. Their proposals are experimental and are not verified expertise. No background tasks or checkout start here.</p>
+<button id="seeds">Check original model seeds</button>
+<form id="specialist-work"><label>Specialist<select id="specialist"><option value="Movement">Human Design and pattern matching</option><option value="Evolution">Science and research</option><option value="Being">Social communication</option><option value="Design">Creation and problem solving</option></select></label>
+<label>Action<select id="specialist-action"><option value="retrieve">Find original passages</option><option value="note">Save observation</option><option value="notebook">Read notebook</option><option value="chat">Ask this tiny model</option><option value="cycle">Run all four on this question</option></select></label>
+<label>Question or observation<textarea id="specialist-text" maxlength="1800"></textarea></label><button class="primary">Run local action</button></form>
+<button id="dandelion-download">Download latest research tool</button>
+</section>
+<details class="panel" id="receipt" hidden><summary>Engine receipt</summary><pre id="output"></pre></details>
+<section class="panel" id="evolution" hidden>
+<h2>Model Weaver code drafts</h2>
+<p>Propose a change to a saved Python file using an exact local GGUF. Review before saving a new workspace copy. Nothing generated runs.</p>
+<button type="button" id="evolution-load">Load workspaces and weights</button>
+<form id="evolution-propose">
+<label>Workspace<select id="evolution-project" required><option value="">Load workspaces first</option></select></label>
+<label>Python file<select id="evolution-path" required><option value="">Select a workspace</option></select></label>
+<details><summary>Exact original source</summary><pre id="evolution-source"></pre></details>
+<label>Requested change<textarea id="evolution-instruction" required maxlength="1200"></textarea></label>
+<label>Local GGUF checkpoint<select id="evolution-weight" required><option value="">Load local weights first</option></select></label>
+<label>Expected SHA-256<input id="evolution-sha" required minlength="64" maxlength="64" spellcheck="false"></label>
+<label><input type="checkbox" id="evolution-approve" required> Approve this source, instruction and model for one local draft</label>
+<button class="primary">Generate draft</button>
+</form>
+<p><button id="evolution-history" type="button">Open draft history</button></p>
+<div id="evolution-drafts"></div>
+<article id="evolution-review" hidden><h3>Review exact draft</h3><p id="evolution-facts"></p>
+<details><summary>Original source</summary><pre id="evolution-before"></pre></details>
+<details open><summary>Proposed source</summary><pre id="evolution-after"></pre></details>
+<form id="evolution-save"><label>Name for new workspace<input id="evolution-name" required maxlength="160"></label>
+<label><input type="checkbox" id="evolution-save-approve" required> Save this exact draft as a separate source copy, without running it</label>
+<button class="primary">Save new copy</button></form>
+<form id="evolution-reject"><label><input type="checkbox" id="evolution-reject-approve" required> Keep this draft in history as rejected</label>
+<button>Reject draft</button></form></article>
+</section>
+<section class="panel" id="chitra" hidden>
+<h2>Chitra Tiny</h2><p>Make a 256 × 256 image on this device. No prompt, output or model request is sent anywhere.</p>
+<p id="chitra-status">Check for the optional local weights first.</p><button type="button" id="chitra-refresh">Check local files</button>
+<form id="chitra-run"><label>Describe the image<textarea id="chitra-prompt" required maxlength="500"></textarea></label>
+<label>Seed<input id="chitra-seed" type="number" required min="0" max="2147483647" value="0"></label>
+<label>Steps<input id="chitra-steps" type="number" required min="8" max="50" value="24"></label>
+<label><input type="checkbox" id="chitra-approve" required> Run the pinned Chitra model once with these settings</label>
+<button class="primary">Generate locally</button></form>
+<figure id="chitra-result" hidden><img width="256" height="256" style="max-width:100%;height:auto" id="chitra-image" alt="AI-generated image"><figcaption id="chitra-caption"></figcaption><a id="chitra-save" download="automind-chitra.png">Save PNG</a></figure>
+</section>
+<section class="panel" id="gguf" hidden>
+<h2>Use local GGUF weights</h2>
+<p>This uses the original POP local model adapter. No weights are downloaded and no prompts leave the app. Copy a trusted GGUF file into <code>foundry/local-gguf</code> inside the private Computer data folder, then refresh.</p>
+<p id="gguf-status"></p><button type="button" id="gguf-refresh">Refresh local weights</button>
+<form id="gguf-run"><label>Local checkpoint<select id="gguf-weight" required></select></label>
+<label>Expected SHA-256<input id="gguf-digest" required minlength="64" maxlength="64" spellcheck="false"></label>
+<label>Prompt<textarea id="gguf-prompt" maxlength="2400" required></textarea></label>
+<label><input type="checkbox" id="gguf-approve" required> Use these exact weights and prompt for this one local completion</label>
+<button class="primary">Run local completion</button></form>
+<pre id="gguf-output" hidden></pre></section>
+</main><script>
+const el=id=>document.getElementById(id), value=id=>el(id).value;
+const status=(text)=>{el('status').textContent=text;};
+let token='',state=null,installed=false,view='model';
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n;}
+function receipt(value){el('receipt').hidden=false;el('receipt').open=true;el('output').textContent=typeof value==='string'?value:JSON.stringify(value,null,2);}
+function remember(){
+ try{const c=JSON.parse(localStorage.getItem('automind-computer-connection-v1')||'null'),u=new URL(c?.baseUrl||'/computer',location.origin);
+ if(u.origin===location.origin&&u.pathname.replace(/\/$/,'')==='/computer'&&typeof c?.token==='string')return c.token;}catch{} return '';
+}
+async function api(tool,action,x={}){
+ const key=token||remember();
+ if(!key){el('locked').hidden=false;throw new Error('Enter your Computer owner token.');}
+ const r=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({tool,action,...x})});
+ const j=await r.json();
+ if(r.status===401){token='';el('locked').hidden=false;}
+ if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'Foundry request failed.');
+ el('locked').hidden=true;return j;
+}
+const act=(button,fn)=>{button.disabled=true;status('Working locally…');Promise.resolve().then(fn).catch(e=>status(e.message)).finally(()=>{button.disabled=false;});};
+async function update(){
+ const data=await api('model','status');state=data.result;installed=data.cpuRuntimeInstalled;
+ el('runtime').textContent=installed?'Local CPU runtime is installed.':'Local CPU runtime is not installed. You can design a model here, but training and generation need TRIDENT’s optional PyTorch runtime.';
+ el('design').hidden=Boolean(state);el('registered').hidden=!state;el('trainbox').hidden=!state||!installed;el('generatebox').hidden=!installed||!state?.active;
+ if(!state)return;
+ const s=state.specification;
+ el('specification').textContent=s.architecture+' · '+s.heads.join(', ')+' · '+s.maxTrainingSteps+' steps max';
+ el('active').textContent=state.active?'Active '+state.active.head+' revision: '+state.active.revision:'No revision active.';
+ el('rollback').disabled=!installed||state.activationHistory.length<2;
+ el('head').replaceChildren(...s.heads.map(h=>{const option=node('option',h);option.value=h;return option;}));
+ el('steps').max=s.maxTrainingSteps;el('steps').value=Math.min(Number(el('steps').value),s.maxTrainingSteps);
+ el('revisions').replaceChildren();
+ for(const r of Object.values(state.revisions).reverse()){
+  const row=document.createElement('article');row.append(node('strong',r.head),node('p',r.revision),node('p',r.qualifiedHeads.length?'Qualified on held-out loss and local generation':'Not qualified'));
+  const inspect=node('button','Training evidence');inspect.onclick=()=>receipt(r);row.append(inspect);
+  for(const head of r.qualifiedHeads){const b=node('button','Activate '+head);b.disabled=!installed;b.onclick=()=>act(b,async()=>{receipt((await api('model','activate',{revision:r.revision,head})).result);await update();status('Qualified revision activated.');});row.append(b);}el('revisions').append(row);
+ }
+}
+for(const tab of document.querySelectorAll('[data-tab]'))tab.onclick=()=>{location.hash=tab.dataset.tab;route();};
+function route(){view=['ledger','research','specialists','gguf','chitra','evolution'].includes(location.hash.slice(1))?location.hash.slice(1):'model';for(const id of ['model','ledger','research','specialists','gguf','chitra','evolution']){el(id==='model'?'model-panel':id).hidden=id!==view;document.querySelector('[data-tab="'+id+'"]').setAttribute('aria-pressed',String(id===view));}}
+window.addEventListener('hashchange',route);route();
+el('unlock').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{token=value('owner').trim();el('owner').value='';await update();route();status('Foundry open.');});};
+el('design').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const heads=[...document.querySelectorAll('[name=heads]:checked')].map(x=>x.value);receipt((await api('model','design',{design:{theme:value('theme'),role:value('role'),direction:value('direction'),heads,hardware:{memoryMiB:Number(value('memory')),maxTrainingSteps:Number(value('maximum'))}}})).result);await update();route();status('Local model design saved.');});};
+el('train').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const {result}=await api('model','train',{head:value('head'),steps:Number(value('steps')),corpus:value('corpus'),holdout:value('holdout'),approved:el('trainingApproval').checked});el('trainingApproval').checked=false;receipt(result);await update();route();status(result.qualifiedHeads.length?'Training passed its holdout check. Review before activation.':'Training finished but did not qualify.');});};
+el('generate').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const {result}=await api('model','generate',{prompt:value('prompt')});receipt(result);status('Generated locally.');});};
+el('refresh').onclick=e=>act(e.currentTarget,async()=>{await update();route();status('Revisions checked.');});
+el('rollback').onclick=e=>act(e.currentTarget,async()=>{receipt((await api('model','rollback')).result);await update();route();status('Previous qualified revision restored.');});
+el('init-ledger').onclick=e=>act(e.currentTarget,async()=>{receipt((await api('ledger','init')).result);status('Encounter ledger initialized.');});
+el('history').onclick=e=>act(e.currentTarget,async()=>{receipt((await api('ledger','history')).result);status('Ledger history loaded.');});
+const sections={record:['request','approval'],'index-evidence':['encounter','request'],interpret:['encounter','evidence','request'],'inference-artifact':['encounter','evidence','request'],'dataset-build':['inventory','labels'],approve:['anchor','approval'],'interpretation-artifacts':['revision'],rollback:['revision','approval']};
+function ledgerMode(){for(const item of document.querySelectorAll('[data-option]'))item.hidden=!sections[value('act')].includes(item.dataset.option);}
+el('act').onchange=ledgerMode;ledgerMode();
+el('ledger-action').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const a=value('act'),x={};for(const k of sections[a]){
+ if(k==='approval')x.approved=el('ledgerApproval').checked;else if(['request','inventory','labels'].includes(k))x[k]=JSON.parse(value(k));else if(['encounter','evidence','revision'].includes(k))x[k]=Number(value(k));else x[k]=value(k);}
+ receipt((await api('ledger',a,x)).result);el('ledgerApproval').checked=false;status('Original ARLM action completed.');});};
+el('export').onclick=e=>act(e.currentTarget,async()=>{const {result}=await api('ledger','export');
+ const u=URL.createObjectURL(new Blob([result.jsonl],{type:'application/x-ndjson'}));const a=document.createElement('a');a.href=u;a.download='approved-encounters.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);receipt(result.receipt);status('Downloaded approved rows only.');});
+el('compare-research').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const {result}=await api('research','compare',{csv:value('research-csv'),group:value('research-group'),outcome:value('research-outcome'),iterations:Number(value('research-iterations'))});
+ el('research-summary').replaceChildren(node('p',result.groups.join(' vs. ')+' · mean difference '+result.mean_difference.toFixed(4)+' · two-sided p '+result.two_sided_permutation_p.toFixed(4)),node('p',result.interpretation));
+ receipt(result);status('Original Dandelion comparison finished.');
+});};
+el('seeds').onclick=e=>act(e.currentTarget,async()=>{const {result}=await api('specialists','catalog');receipt(result);status(result.modelsReady?'All four original model seeds are present.':'Original model seeds missing.');});
+el('specialist-work').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const {result}=await api('specialists',value('specialist-action'),{specialist:value('specialist'),text:value('specialist-text')});receipt(result.text??result);status('Original Dandelion action finished locally.');});};
+el('dandelion-download').onclick=e=>act(e.currentTarget,async()=>{const {result}=await api('specialists','download');const bytes=Uint8Array.from(atob(result.base64),x=>x.charCodeAt(0));const u=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));const a=document.createElement('a');a.href=u;a.download=result.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);status('Downloaded the local research tool.');});
+update().then(route).catch(e=>status(e.message));
+
+async function refreshGguf(){
+ const {result}=await api('gguf','catalog');
+ el('gguf-status').textContent=result.runtime?(result.files.length?'Select a local checkpoint below.':'No local weights are present.'):'Optional local llama.cpp runtime not installed.';
+ const placeholder=node('option','Choose local weights');placeholder.value='';
+ el('gguf-weight').replaceChildren(placeholder,...result.files.map(f=>{const o=node('option',f.file+' · '+(f.bytes/1048576).toFixed(1)+' MiB');o.value=f.file;return o;}));
+}
+el('gguf-refresh').onclick=e=>act(e.currentTarget,refreshGguf);
+for(const id of ['gguf-weight','gguf-digest','gguf-prompt'])el(id).oninput=()=>el('gguf-approve').checked=false;
+el('gguf-run').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+  const out=el('gguf-output');out.hidden=false;out.textContent='Verifying weights and running locally…';
+  try{
+   const {result}=await api('gguf','infer',{file:el('gguf-weight').value,sha256:el('gguf-digest').value,
+     prompt:el('gguf-prompt').value,approved:el('gguf-approve').checked});
+   out.textContent=result.text+'\n\n'+result.identity.model+' · '+result.outputTokens+' generated tokens\nSHA-256 '+result.identity.sha256;
+   status(result.complete?'Local completion finished.':'Local model reached its token limit. Showing partial text.');
+  }catch(err){out.textContent=err.message;throw err;}finally{el('gguf-approve').checked=false;}
+});};
+let chitraUrl;
+el('chitra-refresh').onclick=e=>act(e.currentTarget,async()=>{
+ const {result}=await api('chitra','catalog');
+ const conditions=[];
+ if(!result.runtime)conditions.push('Optional local ONNX runtime is not installed.');
+ if(result.missing.length)conditions.push('Missing or wrong size in '+result.placement+': '+result.missing.join(', '));
+ el('chitra-status').textContent=conditions.join(' ')||'Local files found. Their exact release hashes are checked before generating.';
+});
+for(const id of ['chitra-prompt','chitra-seed','chitra-steps'])el(id).oninput=()=>el('chitra-approve').checked=false;
+el('chitra-run').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const figure=el('chitra-result');figure.hidden=true;
+ if(chitraUrl){URL.revokeObjectURL(chitraUrl);chitraUrl=undefined;}
+ status('Checking the weights and generating locally. CPU inference can take a few minutes.');
+ try{
+  const {result}=await api('chitra','infer',{prompt:value('chitra-prompt'),seed:Number(value('chitra-seed')),
+    steps:Number(value('chitra-steps')),approved:el('chitra-approve').checked});
+  const png=Uint8Array.from(atob(result.png),c=>c.charCodeAt(0));
+  chitraUrl=URL.createObjectURL(new Blob([png],{type:'image/png'}));
+  el('chitra-image').src=chitraUrl; el('chitra-save').href=chitraUrl;
+  el('chitra-caption').textContent='AI-generated with Chitra Tiny · seed '+result.seed+' · '+result.steps+' steps';
+  figure.hidden=false; status('Image generated and checked locally.');
+ }finally{el('chitra-approve').checked=false;}
+});};
+let evolutionSource=null,evolutionDraft=null,evolutionSequence=0;
+function resetEvolutionSource(){evolutionSource=null;el('evolution-approve').checked=false;el('evolution-source').textContent='';return ++evolutionSequence;}
+function setChoices(id,items,placeholder){
+ const first=node('option',placeholder);first.value='';
+ el(id).replaceChildren(first,...items.map(([v,label])=>{const o=node('option',label);o.value=v;return o;}));
+}
+function reviewDraft(draft){
+ evolutionDraft=draft;el('evolution-review').hidden=false;
+ el('evolution-facts').textContent=draft.status+' · '+draft.path+' · '+draft.validationResult;
+ el('evolution-before').textContent=draft.originalCode;el('evolution-after').textContent=draft.generatedCode;
+ el('evolution-name').value='';el('evolution-save-approve').checked=false;el('evolution-reject-approve').checked=false;
+ el('evolution-save').hidden=draft.status!=='pending'||!draft.valid;el('evolution-reject').hidden=draft.status!=='pending';
+}
+el('evolution-load').onclick=e=>act(e.currentTarget,async()=>{
+ const seq=resetEvolutionSource();setChoices('evolution-path',[],'Select a workspace');
+ const [projects,weights]=await Promise.all([api('evolution','workspaces'),api('gguf','catalog')]);
+ if(seq!==evolutionSequence)return;
+ setChoices('evolution-project',projects.result.workspaces.map(f=>[f.id,f.name]),'Select a workspace');
+ setChoices('evolution-weight',weights.result.files.map(f=>[f.file,f.file]),'Select a local model');
+ status(!weights.result.runtime?'Optional local GGUF runtime not installed.':weights.result.files.length?'Select a source and model.':'No local GGUF weights found.');
+});
+el('evolution-project').onchange=async()=>{
+ const seq=resetEvolutionSource(), project=value('evolution-project');
+ setChoices('evolution-path',[],'Select a Python file');if(!project)return;
+ try{
+  const {result}=await api('evolution','files',{project});
+  if(seq===evolutionSequence)setChoices('evolution-path',result.files.map(path=>[path,path]),result.files.length?'Select a Python file':'No Python files in this workspace');
+ }catch(err){status(err.message);}
+};
+el('evolution-path').onchange=async()=>{
+ const seq=resetEvolutionSource(),project=value('evolution-project'),path=value('evolution-path');if(!path)return;
+ try{
+  const {result}=await api('evolution','open',{project,path});
+  if(seq===evolutionSequence){evolutionSource={project,path,digest:result.digest};el('evolution-source').textContent=result.text;}
+ }catch(err){status(err.message);}
+};
+for(const id of ['evolution-instruction','evolution-weight','evolution-sha'])el(id).oninput=()=>el('evolution-approve').checked=false;
+el('evolution-propose').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const source=evolutionSource; if(!source)throw new Error('Open a stored Python file first.');
+ try{
+  const {result}=await api('evolution','propose',{project:source.project,path:source.path,sourceDigest:source.digest,
+   file:value('evolution-weight'),sha256:value('evolution-sha'),instruction:value('evolution-instruction'),approved:el('evolution-approve').checked});
+  reviewDraft(result);status('Local draft saved for review only.');
+ }finally{el('evolution-approve').checked=false;}
+});};
+el('evolution-history').onclick=e=>act(e.currentTarget,async()=>{
+ const {result}=await api('evolution','history');
+ const buttons=result.drafts.map(d=>{const b=node('button',d.path+' · '+d.status+' · '+d.created);b.type='button';b.onclick=()=>reviewDraft(d);return b;});
+ el('evolution-drafts').replaceChildren(...buttons);status(buttons.length?'History loaded.':'No code drafts yet.');
+});
+for(const action of ['save','reject'])el('evolution-'+action).onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const draft=evolutionDraft;if(!draft)throw new Error('Reopen a pending draft.');
+ const {result}=await api('evolution',action,{id:draft.id,candidateDigest:draft.candidateDigest,
+   name:value('evolution-name'),approved:el('evolution-'+action+'-approve').checked});
+ reviewDraft(result);status(result.workspace?'Saved new copy: '+result.workspace.name:'Draft kept as rejected.');
+});};
+</script></body></html>

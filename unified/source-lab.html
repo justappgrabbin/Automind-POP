@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21162e"><link rel="manifest" href="/manifest.webmanifest"><title>AutoMind · Source Lab</title>
+<style>
+:root{color-scheme:dark;background:#160f22;color:#eee4f4;font:16px/1.55 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}.top{display:flex;flex-wrap:wrap;gap:.45rem;padding:.65rem .9rem;background:#21162e}.top a{padding:.2rem .55rem;color:#e5ccec}.top a[aria-current]{color:#80dfc2;font-weight:700}main{margin:auto;max-width:45rem;padding:1rem 1rem 4rem}h1{margin:0}.lead{color:#d2bedb}section,article{background:#21172f;border:1px solid #534360;border-radius:1rem;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}button,input,textarea{font:inherit}button{border:1px solid #80679b;padding:.62rem .74rem;border-radius:.7rem;background:#322142;color:#f3e8fc;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #80dfc2}.primary,button[aria-current]{background:#87e5c7;color:#1a2623;border-color:#87e5c7;font-weight:700}.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}input{min-width:0;max-width:100%;padding:.6rem;background:#1b1228;color:#f3e8fc;border:1px solid #80679b;border-radius:.6rem}pre{white-space:pre-wrap;overflow:auto;max-height:23rem;color:#e6d1ed}textarea{width:100%;padding:.65rem;background:#1b1228;color:inherit;border:1px solid #80679b;border-radius:.6rem}label{display:block;margin:.65rem 0}.small{font-size:.9rem;color:#d2bedb}.badge{color:#80dfc2}summary{cursor:pointer}.status{min-height:1.65rem}[hidden]{display:none!important}
+</style></head><body>
+<nav class="top" aria-label="AutoMind workspace"><a href="/">Resonance</a><a href="/life-tools/">Life Tools</a><a href="/computer/">Computer</a><a href="/source-lab/" aria-current="page">Source Lab</a><a href="/foundry/">Foundry</a><a href="/exchange/">Exchange</a></nav>
+<main><div class="badge">COMPUTER / SOURCE LAB</div><h1>Work with your sources</h1>
+<p class="lead">Keep the original bytes, find exact passages, and recall a file through its AutoMind address.</p>
+<section id="locked" hidden><h2>Owner access</h2><p>Use the same owner sign-in as Computer. Importing a source never runs it.</p><form id="unlock"><label for="owner">Computer owner token</label><div class="row"><input id="owner" type="password" required autocomplete="off"><button class="primary">Open Source Lab</button></div></form><p class="small">The token stays in this screen for this visit.</p></section>
+<div class="row" aria-label="Source Lab tools"><button data-tab="files" aria-current="page">Files</button><button data-tab="search">Search</button><button data-tab="journal">Journal</button><button data-tab="archive">Project ZIP</button><button data-tab="workspace">Workspaces</button></div>
+<p id="status" role="status" class="status"></p>
+<section data-panel="files"><h2>Original files</h2><form id="ingest"><label for="file">Add one file, up to 750 KB</label><div class="row"><input id="file" type="file" required><button class="primary">Add source</button></div></form><div id="files"></div></section>
+<section id="source-editor" hidden><h2>Edit a copy</h2><p id="source-edit-name"></p><p class="small">Saving creates a new addressed revision. The original bytes stay unchanged.</p><form id="save-edit"><label>Source text<textarea id="editor-text" rows="10" maxlength="500000"></textarea></label><div class="row"><button class="primary">Save as new revision</button><button type="button" id="cancel-edit">Close editor</button></div></form>
+<details><summary>Remember in a named Computer workspace</summary><form id="save-workspace"><label>Workspace name<input id="workspace-name" maxlength="160" required></label><button>Save recalled original there</button></form></details></section>
+<section data-panel="journal" hidden><h2>Computer activity journal</h2><form id="record-note"><label>What did you observe?<textarea id="journal-note" required maxlength="4000"></textarea></label><button class="primary">Record note</button></form><div id="entries"></div><details><summary>Named workspaces</summary><div id="workspaces"></div></details></section>
+<section data-panel="search" hidden><h2>Search your sources</h2><form id="lookup"><div class="row"><input id="query" type="search" maxlength="300" aria-label="Words to find in your sources" required><button class="primary">Search</button></div></form><div id="matches"></div></section>
+<section data-panel="archive" hidden><h2>Review a project ZIP</h2><p class="small">Select files to keep as a new Computer workspace. The app never runs files from this screen or overwrites an existing project.</p>
+<form id="inspect-zip"><label>Source project ZIP, up to 750 KB<input id="project-zip" type="file" accept=".zip,application/zip" required></label><button class="primary">Inspect project ZIP</button></form>
+<form id="save-zip" hidden><div id="project-entries"></div><label>New workspace name<input id="zip-name" required maxlength="160"></label><label><input id="zip-consent" type="checkbox" required> Keep the selected files as a new workspace</label><button class="primary">Create workspace from selected files</button></form></section>
+<section data-panel="workspace" hidden><h2>Open a saved source workspace</h2>
+<p class="small">Read any reviewed workspace file, then save edits as a new workspace. This does not run, publish, or replace anything.</p>
+<form id="open-project"><label>Workspace<select id="project-name" required><option value="">Choose a saved workspace</option></select></label><button class="primary">List workspace files</button></form>
+<div id="workspace-contents"></div>
+<form id="edit-project" hidden><h3 id="project-file-label"></h3><label>Source text<textarea id="project-text" rows="10" maxlength="210000"></textarea></label>
+<label>Edited copy name<input id="project-copy-name" maxlength="160" required></label><button class="primary">Save edited workspace copy</button></form>
+</section>
+</main>
+<script>
+const el=id=>document.getElementById(id),status=text=>{el('status').textContent=text;};
+let tabToken='';
+let edited=null;
+const resultNode=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
+async function api(action,fields={}){
+ let auth=tabToken;
+ try{const v=JSON.parse(localStorage.getItem('automind-computer-connection-v1')||'null');const base=new URL(v?.baseUrl||'/computer',location.origin);if(base.origin===location.origin&&base.pathname.replace(/\/$/,'')==='/computer'&&typeof v?.token==='string'&&!auth)auth=v.token;}catch{}
+ if(!auth){el('locked').hidden=false;throw new Error('Sign in to the built-in Computer first.');}
+ const r=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+auth},body:JSON.stringify({action,...fields})});
+ const j=await r.json();if(!r.ok){if(r.status===401){el('locked').hidden=false;tabToken='';}throw new Error(typeof j.detail==='string'?j.detail:'Request could not be completed.');}
+ el('locked').hidden=true; return j;
+}
+const act=(node,cb)=>{node.disabled=true;return Promise.resolve().then(cb).catch(e=>status(e.message)).finally(()=>{node.disabled=false;});};
+const b64=bytes=>{let str='';for(let i=0;i<bytes.length;i+=0x6000)str+=String.fromCharCode(...bytes.subarray(i,i+0x6000));return btoa(str);};
+const raw64=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+const basename=path=>path.split('/').at(-1).replace(/^[0-9a-f-]{12}_/,'');
+function save(name,bytes){const url=URL.createObjectURL(new Blob([bytes]));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function tab(key){el('source-editor').hidden=!(key==='files'&&edited);for(const panel of document.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==key;for(const b of document.querySelectorAll('[data-tab]')){if(b.dataset.tab===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}}
+function route(){const key=location.hash.slice(1);tab(['search','journal','archive','workspace'].includes(key)?key:'files');if(key==='journal')loadJournal().catch(e=>status(e.message));if(key==='workspace')loadWorkspaces().catch(e=>status(e.message));}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{location.hash=b.dataset.tab;route();};window.addEventListener('hashchange',route);
+async function render(){
+ const {files}=await api('list');el('files').replaceChildren();
+ if(!files.length)el('files').append(resultNode('p','No files yet. Add a source to give it an address.'));
+ for(const f of files.reverse()){
+   const article=document.createElement('article'),row=document.createElement('div'),details=document.createElement('details');
+   row.className='row';details.append(resultNode('summary','Address and source hash'),resultNode('pre',f.addressKey+'\nSHA-256 '+f.digest));
+   article.append(resultNode('h3',basename(f.path)),resultNode('p',f.bytes+' bytes · '+f.address.dimension+' · Gate '+f.address.gate),details,row);
+   const open=resultNode('button','Recall original');row.append(open);
+   if(f.parent){details.append(resultNode('p','Revised from: '+f.parent.digest));}
+   if(f.encoding==='utf8'&&f.bytes<=500000){
+     const edit=resultNode('button','Edit a copy');row.append(edit);
+     edit.onclick=()=>act(edit,async()=>{const response=await api('open',{path:f.path,addressKey:f.addressKey});edited=response.file;
+       el('source-edit-name').textContent=basename(f.path);el('editor-text').value=response.text;el('source-editor').hidden=false;el('source-editor').scrollIntoView({block:'start'});});
+   }const out=resultNode('pre','');out.hidden=true;article.append(out);
+   open.onclick=()=>act(open,async()=>{const r=await api('recall',{path:f.path,addressKey:f.addressKey});save(basename(f.path),raw64(r.base64));status('Verified the original and recalled it by address.');});
+   if(f.encoding==='utf8'&&/\.(?:c?js)$/i.test(f.path)&&f.bytes<=500000){
+     const run=resultNode('button','Run isolated JavaScript');row.append(run);
+     run.onclick=()=>act(run,async()=>{status('Running in the isolated JavaScript engine…');const r=await api('run',{path:f.path,addressKey:f.addressKey});out.textContent=r.receipt.stdout.join('\n')||'No printed output.';out.hidden=false;status(r.ok?'Run completed. '+r.receipt.stages+' processing stages recorded.':'The engine could not complete this run.');});
+   }
+   el('files').append(article);
+ }
+}
+el('ingest').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const file=el('file').files[0];if(!file)return;if(file.size>750000)throw new Error('Choose a file no bigger than 750 KB.');await api('import',{name:file.name,base64:b64(new Uint8Array(await file.arrayBuffer()))});el('file').value='';status('Original kept and addressed. Nothing was run.');await render();});};
+el('lookup').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const {matches}=await api('search',{query:el('query').value.trim()});el('matches').replaceChildren();for(const m of matches){const article=document.createElement('article');article.append(resultNode('h3',basename(m.path)),resultNode('p','Lines '+m.startLine+' to '+m.endLine),resultNode('pre',m.text));el('matches').append(article);}status(matches.length?matches.length+' exact source passage'+(matches.length===1?'':'s')+'.':'No matching source passages.');});};
+el('unlock').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{tabToken=el('owner').value.trim();el('owner').value='';await render();if(location.hash==='#workspace')await loadWorkspaces();status('Source Lab open.');});};
+el('cancel-edit').onclick=()=>{edited=null;el('editor-text').value='';el('source-editor').hidden=true;};
+el('save-edit').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const r=await api('revise',{path:edited.path,addressKey:edited.addressKey,expectedDigest:edited.digest,text:getEdit()});
+ edited=r.file;status('New addressed revision saved. The original was not replaced.');await render();});};
+function getEdit(){return el('editor-text').value;}
+el('save-workspace').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const r=await api('workspace-save',{path:edited.path,addressKey:edited.addressKey,name:el('workspace-name').value});
+ status('Kept the exact addressed source in '+r.workspace.name+'.');});};
+async function loadJournal(){
+ const {entries}=await api('journal-list');const {workspaces}=await api('workspace-list');
+ el('entries').replaceChildren(...entries.reverse().map(e=>resultNode('article',String(e.task||'').slice(0,4000))));
+ el('workspaces').replaceChildren(...workspaces.map(w=>resultNode('p',w.name)));
+}
+el('record-note').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{await api('journal-write',{text:el('journal-note').value});el('journal-note').value='';await loadJournal();status('Journal note saved.');});};
+let reviewedZip=null;
+el('project-zip').onchange=()=>{reviewedZip=null;el('save-zip').hidden=true;el('zip-consent').checked=false;};
+el('inspect-zip').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+  const file=el('project-zip').files[0];
+  if(!file||file.size>750000)throw new Error('Choose a project ZIP up to 750 KB.');
+  const archive=b64(new Uint8Array(await file.arrayBuffer())), review=await api('archive-preview',{archive});
+  if(el('project-zip').files[0]!==file)return;
+  reviewedZip={archive,archiveSha256:review.archiveSha256};
+  const list=el('project-entries');list.replaceChildren();
+  for(const item of review.files){
+    const label=resultNode('label','');
+    if(item.sha256){
+      const check=document.createElement('input');check.type='checkbox';check.value=item.path;check.dataset.hash=item.sha256;label.append(check);
+    }
+    label.append(resultNode('span',item.path+' · '+(item.reason||item.bytes+' bytes')));list.append(label);
+  }
+  el('save-zip').hidden=false;
+  status('Review and select the project files you want to keep.');
+});};
+el('save-zip').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+  if(!reviewedZip)throw new Error('Inspect this archive first.');
+  const selected=Object.fromEntries([...el('project-entries').querySelectorAll('input:checked')].map(c=>[c.value,c.dataset.hash]));
+  const {workspace}=await api('archive-import',{...reviewedZip,selected,name:el('zip-name').value,approved:el('zip-consent').checked});
+  status('Created '+workspace.name+' with '+workspace.paths.length+' reviewed file(s).');
+  el('zip-consent').checked=false;
+});};
+
+let projectEdit=null;
+function resetWorkspaceEdit(){
+ projectEdit=null;el('edit-project').hidden=true;el('project-text').value='';el('project-copy-name').value='';
+}
+async function loadWorkspaces(){
+ const {workspaces}=await api('workspace-list');
+ const select=el('project-name'),previous=select.value;
+ const placeholder=resultNode('option','Choose a saved workspace');placeholder.value='';
+ select.replaceChildren(placeholder,...workspaces.map(w=>{const option=resultNode('option',w.name);option.value=w.id;return option;}));
+ select.value=workspaces.some(w=>w.id===previous)?previous:'';
+}
+el('project-name').onchange=()=>{resetWorkspaceEdit();el('workspace-contents').replaceChildren();};
+el('open-project').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ const id=el('project-name').value;
+ const {files}=await api('workspace-files',{id});
+ if(el('project-name').value!==id)return;
+ resetWorkspaceEdit();el('workspace-contents').replaceChildren();
+ for(const path of files){
+  const b=resultNode('button',path);b.type='button';
+  b.onclick=()=>act(b,async()=>{
+    const item=await api('workspace-open',{id,path});
+    if(el('project-name').value!==id)return;
+    projectEdit={id,path,digest:item.digest};
+    el('project-file-label').textContent=item.path;el('project-text').value=item.text;el('edit-project').hidden=false;
+    el('project-text').focus();
+  });el('workspace-contents').append(b);
+ }
+});};
+el('edit-project').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{
+ if(!projectEdit)throw new Error('Open a file first.');
+ const {workspace}=await api('workspace-copy-edit',{id:projectEdit.id,path:projectEdit.path,expectedDigest:projectEdit.digest,
+  text:el('project-text').value,name:el('project-copy-name').value});
+ resetWorkspaceEdit();await loadWorkspaces();status('Saved '+workspace.name+'. Original workspace unchanged.');
+});};
+
+route();
+render().catch(e=>status(e.message));
+</script></body></html>

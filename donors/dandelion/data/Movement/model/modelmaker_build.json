@@ -1,0 +1,19 @@
+{
+  "name": "human-design",
+  "parameters": 141056,
+  "device": "cpu",
+  "context_length": 128,
+  "layers": 2,
+  "heads": 2,
+  "embedding_size": 64,
+  "vocab_size": 512,
+  "epochs": 6,
+  "loss_history": [
+    6.183251082897186,
+    5.991759479045868,
+    5.860267102718353,
+    5.730221688747406,
+    5.608872950077057,
+    5.491658449172974
+  ]
+}

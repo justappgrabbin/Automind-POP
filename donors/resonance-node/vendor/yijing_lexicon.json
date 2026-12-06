@@ -1,0 +1,397 @@
+{
+ "triples": [
+  [
+   "Abyss",
+   "not",
+   "Fire"
+  ],
+  [
+   "Arousing",
+   "not",
+   "Gentle"
+  ],
+  [
+   "Creative",
+   "not",
+   "Receptive"
+  ],
+  [
+   "Joyous",
+   "not",
+   "Stillness"
+  ],
+  [
+   "Joyous",
+   "union",
+   "Arousing+Abyss"
+  ],
+  [
+   "Fire",
+   "union",
+   "Arousing+Stillness"
+  ],
+  [
+   "Gentle",
+   "union",
+   "Abyss+Stillness"
+  ],
+  [
+   "Arousing",
+   "inter",
+   "Joyous+Fire"
+  ],
+  [
+   "Abyss",
+   "inter",
+   "Joyous+Gentle"
+  ],
+  [
+   "Stillness",
+   "inter",
+   "Fire+Gentle"
+  ],
+  [
+   "Creative",
+   "union",
+   "<pair>"
+  ],
+  [
+   "Receptive",
+   "inter",
+   "<pair>"
+  ],
+  [
+   "Abyss",
+   "xor",
+   "Arousing+Joyous"
+  ]
+ ],
+ "obj": {
+  "Creative": [
+   [
+    "the Creative",
+    "plain",
+    null
+   ],
+   [
+    "trigram 111",
+    "technical",
+    null
+   ],
+   [
+    "all-encompassing heaven",
+    "lyrical",
+    null
+   ]
+  ],
+  "Receptive": [
+   [
+    "the Receptive",
+    "plain",
+    null
+   ],
+   [
+    "trigram 000",
+    "technical",
+    null
+   ],
+   [
+    "the material earth",
+    "lyrical",
+    null
+   ]
+  ],
+  "Arousing": [
+   [
+    "the Arousing",
+    "plain",
+    null
+   ],
+   [
+    "trigram 100",
+    "technical",
+    null
+   ],
+   [
+    "young energy erupting upward",
+    "lyrical",
+    null
+   ]
+  ],
+  "Abyss": [
+   [
+    "the Abyss",
+    "plain",
+    null
+   ],
+   [
+    "trigram 010",
+    "technical",
+    null
+   ]
+  ],
+  "Stillness": [
+   [
+    "Stillness",
+    "plain",
+    null
+   ],
+   [
+    "trigram 001",
+    "technical",
+    null
+   ],
+   [
+    "settled, mature energy",
+    "lyrical",
+    null
+   ]
+  ],
+  "Joyous": [
+   [
+    "the Joyous",
+    "plain",
+    null
+   ],
+   [
+    "trigram 110",
+    "technical",
+    null
+   ]
+  ],
+  "Fire": [
+   [
+    "Fire",
+    "plain",
+    null
+   ],
+   [
+    "trigram 101",
+    "technical",
+    null
+   ],
+   [
+    "contained, sustaining energy",
+    "lyrical",
+    null
+   ]
+  ],
+  "Gentle": [
+   [
+    "the Gentle",
+    "plain",
+    null
+   ],
+   [
+    "trigram 011",
+    "technical",
+    null
+   ]
+  ],
+  "Arousing+Abyss": [
+   [
+    "the Arousing and the Abyss",
+    "plain",
+    null
+   ],
+   [
+    "100 and 010",
+    "technical",
+    null
+   ]
+  ],
+  "Arousing+Stillness": [
+   [
+    "the Arousing and Stillness",
+    "plain",
+    null
+   ],
+   [
+    "100 and 001",
+    "technical",
+    null
+   ],
+   [
+    "young energy erupting upward and settled, mature energy",
+    "lyrical",
+    null
+   ]
+  ],
+  "Abyss+Stillness": [
+   [
+    "the Abyss and Stillness",
+    "plain",
+    null
+   ],
+   [
+    "010 and 001",
+    "technical",
+    null
+   ]
+  ],
+  "Joyous+Fire": [
+   [
+    "the Joyous and Fire",
+    "plain",
+    null
+   ],
+   [
+    "110 and 101",
+    "technical",
+    null
+   ]
+  ],
+  "Joyous+Gentle": [
+   [
+    "the Joyous and the Gentle",
+    "plain",
+    null
+   ],
+   [
+    "110 and 011",
+    "technical",
+    null
+   ]
+  ],
+  "Fire+Gentle": [
+   [
+    "Fire and the Gentle",
+    "plain",
+    null
+   ],
+   [
+    "101 and 011",
+    "technical",
+    null
+   ]
+  ],
+  "Arousing+Joyous": [
+   [
+    "the Arousing and the Joyous",
+    "plain",
+    null
+   ],
+   [
+    "100 and 110",
+    "technical",
+    null
+   ]
+  ],
+  "<pair>": [
+   [
+    "a trigram and its complement",
+    "plain",
+    null
+   ],
+   [
+    "x and its bitwise NOT",
+    "technical",
+    null
+   ]
+  ]
+ },
+ "rel": {
+  "not": [
+   [
+    "is the complement of",
+    "plain"
+   ],
+   [
+    "is the bitwise complement of",
+    "technical"
+   ],
+   [
+    "pairs with",
+    "lyrical"
+   ]
+  ],
+  "union": [
+   [
+    "is the union of",
+    "plain"
+   ],
+   [
+    "equals the OR of",
+    "technical"
+   ],
+   [
+    "gathers the energies of",
+    "lyrical"
+   ]
+  ],
+  "inter": [
+   [
+    "is the intersection of",
+    "plain"
+   ],
+   [
+    "equals the AND of",
+    "technical"
+   ],
+   [
+    "keeps only the shared energy of",
+    "lyrical"
+   ]
+  ],
+  "xor": [
+   [
+    "is the difference between",
+    "plain"
+   ],
+   [
+    "equals the XOR of",
+    "technical"
+   ],
+   [
+    "marks the difference between",
+    "lyrical"
+   ]
+  ]
+ },
+ "atoms": {
+  "Arousing+Abyss": [
+   "Arousing",
+   "Abyss"
+  ],
+  "Arousing+Stillness": [
+   "Arousing",
+   "Stillness"
+  ],
+  "Abyss+Stillness": [
+   "Abyss",
+   "Stillness"
+  ],
+  "Joyous+Fire": [
+   "Joyous",
+   "Fire"
+  ],
+  "Joyous+Gentle": [
+   "Joyous",
+   "Gentle"
+  ],
+  "Fire+Gentle": [
+   "Fire",
+   "Gentle"
+  ],
+  "Arousing+Joyous": [
+   "Arousing",
+   "Joyous"
+  ],
+  "<pair>": []
+ },
+ "prov": {
+  "0": "stated in paper: Schoeter Sec 2.1.1",
+  "1": "stated in paper: Schoeter Sec 2.1.1",
+  "2": "computed from the NOT operator (Sec 2.1.1)",
+  "3": "computed from the NOT operator (Sec 2.1.1)",
+  "4": "stated in paper: Schoeter Sec 2.3 list item 2",
+  "5": "stated in paper: Schoeter Sec 2.3 list item 3",
+  "6": "stated in paper: Schoeter Sec 2.3 list item 4",
+  "7": "stated in paper: Schoeter Sec 2.3 list item 5",
+  "8": "stated in paper: Schoeter Sec 2.3 list item 6",
+  "9": "stated in paper: Schoeter Sec 2.3 list item 7",
+  "10": "stated in paper: Schoeter Sec 2.3 list item 1",
+  "11": "stated in paper: Schoeter Sec 2.3 list item 8",
+  "12": "stated in paper: Schoeter Sec 2.1.4 (xor example)"
+ }
+}

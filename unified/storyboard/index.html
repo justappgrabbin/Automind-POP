@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoMind · Storyboard</title><link rel="stylesheet" href="./screen.css"></head><body>
+<nav aria-label="AutoMind workspace"><a href="/">Resonance</a><a href="/computer/">Computer</a><a href="/foundry/">Foundry</a><a href="/storyboard/" aria-current="page">Storyboard</a></nav>
+<main><p class="quiet">FOUNDRY / STORYBOARD</p><h1>Build a storyboard</h1>
+<p>Arrange shots, check caption timing, and export an AID Studio timeline. Media references are kept as text and never opened from this page. Exporting a composition plan does not render a video.</p>
+<p id="board-status" role="status"></p>
+<details><summary>Open an existing AID timeline</summary><form id="read-timeline">
+<label>Timeline JSON file<input type="file" id="timeline-file" accept=".json,application/json" required></label>
+<label><input type="checkbox" id="replace-timeline"> Replace the open draft if there is one</label><button>Open timeline</button></form></details>
+<details open><summary>Add or edit a shot</summary><form id="shot-form">
+<input type="hidden" id="shot-index" value="">
+<label>Video reference (optional)<input type="text" id="shot-video" maxlength="1800" placeholder="scene-01.mp4"></label>
+<label>Voice reference (optional)<input type="text" id="shot-voice" maxlength="1800" placeholder="scene-01-voice.wav"></label>
+<label>Length in seconds<input type="number" id="shot-seconds" min="0.1" max="14400" step="0.01" value="3" required></label>
+<label>Caption (optional)<textarea id="shot-caption" maxlength="1600"></textarea></label>
+<div class="row"><button class="primary" id="keep-shot">Add shot</button><button type="button" id="cancel-edit">Clear form</button></div></form></details>
+<section aria-labelledby="timeline-title"><h2 id="timeline-title">Timeline</h2><p id="board-summary"></p><div id="rows"></div></section>
+<div class="row"><button type="button" class="primary" id="save-timeline" disabled>Export timeline</button><button type="button" id="save-plan" disabled>Export composition plan</button></div>
+</main><script type="module" src="./editor.mjs"></script></body></html>

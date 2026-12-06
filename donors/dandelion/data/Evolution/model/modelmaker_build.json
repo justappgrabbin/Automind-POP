@@ -1,0 +1,19 @@
+{
+  "name": "science",
+  "parameters": 141056,
+  "device": "cpu",
+  "context_length": 128,
+  "layers": 2,
+  "heads": 2,
+  "embedding_size": 64,
+  "vocab_size": 512,
+  "epochs": 6,
+  "loss_history": [
+    6.151194000244141,
+    5.954694128036499,
+    5.816826677322387,
+    5.672552919387817,
+    5.547594928741455,
+    5.442031812667847
+  ]
+}

@@ -1,0 +1,7 @@
+# Direct Exchange
+Exchange still supports sending a local summary file manually. Direct sharing is optional and requires an explicitly selected receiver on a private network. It does not send, sync, or listen by default.
+
+- On the receiving side, AutoMind's **Direct sharing** screen makes a time-limited code for one sender. Keep it private. The receiver's app endpoint must be available separately from the main workspace. It is the isolated ASGI surface in `unified.peer_ingress:app`, with the same private Computer data folder as the local app. The main AutoMind server should remain private and is not a substitute for this receiver endpoint.
+- On the sending side, make a fresh summary or revocation in **Exchange → Make a file**. Review the exact file and the selected private IP and port in **Direct sharing** before sending. Sends do not follow redirects, do not contact public hosts, and use authenticated encryption. A verified receipt proves only that the receiver accepted the packet into its inbox, not that the receiver approved it.
+- The owner reviews exactly what arrived before importing or declining it. Imported revocations use the existing Exchange revision rules. Pairing can be closed or allowed to expire; that does not erase files that were already shared.
+- The receiver accepts only scoped summaries or revocations. It never exposes raw birth data, files, the Computer console, app APIs, or local charts. Tested with disposable local instances, not real inboxes or outside peers.

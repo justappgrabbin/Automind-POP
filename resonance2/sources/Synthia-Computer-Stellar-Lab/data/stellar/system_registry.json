@@ -1,0 +1,71 @@
+{
+  "Stellar Proximology": {
+    "id": "stellar",
+    "role": "Scientific R&D laboratory; designs experiments, tracks evidence, publishes findings.",
+    "kind": "lab",
+    "status": "local",
+    "actions": [
+      "status",
+      "create_experiment",
+      "publish_findings",
+      "build_public_site"
+    ]
+  },
+  "Synthia": {
+    "id": "synthia",
+    "role": "Distributed computational capability used by the laboratory; personal and computational operation across tools, memory, projects and context.",
+    "kind": "computer",
+    "status": "local",
+    "actions": [
+      "status",
+      "index_workspace",
+      "route_task",
+      "inspect_systems"
+    ]
+  },
+  "YOU-N-I-VERSE": {
+    "id": "you-n-i-verse",
+    "role": "Persistent experiential environment where systems can be experienced rather than only described.",
+    "kind": "environment",
+    "status": "registered",
+    "actions": [
+      "status"
+    ]
+  },
+  "Resonance Network": {
+    "id": "resonance",
+    "role": "Social/public laboratory for discovering useful relationships among people, projects, capabilities and opportunities.",
+    "kind": "network",
+    "status": "registered",
+    "actions": [
+      "status"
+    ]
+  },
+  "HumanDesigned Growth": {
+    "id": "human-designed-growth",
+    "role": "Research program testing structured descriptions against lived experience over time.",
+    "kind": "program",
+    "status": "registered",
+    "actions": [
+      "status"
+    ]
+  },
+  "Adaptive Coupling Systems": {
+    "id": "adaptive-coupling",
+    "role": "Research program studying whether assistance increases capability or hides unresolved dependency.",
+    "kind": "program",
+    "status": "registered",
+    "actions": [
+      "status"
+    ]
+  },
+  "Pathways to Purpose": {
+    "id": "pathways",
+    "role": "Research program carrying developing self-knowledge into actual participation, learning and collaboration.",
+    "kind": "program",
+    "status": "registered",
+    "actions": [
+      "status"
+    ]
+  }
+}
