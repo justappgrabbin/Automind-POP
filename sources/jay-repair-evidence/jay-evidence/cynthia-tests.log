@@ -1,0 +1,131 @@
+TAP version 13
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jszip' imported from /mnt/data/jay-work/cynthia/scripts/audit-computer-apk.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/audit-computer-apk.test.mjs
+not ok 1 - tests/audit-computer-apk.test.mjs
+  ---
+  duration_ms: 47.824486
+  type: 'test'
+  location: '/mnt/data/jay-work/cynthia/tests/audit-computer-apk.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/get_format:219
+#   throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+#         ^
+# TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for /mnt/data/jay-work/cynthia/client/src/lib/humanDesignMorphBridge.ts
+#     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+#     at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+#     at defaultLoad (node:internal/modules/esm/load:120:22)
+#     at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32) {
+#   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+# }
+# Node.js v22.16.0
+# Subtest: tests/humanDesignMorphBridge.test.mjs
+not ok 2 - tests/humanDesignMorphBridge.test.mjs
+  ---
+  duration_ms: 65.226401
+  type: 'test'
+  location: '/mnt/data/jay-work/cynthia/tests/humanDesignMorphBridge.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/get_format:219
+#   throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+#         ^
+# TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for /mnt/data/jay-work/cynthia/client/src/lib/indiverseWorldStore.ts
+#     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+#     at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+#     at defaultLoad (node:internal/modules/esm/load:120:22)
+#     at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32) {
+#   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+# }
+# Node.js v22.16.0
+# Subtest: tests/indiverseWorldStore.test.mjs
+not ok 3 - tests/indiverseWorldStore.test.mjs
+  ---
+  duration_ms: 70.26162
+  type: 'test'
+  location: '/mnt/data/jay-work/cynthia/tests/indiverseWorldStore.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/get_format:219
+#   throw new ERR_UNKNOWN_FILE_EXTENSION(ext, filepath);
+#         ^
+# TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" for /mnt/data/jay-work/cynthia/server/lib/morphImageRoutes.ts
+#     at Object.getFileProtocolModuleFormat [as file:] (node:internal/modules/esm/get_format:219:9)
+#     at defaultGetFormat (node:internal/modules/esm/get_format:245:36)
+#     at defaultLoad (node:internal/modules/esm/load:120:22)
+#     at async ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:580:32) {
+#   code: 'ERR_UNKNOWN_FILE_EXTENSION'
+# }
+# Node.js v22.16.0
+# Subtest: tests/morphVisualRoutes.test.mjs
+not ok 4 - tests/morphVisualRoutes.test.mjs
+  ---
+  duration_ms: 32.908345
+  type: 'test'
+  location: '/mnt/data/jay-work/cynthia/tests/morphVisualRoutes.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: real Simlish commits are pinned, not placeholders
+ok 5 - real Simlish commits are pinned, not placeholders
+  ---
+  duration_ms: 0.827647
+  type: 'test'
+  ...
+# Subtest: real interactive world, original studio and character provider are bundled
+ok 6 - real interactive world, original studio and character provider are bundled
+  ---
+  duration_ms: 1.095652
+  type: 'test'
+  ...
+# Subtest: cross-frame event includes only real world receipts; photo access is consented
+ok 7 - cross-frame event includes only real world receipts; photo access is consented
+  ---
+  duration_ms: 0.241654
+  type: 'test'
+  ...
+# Subtest: original 2D-to-3D body, face, rig and GLB exporters are really bundled
+ok 8 - original 2D-to-3D body, face, rig and GLB exporters are really bundled
+  ---
+  duration_ms: 0.442667
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 4
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.301715

@@ -1,0 +1,77 @@
+PASS Initial seven-resource inventory
+PASS Open resident dialog 1
+PASS Resident 1 honest local-model condition
+PASS Resident 1 five linked perspectives
+PASS Resident 1 24 activation rows
+PASS Resident 1 thirteen address columns
+PASS Open resident dialog 2
+PASS Resident 2 honest local-model condition
+PASS Resident 2 five linked perspectives
+PASS Resident 2 24 activation rows
+PASS Resident 2 thirteen address columns
+PASS Structural relationship output
+PASS Transit calculation
+PASS MyLife practical assistance
+PASS Evidence Memory observable output
+PASS Library exact-quote retrieval
+PASS Cultivation practical development plan
+PASS Manual cultivation review
+PASS Unavailable model returns actual failure
+PASS Unintegrated resource boundary
+PASS Exact model exercise gated without weights
+PASS Seven-system native registry
+PASS Five ordered evidence states
+PASS Native Stellar experiment created
+PASS Independent observation stored
+PASS Reviewed finding stored
+PASS Finding review flag visible
+PASS Add game: QA Focus Game
+PASS Add app: QA Planning App
+PASS Add functionality: QA Notes Function
+PASS Add activity: QA Walk Activity
+PASS Built-in plus four extensions
+PASS URL launcher has safe metadata
+PASS Disable extension preserves card
+PASS Re-enable extension
+PASS Built-in Stellar launcher
+PASS Selected game becomes due at local time
+PASS Timed assessment stored in history
+PASS One timed response per app and date
+PASS Manual native activity assessment
+PASS Manual assessment added to history
+PASS Assessment schedule switches off
+PASS Assessment history survives off switch
+PASS Phone destination: network
+PASS Phone no horizontal page overflow: network
+PASS Phone destination: chart
+PASS Phone no horizontal page overflow: chart
+PASS Phone destination: jyotish
+PASS Phone no horizontal page overflow: jyotish
+PASS Phone destination: life
+PASS Phone no horizontal page overflow: life
+PASS Phone destination: decide
+PASS Phone no horizontal page overflow: decide
+PASS Phone destination: library
+PASS Phone no horizontal page overflow: library
+PASS Phone destination: coach
+PASS Phone no horizontal page overflow: coach
+PASS Phone destination: ideas
+PASS Phone no horizontal page overflow: ideas
+PASS Phone destination: experiments
+PASS Phone no horizontal page overflow: experiments
+PASS Phone destination: cultivation
+PASS Phone no horizontal page overflow: cultivation
+PASS Phone destination: daily
+PASS Phone no horizontal page overflow: daily
+PASS Phone destination: stellar
+PASS Phone no horizontal page overflow: stellar
+PASS Phone destination: apps
+PASS Phone no horizontal page overflow: apps
+PASS Phone destination: settings
+PASS Phone no horizontal page overflow: settings
+PASS Zero browser console errors
+{
+  "status": "passed",
+  "checks": 72,
+  "console_errors": []
+}

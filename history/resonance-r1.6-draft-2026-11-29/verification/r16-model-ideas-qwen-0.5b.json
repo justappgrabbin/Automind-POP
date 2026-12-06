@@ -1,0 +1,14 @@
+{
+  "model_id": "ideas-qwen-0.5b",
+  "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "task": "ideas",
+  "provider": "local-qwen",
+  "device": "cpu",
+  "prompt": "Return a JSON object with one key named status and the value ready.",
+  "output": "{\n  \"status\": \"ready\"\n}",
+  "elapsed_seconds": 15.027,
+  "input_tokens": 43,
+  "output_tokens": 10,
+  "boundary": "Real local inference exercise only; generated code was not executed and no solution-quality claim is made.",
+  "wall_seconds_including_load": 73.054
+}

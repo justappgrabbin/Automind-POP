@@ -1,0 +1,10 @@
+{
+  "name": "Resonance Network Knowledge upload",
+  "original_file": "Knowledge.zip",
+  "sha256": "871e7eaadeed57cb181c3ae71ed27cdd2ff511454b8bde27762cfab7fa9d8701",
+  "integrated": "Original Swift/iOS and React projects preserved; daily check-ins, local pods, members, and messages implemented additively",
+  "license": "User-supplied project; no license file was present in the archive",
+  "external_service": "Original lastapp endpoints and app identifier preserved as source data only; never called by the integration",
+  "demo_data": "Hardcoded sample pod members, messages, forecasts, and metrics were not imported as real observations",
+  "original_modified": false
+}

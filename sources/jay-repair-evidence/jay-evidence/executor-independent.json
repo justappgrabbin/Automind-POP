@@ -1,0 +1,11 @@
+{
+  "term_out": [
+    "original interpreter executed Python",
+    "\n",
+    "Execution time: 0.000 s seconds (time limit is 10.000 s)."
+  ],
+  "exec_time": 0.00012421607971191406,
+  "exc_type": null,
+  "exc_info": null,
+  "exc_stack": null
+}

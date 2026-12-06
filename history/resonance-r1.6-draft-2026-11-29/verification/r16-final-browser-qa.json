@@ -1,0 +1,294 @@
+{
+  "checks": [
+    {
+      "control": "Initial seven-resource inventory",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog 1",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 honest local-model condition",
+      "observed": "Resident workspace created. No research design generated: the designated local Qwen model is unavailable (download started). Retry after installation; no substitute output was created."
+    },
+    {
+      "control": "Resident 1 five linked perspectives",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 24 activation rows",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 1 thirteen address columns",
+      "observed": "passed"
+    },
+    {
+      "control": "Open resident dialog 2",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 honest local-model condition",
+      "observed": "Resident workspace created. No research design generated: the designated local Qwen model is unavailable (download started). Retry after installation; no substitute output was created."
+    },
+    {
+      "control": "Resident 2 five linked perspectives",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 24 activation rows",
+      "observed": "passed"
+    },
+    {
+      "control": "Resident 2 thirteen address columns",
+      "observed": "passed"
+    },
+    {
+      "control": "Structural relationship output",
+      "observed": "passed"
+    },
+    {
+      "control": "Transit calculation",
+      "observed": "passed"
+    },
+    {
+      "control": "MyLife practical assistance",
+      "observed": "passed"
+    },
+    {
+      "control": "Evidence Memory observable output",
+      "observed": "passed"
+    },
+    {
+      "control": "Library exact-quote retrieval",
+      "observed": "passed"
+    },
+    {
+      "control": "Cultivation practical development plan",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual cultivation review",
+      "observed": "passed"
+    },
+    {
+      "control": "Unavailable model returns actual failure",
+      "observed": "0 new prediction-first experiments added \u00b7 No research design generated: the designated local Qwen model is unavailable (download started). Retry after installation; no substitute output was created."
+    },
+    {
+      "control": "Unintegrated resource boundary",
+      "observed": "passed"
+    },
+    {
+      "control": "Exact model exercise gated without weights",
+      "observed": "passed"
+    },
+    {
+      "control": "Seven-system native registry",
+      "observed": "passed"
+    },
+    {
+      "control": "Five ordered evidence states",
+      "observed": "passed"
+    },
+    {
+      "control": "Native Stellar experiment created",
+      "observed": "passed"
+    },
+    {
+      "control": "Independent observation stored",
+      "observed": "passed"
+    },
+    {
+      "control": "Reviewed finding stored",
+      "observed": "passed"
+    },
+    {
+      "control": "Finding review flag visible",
+      "observed": "passed"
+    },
+    {
+      "control": "Add game: QA Focus Game",
+      "observed": "passed"
+    },
+    {
+      "control": "Add app: QA Planning App",
+      "observed": "passed"
+    },
+    {
+      "control": "Add functionality: QA Notes Function",
+      "observed": "passed"
+    },
+    {
+      "control": "Add activity: QA Walk Activity",
+      "observed": "passed"
+    },
+    {
+      "control": "Built-in plus four extensions",
+      "observed": "passed"
+    },
+    {
+      "control": "URL launcher has safe metadata",
+      "observed": "passed"
+    },
+    {
+      "control": "Disable extension preserves card",
+      "observed": "gameQA Focus GameA registered external game URL; no game generation claim.Switched offAssessEnabled for this resident"
+    },
+    {
+      "control": "Re-enable extension",
+      "observed": "passed"
+    },
+    {
+      "control": "Built-in Stellar launcher",
+      "observed": "passed"
+    },
+    {
+      "control": "Selected game becomes due at local time",
+      "observed": "passed"
+    },
+    {
+      "control": "Timed assessment stored in history",
+      "observed": "passed"
+    },
+    {
+      "control": "One timed response per app and date",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual native activity assessment",
+      "observed": "passed"
+    },
+    {
+      "control": "Manual assessment added to history",
+      "observed": "passed"
+    },
+    {
+      "control": "Assessment schedule switches off",
+      "observed": "passed"
+    },
+    {
+      "control": "Assessment history survives off switch",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone destination: network",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: network",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: chart",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: chart",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: jyotish",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: jyotish",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: life",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: life",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: decide",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: decide",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: library",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: library",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: coach",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: coach",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: ideas",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: ideas",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: experiments",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: experiments",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: cultivation",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: cultivation",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: daily",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: daily",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: stellar",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: stellar",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: apps",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: apps",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Phone destination: settings",
+      "observed": "passed"
+    },
+    {
+      "control": "Phone no horizontal page overflow: settings",
+      "observed": "scrollWidth=390"
+    },
+    {
+      "control": "Zero browser console errors",
+      "observed": "[]"
+    }
+  ],
+  "console_errors": [],
+  "status": "passed"
+}

@@ -1,0 +1,30 @@
+services:
+  resonance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: automind-resonance:r1.3
+    ports:
+      - "${RESONANCE_PORT:-8000}:8000"
+    environment:
+      RESONANCE_DB: /data/resonance.db
+      RESONANCE_DATA_ROOT: /data
+      RESONANCE_MODEL_ROOT: /data/models
+      RESONANCE_SEARCH_ROOT: /data/searches
+      RESONANCE_CULTIVATION_INTERVAL: ${RESONANCE_CULTIVATION_INTERVAL:-60}
+      HF_HOME: /data/huggingface
+      # Optional only: local Qwen remains the default and needs no API key.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      AUTOMIND_RESONANCE_MODEL: ${AUTOMIND_RESONANCE_MODEL:-}
+    volumes:
+      - resonance-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  resonance-data:

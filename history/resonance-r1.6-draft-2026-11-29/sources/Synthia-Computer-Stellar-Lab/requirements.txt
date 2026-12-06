@@ -1,0 +1,11 @@
+streamlit>=1.45.1
+pandas>=2.3.0
+numpy>=2.3.0
+plotly>=6.1.2
+requests>=2.32.4
+sqlalchemy>=2.0.41
+psycopg2-binary>=2.9.10
+astropy>=7.1.0
+pyephem>=9.99
+pyswisseph>=2.10.3.2
+openai>=1.86.0

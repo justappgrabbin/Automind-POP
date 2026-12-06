@@ -1,0 +1,28 @@
+{
+  "term_out": [
+    "Error executing code: intentional interpreter test\n",
+    "Traceback (most recent call last):\n  File \"/mnt/data/jay-work/outer-executor/interpreter.py\", line 188, in _run_session\n    exec(compiled_code, global_scope)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"runfile.py\", line 1, in <module>\n    raise ValueError(\"intentional interpreter test\")\nValueError: intentional interpreter test\n",
+    "Execution time: 0.001 s seconds (time limit is 10.000 s)."
+  ],
+  "exec_time": 0.0009152889251708984,
+  "exc_type": "ValueError",
+  "exc_info": {
+    "args": [
+      "intentional interpreter test"
+    ]
+  },
+  "exc_stack": [
+    [
+      "/mnt/data/jay-work/outer-executor/interpreter.py",
+      188,
+      "_run_session",
+      "exec(compiled_code, global_scope)"
+    ],
+    [
+      "runfile.py",
+      1,
+      "<module>",
+      "raise ValueError(\"intentional interpreter test\")"
+    ]
+  ]
+}

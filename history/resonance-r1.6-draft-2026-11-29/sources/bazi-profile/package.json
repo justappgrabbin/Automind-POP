@@ -1,0 +1,41 @@
+{
+  "name": "bazi-profile",
+  "version": "1.0.0",
+  "description": "Structured Bazi (Four Pillars of Destiny / Chinese astrology) interpretation workflow for Codex with deterministic charting, signature extraction, follow-up conversation flow, and distinctiveness linting.",
+  "license": "MIT",
+  "author": "joyozhang333-lgtm",
+  "private": false,
+  "homepage": "https://github.com/joyozhang333-lgtm/bazi-profile",
+  "bugs": {
+    "url": "https://github.com/joyozhang333-lgtm/bazi-profile/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joyozhang333-lgtm/bazi-profile.git"
+  },
+  "keywords": [
+    "bazi",
+    "four-pillars",
+    "four-pillars-of-destiny",
+    "chinese-astrology",
+    "codex",
+    "ai-agent",
+    "prompt-engineering",
+    "八字",
+    "四柱",
+    "生辰八字",
+    "命理",
+    "四柱命理",
+    "大运"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "followup": "node scripts/generate_followup_flow.cjs",
+    "signature": "node scripts/extract_signature.cjs",
+    "compare": "node scripts/compare_signatures.cjs",
+    "lint": "node scripts/lint_distinctiveness.cjs",
+    "test": "node tests/test_bazi_profile.cjs"
+  }
+}

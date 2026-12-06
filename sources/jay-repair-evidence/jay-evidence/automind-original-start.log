@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 112, in _get_module_details
+  File "/mnt/data/jay-work/AutoMind-main/automind/__init__.py", line 3, in <module>
+    from .backend import compile_prompt_to_md
+  File "/mnt/data/jay-work/AutoMind-main/automind/backend/__init__.py", line 2, in <module>
+    from . import backend_openai
+  File "/mnt/data/jay-work/AutoMind-main/automind/backend/backend_openai.py", line 6, in <module>
+    from funcy import notnone, once, select_values
+ModuleNotFoundError: No module named 'funcy'

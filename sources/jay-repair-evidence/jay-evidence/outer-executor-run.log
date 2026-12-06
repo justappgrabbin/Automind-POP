@@ -1,0 +1,27 @@
+executor-independent None original interpreter executed Python
+Execution time: 0.000 s seconds (time limit is 10.000 s).
+executor-error-capture ValueError Error executing code: intentional interpreter test
+Traceback (most recent call last):
+  File "/mnt/data/jay-work/outer-executor/interpreter.py", line 188, in _run_session
+    exec(compiled_code, global_scope)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "runfile.py", line 1, in <module>
+    raise ValueError("intentional interpreter test")
+ValueError: intentional interpreter test
+Execution time: 0.001 s seconds (time limit is 10.000 s).
+assignment-1-diagnosis None /tmp/tmpj4_anydt.js:143
+    return '⚠ Trident server not connected.
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: Invalid or unexpected token
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.16.0
+
+Reproduced ignored and syntactically invalid inline backend script
+Execution time: 0.032 s seconds (time limit is 15.000 s).
+assignment-1-repair None Repaired original backend script tag and multiline string; all inline scripts passed node --check
+Execution time: 0.055 s seconds (time limit is 15.000 s).
+assignment-1-verify None 9 pinned Cynthia artifacts unchanged
+Execution time: 0.035 s seconds (time limit is 15.000 s).

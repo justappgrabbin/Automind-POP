@@ -1,0 +1,46 @@
+--- a/automind/interpreter.py
++++ b/interpreter.py
+@@ -17,8 +17,25 @@
+ from multiprocessing import Process, Queue
+ from pathlib import Path
+ 
+-import humanize
+-from dataclasses_json import DataClassJsonMixin
++# Optional presentation/serialization dependencies are absent in the offline test host.
++# Keep the original execution engine; only provide the missing optional conveniences.
++try:
++    import humanize
++except ImportError:
++    class humanize:
++        @staticmethod
++        def naturaldelta(seconds):
++            return f"{seconds:.3f} s"
++try:
++    from dataclasses_json import DataClassJsonMixin
++except ImportError:
++    from dataclasses import asdict
++    import json
++    class DataClassJsonMixin:
++        def to_dict(self):
++            return asdict(self)
++        def to_json(self, **kwargs):
++            return json.dumps(self.to_dict(), **kwargs)
+ 
+ import multiprocessing as mp
+ 
+@@ -126,9 +143,12 @@
+ 
+     def child_proc_setup(self, result_outq: Queue) -> None:
+         # disable all warnings (before importing anything)
+-        import shutup
+-
+-        shutup.mute_warnings()
++        try:
++            import shutup
++        except ImportError:
++            pass
++        else:
++            shutup.mute_warnings()
+         os.chdir(str(self.working_dir))
+ 
+         # this seems to only be necessary because we're exec'ing code from a string,

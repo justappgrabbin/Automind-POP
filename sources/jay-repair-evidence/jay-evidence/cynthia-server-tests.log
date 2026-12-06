@@ -1,0 +1,16 @@
+
+> synthia-os@2.0.0 test
+> node test/deploy.test.js
+
+Testing Synthia OS...
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13510:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async test (/mnt/data/jay-work/cynthia/synthia-server/test/deploy.test.js:6:26) {
+  [cause]: AggregateError [ECONNREFUSED]: 
+      at internalConnectMultiple (node:net:1139:18)
+      at afterConnectMultiple (node:net:1714:7) {
+    code: 'ECONNREFUSED',
+    [errors]: [ [Error], [Error] ]
+  }
+}

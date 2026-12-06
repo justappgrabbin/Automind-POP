@@ -1,0 +1,128 @@
+TAP version 13
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'jszip' imported from /mnt/data/jay-work/cynthia/scripts/audit-computer-apk.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: tests/audit-computer-apk.test.mjs
+not ok 1 - tests/audit-computer-apk.test.mjs
+  ---
+  duration_ms: 56.654829
+  type: 'test'
+  location: '/mnt/data/jay-work/cynthia/tests/audit-computer-apk.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:733) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preserves all field values that exist in Morph's real HumanDesign contract
+ok 2 - preserves all field values that exist in Morph's real HumanDesign contract
+  ---
+  duration_ms: 1.826372
+  type: 'test'
+  ...
+# Subtest: does not invent undefined types, profiles or incarnation cross names
+ok 3 - does not invent undefined types, profiles or incarnation cross names
+  ---
+  duration_ms: 0.702358
+  type: 'test'
+  ...
+# Subtest: does not mutate the chart stored by Human Design Studio
+ok 4 - does not mutate the chart stored by Human Design Studio
+  ---
+  duration_ms: 0.221574
+  type: 'test'
+  ...
+# (node:739) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reads existing SemanticUniverseCreator storage without renaming or rewriting it
+ok 5 - reads existing SemanticUniverseCreator storage without renaming or rewriting it
+  ---
+  duration_ms: 1.633041
+  type: 'test'
+  ...
+# Subtest: does not introduce invented worlds into an empty or corrupted library
+ok 6 - does not introduce invented worlds into an empty or corrupted library
+  ---
+  duration_ms: 0.246441
+  type: 'test'
+  ...
+# Subtest: preserves valid source entries and drops corrupt ones without mutating originals
+ok 7 - preserves valid source entries and drops corrupt ones without mutating originals
+  ---
+  duration_ms: 0.325701
+  type: 'test'
+  ...
+# (node:765) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: provider status does not claim connectivity without an enabled server key
+ok 8 - provider status does not claim connectivity without an enabled server key
+  ---
+  duration_ms: 0.852535
+  type: 'test'
+  ...
+# Subtest: generation fails closed when unconfigured
+ok 9 - generation fails closed when unconfigured
+  ---
+  duration_ms: 0.37876
+  type: 'test'
+  ...
+# Subtest: generation reads image bytes from real provider response without a fake fallback
+ok 10 - generation reads image bytes from real provider response without a fake fallback
+  ---
+  duration_ms: 0.813406
+  type: 'test'
+  ...
+# Subtest: invalid image is rejected before calling paid provider
+ok 11 - invalid image is rejected before calling paid provider
+  ---
+  duration_ms: 0.306492
+  type: 'test'
+  ...
+# Subtest: real Simlish commits are pinned, not placeholders
+ok 12 - real Simlish commits are pinned, not placeholders
+  ---
+  duration_ms: 0.827727
+  type: 'test'
+  ...
+# Subtest: real interactive world, original studio and character provider are bundled
+ok 13 - real interactive world, original studio and character provider are bundled
+  ---
+  duration_ms: 0.868749
+  type: 'test'
+  ...
+# Subtest: cross-frame event includes only real world receipts; photo access is consented
+ok 14 - cross-frame event includes only real world receipts; photo access is consented
+  ---
+  duration_ms: 0.386373
+  type: 'test'
+  ...
+# Subtest: original 2D-to-3D body, face, rig and GLB exporters are really bundled
+ok 15 - original 2D-to-3D body, face, rig and GLB exporters are really bundled
+  ---
+  duration_ms: 0.47119
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 14
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 249.17968

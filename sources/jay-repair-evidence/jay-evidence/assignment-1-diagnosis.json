@@ -1,0 +1,13 @@
+{
+  "term_out": [
+    "/tmp/tmpj4_anydt.js:143\n    return '\u26a0 Trident server not connected.\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1662:18)\n    at checkSyntax (node:internal/main/check_syntax:78:3)\n\nNode.js v22.16.0\n",
+    "\n",
+    "Reproduced ignored and syntactically invalid inline backend script",
+    "\n",
+    "Execution time: 0.032 s seconds (time limit is 15.000 s)."
+  ],
+  "exec_time": 0.031531572341918945,
+  "exc_type": null,
+  "exc_info": null,
+  "exc_stack": null
+}

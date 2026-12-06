@@ -1,0 +1,11 @@
+{
+  "term_out": [
+    "Repaired original backend script tag and multiline string; all inline scripts passed node --check",
+    "\n",
+    "Execution time: 0.055 s seconds (time limit is 15.000 s)."
+  ],
+  "exec_time": 0.05535721778869629,
+  "exc_type": null,
+  "exc_info": null,
+  "exc_stack": null
+}

@@ -1,0 +1,38 @@
+--- a/synthia-server/Index.html
++++ b/synthia-server/Index.html
+@@ -7,12 +7,21 @@
+ <title>SYNTIA — Admin Console</title>
+ <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+-<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js">
++<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
++<script>
+ // ══════════════════════════════════════════════════════════════════════════════
+ //  BACKEND SELECTOR + ONNX LOADER
+ // ══════════════════════════════════════════════════════════════════════════════
+ 
+-const backendCfg = JSON.parse(localStorage.getItem('backend_cfg') || '{}');
++const backendCfg = (() => {
++  try {
++    const value = JSON.parse(localStorage.getItem('backend_cfg') || '{}');
++    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
++  } catch (error) {
++    console.warn('Invalid stored backend configuration; using defaults.', error);
++    return {};
++  }
++})();
+ let currentBackend = backendCfg.backend || 'claude';
+ let onnxSession = null;
+ 
+@@ -149,9 +158,9 @@
+ // ── TRIDENT SERVER INFERENCE (WebSocket) ──
+ async function tridentChat(input) {
+   if (!mkState.ws) {
+-    return '⚠ Trident server not connected.
++    return `⚠ Trident server not connected.
+ Run: python loop_server.py
+-Then reconnect in Models → Training → Reconnect WS';
++Then reconnect in Models → Training → Reconnect WS`;
+   }
+   return new Promise((resolve) => {
+     const id = 'chat_' + Date.now();
