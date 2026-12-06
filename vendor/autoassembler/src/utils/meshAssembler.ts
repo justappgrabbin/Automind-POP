@@ -24,6 +24,19 @@ export const PROJECT_PROFILES: ProjectProfile[] = [
     },
   },
   {
+    id: 'human-design-source-recovery',
+    name: 'Human Design Original Source Recovery',
+    description: 'Find original calculators, Chinese interpretation corpora, translations, dependencies, and verification evidence. Review candidates before importing; do not replace originals.',
+    keywords: ['human-design-llm', 'human design', '人类图', '人類圖', 'bazi-profile', '八字', 'jyotish-nadi-template', 'sage-coach', 'coach-os', 'here-evidence-memory', 'decision-cabinet', 'mylife-vault', 'translation', '译文', '翻译'],
+    layerLabels: {
+      'config-weights': 'Original Tables & Assets',
+      'mesh-core': 'Calculation & Addressing',
+      'automind-engine': 'Interpretation & Services',
+      'state-memory': 'Corpus & Evidence',
+      'interface-ui': 'Screens & UI',
+    },
+  },
+  {
     id: 'universal-app',
     name: 'Universal Web / App Project',
     description: 'Generalized assembler for any multi-zip React, HTML, JS, or mobile web application.',

@@ -21,7 +21,7 @@ import {
   DriveAuthError,
   fetchDriveFileArrayBuffer,
   fetchDriveFileContent,
-  listDriveFiles,
+  listAllDriveFiles,
   listSavedArtifacts,
   locateAutomatonAndAutoMindFiles,
   uploadArtifactToDrive,
@@ -281,7 +281,7 @@ export default function App() {
           );
           setDriveFiles(located);
         } else {
-          const { files } = await listDriveFiles(token, {
+          const files = await listAllDriveFiles(token, {
             searchText: opts?.search,
             folderId: opts?.folderId,
             mimeFilter: opts?.filter,
@@ -585,7 +585,7 @@ export default function App() {
     setIsImporting(true);
     setImportProgress(`Listing files inside "${folder.name}"...`);
     try {
-      const { files } = await listDriveFiles(token, { folderId: folder.id });
+      const files = await listAllDriveFiles(token, { folderId: folder.id });
       const readableFiles = files.filter(
         (f) => f.mimeType !== 'application/vnd.google-apps.folder'
       );

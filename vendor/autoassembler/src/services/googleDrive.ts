@@ -2,7 +2,7 @@ import type { DriveFileItem } from '../types/automind';
 
 const DRIVE_API_BASE = 'https://www.googleapis.com/drive/v3';
 const DRIVE_UPLOAD_BASE = 'https://www.googleapis.com/upload/drive/v3';
-const FILE_FIELDS = 'files(id,name,mimeType,modifiedTime,size,parents,webViewLink),nextPageToken';
+const FILE_FIELDS = 'files(id,name,mimeType,modifiedTime,size,parents,webViewLink),nextPageToken,incompleteSearch';
 
 export class DriveAuthError extends Error {
   constructor(message: string) {
@@ -69,30 +69,36 @@ export async function locateAutomatonAndAutoMindFiles(
       : defaultTerms;
   const safeTerms = rawTerms.map((t) => t.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 
-  const nameClause = safeTerms.map((t) => `name contains '${t}'`).join(' or ');
-  const fullTextTerms = safeTerms.slice(0, 3);
-  const fullTextClause = fullTextTerms.map((t) => `fullText contains '${t}'`).join(' or ');
-
-  const q = `trashed = false and (${nameClause}${fullTextClause ? ` or ${fullTextClause}` : ''})`;
-  const params = new URLSearchParams({
-    q,
-    fields: FILE_FIELDS,
-    pageSize: '100',
-    orderBy: 'modifiedTime desc',
-    includeItemsFromAllDrives: 'true',
-    supportsAllDrives: 'true',
-  });
-
-  const res = await driveFetch(`${DRIVE_API_BASE}/files?${params.toString()}`, accessToken);
-  const data = await res.json();
-  const files: Record<string, unknown>[] = Array.isArray(data.files) ? data.files : [];
-
-  return files.map((file) => {
-    const lowerName = String(file.name ?? '').toLowerCase();
-    const matchedTerm = rawTerms.find((term) => lowerName.includes(term.toLowerCase()));
-    const matchReason = matchedTerm ? `Matched "${matchedTerm}"` : 'Content match';
-    return normalizeFile(file, matchReason);
-  });
+  if (safeTerms.length === 0) return [];
+  const found = new Map<string, DriveFileItem>();
+  // Query in small groups to keep Drive query URLs bounded; follow every page.
+  for (let offset = 0; offset < safeTerms.length; offset += 6) {
+    const group = safeTerms.slice(offset, offset + 6);
+    const clauses = group.flatMap(t => [`name contains '${t}'`, `fullText contains '${t}'`]);
+    const params = new URLSearchParams({
+      q: `trashed = false and (${clauses.join(' or ')})`,
+      fields: FILE_FIELDS, pageSize: '100', orderBy: 'modifiedTime desc',
+      includeItemsFromAllDrives: 'true', supportsAllDrives: 'true',
+    });
+    const seenTokens = new Set<string>();
+    for (;;) {
+      const res = await driveFetch(`${DRIVE_API_BASE}/files?${params.toString()}`, accessToken);
+      const data = await res.json();
+      if (data.incompleteSearch) throw new Error('Drive returned an incomplete search; narrow the search to a specific folder or shared drive.');
+      for (const file of (Array.isArray(data.files) ? data.files : [])) {
+        const lower = String(file.name ?? '').toLowerCase();
+        const term = rawTerms.find(t => lower.includes(t.toLowerCase()));
+        const item = normalizeFile(file, term ? `Matched "${term}"` : 'Content match');
+        if (item.id) found.set(item.id, item);
+      }
+      if (!data.nextPageToken) break;
+      const next = String(data.nextPageToken);
+      if (seenTokens.has(next)) throw new Error('Drive repeated a page token; search did not complete.');
+      seenTokens.add(next);
+      params.set('pageToken', next);
+    }
+  }
+  return [...found.values()].sort((a, b) => (b.modifiedTime ?? '').localeCompare(a.modifiedTime ?? ''));
 }
 
 export interface ListDriveOptions {
@@ -151,10 +157,26 @@ export async function listDriveFiles(
   const data = await res.json();
   const files: Record<string, unknown>[] = Array.isArray(data.files) ? data.files : [];
 
+  if (data.incompleteSearch) throw new Error('Drive listing is incomplete; narrow the scope.');
   return {
     files: files.map((f) => normalizeFile(f)),
     nextPageToken: data.nextPageToken ? String(data.nextPageToken) : undefined,
   };
+}
+
+/** Complete metadata listing for a scoped search/folder; does not download content. */
+export async function listAllDriveFiles(accessToken: string, options: ListDriveOptions = {}): Promise<DriveFileItem[]> {
+  const found = new Map<string, DriveFileItem>();
+  const seen = new Set<string>();
+  let pageToken = options.pageToken;
+  for (;;) {
+    const page = await listDriveFiles(accessToken, { ...options, pageToken });
+    for (const item of page.files) if (item.id) found.set(item.id, item);
+    if (!page.nextPageToken) return [...found.values()];
+    if (seen.has(page.nextPageToken)) throw new Error('Drive repeated a page token; listing did not complete.');
+    seen.add(page.nextPageToken);
+    pageToken = page.nextPageToken;
+  }
 }
 
 /**
@@ -202,7 +224,7 @@ export async function fetchDriveFileContent(
   }
 
   if (file.mimeType === 'application/vnd.google-apps.folder') {
-    const children = await listDriveFiles(accessToken, { folderId: file.id });
+    const children = { files: await listAllDriveFiles(accessToken, { folderId: file.id }) };
     return JSON.stringify(
       {
         folder: file.name,
