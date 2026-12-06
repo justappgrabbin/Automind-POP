@@ -26,6 +26,9 @@ from .storyboard_routes import router as storyboard_router
 app.include_router(storyboard_router)
 from .os_shell import router as os_router
 app.include_router(os_router)
+from .human_design_app import router as hd_app_router, load_backend as load_hd_app
+app.include_router(hd_app_router)
+app.mount("/hd-api", load_hd_app())
 app.mount("/computer", computer)
 # AutoMind Operator (r1.2): mission runner + Android companion endpoint, at /operator.
 sys.path.insert(0, str(ROOT / "operator"))
