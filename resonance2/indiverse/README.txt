@@ -1,0 +1,4 @@
+Indiverse local test candidate — December 6
+Extract this ZIP on a computer with Python 3. Run python3 launch.py --host 0.0.0.0 in this directory. On your phone on the same trusted Wi-Fi, visit http://COMPUTER-IP:8765 (replace COMPUTER-IP with the computer's LAN address). No internet or API key needed. Do not expose this server to the internet. Export backups before changing browser or address. Data is browser-local, not encrypted by the app.
+Test journey: create endeavor, check pathway step, add your own opportunity, save offer, record actual result, reload, export backup.
+Human Design, live network, and public deployment are not integrated. Browser DOM test uses a simulated storage adapter and injected HTML because HTTP navigation is blocked in the test environment. It is not a physical phone test. Test script requires Python Playwright and Chromium; neither is needed to run the app.

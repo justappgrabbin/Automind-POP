@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 ROOT = Path(__file__).resolve().parents[1]
 OS = ROOT / "unified/os"
 GROVE = ROOT / "grove"
+INDIVERSE = ROOT / "resonance2" / "indiverse"
 router = APIRouter()
 
 def _file(base: Path, rel: str):
@@ -34,3 +35,10 @@ def grove_files(app: str, rel: str = ""):
     if app not in {"autoassembler", "swarm", "r65", "instruction-foundry", "design-grove"}:
         raise HTTPException(404)
     return _file(GROVE / app, rel)
+
+
+@router.get("/indiverse", include_in_schema=False)
+@router.get("/indiverse/", include_in_schema=False)
+def indiverse_page():
+    """Indiverse (Endeavors-resonance indiverse-rc2), served unchanged inside the Resonance Network."""
+    return _file(INDIVERSE, "index.html")
