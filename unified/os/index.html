@@ -113,9 +113,9 @@ const svg=i=>`<svg viewBox="0 0 24 24">${G[i]}</svg>`;
 // Rooms are the running parts of this one app. Resonance's own top menu is hidden inside the OS; the five-button bar replaces it.
 const R={
  res:{src:'/',hide:'.unified-nav,.site-header,.mobile-nav,.desktop-nav{display:none!important}body{padding-bottom:0!important}',go:(w,v)=>w.document.querySelector(`[data-view-target="${v}"]`)?.click()},
- computer:{src:'/computer/'},life:{src:'/life-tools/',hide:'.unified-nav{display:none!important}'},lab:{src:'/source-lab/',hide:'.unified-nav{display:none!important}'},
- foundry:{src:'/foundry/',hide:'.unified-nav{display:none!important}'},story:{src:'/storyboard/',hide:'.unified-nav{display:none!important}'},exchange:{src:'/exchange/',hide:'.unified-nav{display:none!important}'},
- studio:{src:'/grove/autoassembler/'},swarm:{src:'/grove/swarm/living.html'},r65:{src:'/grove/r65/'},
+ computer:{src:'/computer/',hide:'.unified-nav{display:none!important}.sidebar{top:0!important}.connect-screen{min-height:100vh!important}'},life:{src:'/life-tools/',hide:'.unified-nav,body>.nav,nav[aria-label="AutoMind workspace"]{display:none!important}'},lab:{src:'/source-lab/',hide:'.unified-nav,body>.nav,nav[aria-label="AutoMind workspace"]{display:none!important}'},
+ foundry:{src:'/foundry/',hide:'.unified-nav,body>.nav,nav[aria-label="AutoMind workspace"]{display:none!important}'},story:{src:'/storyboard/',hide:'.unified-nav,body>.nav,nav[aria-label="AutoMind workspace"]{display:none!important}'},exchange:{src:'/exchange/',hide:'.unified-nav,body>.nav,nav[aria-label="AutoMind workspace"]{display:none!important}'},
+ studio:{src:'/grove/autoassembler/'},operator:{src:'/operator/'},ifoundry:{src:'/grove/instruction-foundry/'},dgrove:{src:'/grove/design-grove/'},swarm:{src:'/grove/swarm/living.html'},r65:{src:'/grove/r65/'},
 };
 const APPS={
  network:{n:'Resonance Network',c:'network',i:'nodes',room:'res',v:'network'},
@@ -130,11 +130,12 @@ const APPS={
  sourcelab:{n:'Source Lab',c:'build',i:'search',room:'lab'},foundry:{n:'Foundry',c:'build',i:'anvil',room:'foundry'},
  storyboard:{n:'Storyboard',c:'build',i:'film',room:'story'},exchange:{n:'Exchange',c:'network',i:'swap',room:'exchange'},
  studio:{n:'Autoassembler',c:'build',i:'puzzle',room:'studio'},swarm:{n:'Swarm',c:'reality',i:'swarm',room:'swarm'},r65:{n:'Primitives',c:'reality',i:'atom',room:'r65'},
+ operator:{n:'Operator',c:'build',i:'terminal',room:'operator'},ifoundry:{n:'Instruction Foundry',c:'build',i:'anvil',room:'ifoundry'},dgrove:{n:'Design Grove',c:'grove',i:'tree',room:'dgrove'},
  settings:{n:'Settings',c:'system',i:'gear',room:'res',v:'settings'},
 };
 for(const [id,a] of Object.entries(APPS))a.id=id;
 const GROVE=[['For you',['mylife','daily','practice','coach','lifetools','decide','ideas']],['Your configuration',['design','jyotish','stellar','field']],
- ['Network',['experiments','library','exchange']],['Build',['foundry','computer','sourcelab','storyboard','studio','apps']],['Engine',['swarm','r65']]];
+ ['Network',['experiments','library','exchange']],['Build',['foundry','computer','operator','ifoundry','sourcelab','storyboard','studio','apps']],['Worlds',['dgrove']],['Engine',['swarm','r65']]];
 const $=id=>document.getElementById(id);
 const icon=a=>`<div class="icon" style="--c:var(--${a.c})">${svg(a.i)}</div>`;
 function tile(a){const b=document.createElement('button');b.className='app';b.innerHTML=icon(a)+`<span>${a.n}</span>`;b.onclick=()=>open(a);return b;}

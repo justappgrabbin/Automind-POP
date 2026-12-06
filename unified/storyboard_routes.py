@@ -12,7 +12,7 @@ ASSETS={
     "episodeTimelineTypes.mjs":"text/javascript",
     "episodeTimelineExportGroups.mjs":"text/javascript",
 }
-HEADERS={"Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+HEADERS={"Content-Security-Policy":"default-src 'none'; script-src 'self'; style-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",
          "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Cache-Control":"no-store"}
 
 @router.get("/")

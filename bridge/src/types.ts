@@ -211,6 +211,86 @@ export interface DriveFile {
   webViewLink?: string
 }
 
+export interface ApplicationRecipe {
+  kind: 'static' | 'node'
+  root_path: string
+  entrypoint: string
+  install_command: string | null
+  build_command: string | null
+  output_path: string
+  package_manager: string | null
+  framework: string
+  warnings: string[]
+}
+
+export interface SemanticAddress {
+  address: string
+  fields: Record<string, string | number>
+  field_order: string[]
+  reading_dimension: 'movement' | 'evolution' | 'being' | 'design' | 'space'
+  reading_order: string[]
+  section_count: number
+  sections: Array<{ name: string; fields: Array<{ name: string; value: string | number }> }>
+  retained_field_count: number
+  five_ws: Record<string, { dimension: string; role: string; reading_order: string[] }>
+  space: { derived: boolean; contributing_dimensions: string[]; rule: string }
+  binary_state?: number
+  binary_before?: number
+  binary_after?: number
+  binary_bits?: string
+  binary_bits_before?: string
+  binary_bits_after?: string
+  changing_lines?: number[]
+  changing_line_mask?: number
+  path?: string[]
+  astronomical?: boolean
+  origin?: string
+  note?: string
+  how?: string
+  next_place?: string
+  before_address?: string
+  differences?: Array<{ field: string; from: string | number; to: string | number }>
+}
+
+export interface ApplicationRecord {
+  id: string
+  project_id: string
+  name: string
+  root_path: string
+  recipe: ApplicationRecipe
+  status: 'detected' | 'preparing' | 'starting' | 'running' | 'stopped' | 'failed'
+  created_at: string
+  updated_at: string
+  started_at: string | null
+  finished_at: string | null
+  pid: number | null
+  port: number | null
+  preview_url: string | null
+  build_job_id: string | null
+  approved_plan_version: number | null
+  error: string | null
+  run_count: number
+  semantic: SemanticAddress
+  log?: string
+  log_truncated?: boolean
+}
+
+export interface AddressingSchema {
+  version: string
+  field_order: string[]
+  dimensions: string[]
+  contributing_dimensions: string[]
+  planets: string[]
+  zodiac: string[]
+  ranges: Record<string, { minimum: number; maximum: number }>
+  sections: Array<{ name: string; fields: string[] }>
+  reading_section_order: Record<string, number[]>
+  gate_interval: string
+  gate_interval_arcseconds: number
+  how: string
+  scope: string
+}
+
 export interface Capabilities {
   tools: Array<{
     type: string
@@ -218,6 +298,8 @@ export interface Capabilities {
   }>
   execution: string
   browser: string
+  applications?: string
+  addressing?: string
   file_policy: string
   approval_policy: string
   model_policy: string

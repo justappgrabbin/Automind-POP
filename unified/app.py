@@ -27,6 +27,18 @@ app.include_router(storyboard_router)
 from .os_shell import router as os_router
 app.include_router(os_router)
 app.mount("/computer", computer)
+# AutoMind Operator (r1.2): mission runner + Android companion endpoint, at /operator.
+sys.path.insert(0, str(ROOT / "operator"))
+from automind_operator.main import app as operator_app, startup as operator_startup
+app.mount("/operator", operator_app)
+_resonance_lifespan = resonance.router.lifespan_context
+from contextlib import asynccontextmanager
+@asynccontextmanager
+async def _lifespan(a):
+    operator_startup()  # mounted apps do not get their own startup; run the Operator's here
+    async with _resonance_lifespan(a):
+        yield
+app.router.lifespan_context = _lifespan
 @app.get("/manifest.webmanifest", include_in_schema=False)
 def manifest():
     return FileResponse(ROOT / "unified/manifest.webmanifest", media_type="application/manifest+json")

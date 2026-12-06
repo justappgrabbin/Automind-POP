@@ -22,7 +22,7 @@ MAX_BODY=2_200_000
 @router.get("/")
 def page():
     return FileResponse(ROOT/"unified/foundry.html",media_type="text/html",headers={**NO_STORE,
-        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
+        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"})
 
 def text_field(data,name,length):
     value=data.get(name)

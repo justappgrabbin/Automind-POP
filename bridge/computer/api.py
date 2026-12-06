@@ -1,16 +1,19 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 
 import httpx
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from . import __version__
+from .addressing import encode_address, parse_address, read_address, schema as addressing_schema, subdivide_gate, synthetic_address, transition_address
+from .applications import ApplicationManager
 from .automind_adapter import AutoMindAdapter, AutoMindExecute
 from .browser import run_browser_check
 from .coder import ImplementationManager
@@ -18,9 +21,16 @@ from .config import PACKAGE_DIR, get_settings
 from .drive import DriveConnector
 from .jobs import JobManager
 from .models import (
+    AddressEncode,
+    AddressFromSeed,
+    AddressRead,
+    AddressTransition,
+    ApplicationDetect,
+    ApplicationStart,
     BrowserCheckCreate,
     DriveImport,
     FileWrite,
+    GateSubdivision,
     ImplementRequest,
     JobCreate,
     ProjectCreate,
@@ -38,6 +48,7 @@ settings = get_settings()
 store = ComputerStore()
 jobs = JobManager(store)
 tools = ComputerTools(store, jobs)
+applications = ApplicationManager(store, jobs)
 automind = AutoMindAdapter(store)
 drive = DriveConnector(store)
 implementations = ImplementationManager(store, tools)
@@ -303,6 +314,157 @@ def automind_status() -> dict:
 @app.post("/api/v1/automind/execute", dependencies=[Depends(require_admin)])
 async def automind_execute(request: AutoMindExecute) -> dict:
     return await automind.execute_python(request)
+
+
+@app.get("/api/v1/applications", dependencies=[Depends(require_admin)])
+def list_applications(project_id: str | None = None) -> list[dict]:
+    return applications.list(project_id)
+
+
+@app.post("/api/v1/applications/detect", dependencies=[Depends(require_admin)])
+def detect_application(request: ApplicationDetect) -> dict:
+    return applications.detect(request.project_id, request.path)
+
+
+@app.get("/api/v1/applications/{application_id}", dependencies=[Depends(require_admin)])
+def get_application(application_id: str) -> dict:
+    return applications.get(application_id)
+
+
+@app.post("/api/v1/applications/{application_id}/start", dependencies=[Depends(require_admin)])
+async def start_application(application_id: str, request: ApplicationStart) -> dict:
+    return await applications.start(application_id, request.expected_plan_version)
+
+
+@app.post("/api/v1/applications/{application_id}/stop", dependencies=[Depends(require_admin)])
+async def stop_application(application_id: str) -> dict:
+    return await applications.stop(application_id)
+
+
+@app.post("/api/v1/applications/{application_id}/preview-ticket", dependencies=[Depends(require_admin)])
+def application_preview_ticket(application_id: str) -> dict:
+    return applications.create_ticket(application_id)
+
+
+@app.get("/api/v1/applications/{application_id}/preview/", include_in_schema=False)
+@app.get("/api/v1/applications/{application_id}/preview/{path:path}", include_in_schema=False)
+async def application_preview(application_id: str, request: Request, path: str = "") -> Response:
+    cookie_name = f"automind_preview_{application_id}"
+    ticket = request.query_params.get("ticket", "")
+    path_ticket = ""
+    if path == "t" or path.startswith("t/"):
+        parts = path.split("/", 2)
+        if len(parts) >= 2:
+            path_ticket = parts[1]
+            path = parts[2] if len(parts) == 3 else ""
+    supplied_ticket = ticket or path_ticket or request.cookies.get(cookie_name, "")
+    if not applications.valid_ticket(application_id, supplied_ticket):
+        raise HTTPException(status_code=401, detail="A valid, unexpired owner-issued preview ticket is required")
+    record, target = applications.preview_target(application_id)
+    del record
+    query = [(key, value) for key, value in request.query_params.multi_items() if key != "ticket"]
+    headers = {"Accept": request.headers.get("accept", "*/*"), "User-Agent": "AutoMind-Preview-Proxy"}
+    try:
+        async with httpx.AsyncClient(timeout=30, follow_redirects=False) as client:
+            upstream = await client.request(
+                "GET" if request.method == "HEAD" else request.method,
+                f"{target}/{path}",
+                params=query,
+                headers=headers,
+            )
+    except httpx.HTTPError as exc:
+        raise HTTPException(status_code=502, detail=f"Preview process could not be reached: {type(exc).__name__}") from exc
+    content = upstream.content
+    content_type = upstream.headers.get("content-type", "application/octet-stream")
+    prefix = f"/api/v1/applications/{application_id}/preview"
+    if path_ticket:
+        prefix += f"/t/{path_ticket}"
+    if "text/html" in content_type:
+        text = content.decode(upstream.encoding or "utf-8", errors="replace")
+        text = re.sub(
+            r"(?P<attribute>src|href|action)=(?P<quote>[\"'])/(?!/)",
+            lambda match: f"{match.group('attribute')}={match.group('quote')}{prefix}/",
+            text,
+        )
+        if "<head>" in text:
+            text = text.replace("<head>", f'<head><base href="{prefix}/">', 1)
+        content = text.encode("utf-8")
+        content_type = "text/html; charset=utf-8"
+    elif "text/css" in content_type:
+        content = upstream.text.replace("url(/", f"url({prefix}/").encode("utf-8")
+    excluded = {
+        "content-length",
+        "content-encoding",
+        "transfer-encoding",
+        "connection",
+        "content-security-policy",
+        "x-frame-options",
+    }
+    response_headers = {
+        key: value
+        for key, value in upstream.headers.items()
+        if key.lower() not in excluded and key.lower() != "set-cookie"
+    }
+    location = upstream.headers.get("location")
+    if location and location.startswith("/"):
+        response_headers["Location"] = prefix + location
+    response_headers["Content-Security-Policy"] = "frame-ancestors 'self'"
+    response_headers["X-Frame-Options"] = "SAMEORIGIN"
+    # Vite module scripts and crossorigin stylesheets use CORS mode. The opaque
+    # sandbox origin is serialized as null; ticket authorization remains required.
+    response_headers["Access-Control-Allow-Origin"] = "*"
+    response_headers["Cross-Origin-Resource-Policy"] = "cross-origin"
+    response_headers["Cache-Control"] = "no-store"
+    response = Response(content=content, status_code=upstream.status_code, headers=response_headers, media_type=content_type)
+    if ticket:
+        response.set_cookie(
+            cookie_name,
+            ticket,
+            max_age=1800,
+            expires=1800,
+            path=prefix,
+            secure=request.url.scheme == "https",
+            httponly=True,
+            samesite="lax",
+        )
+    return response
+
+
+@app.get("/api/v1/addressing/schema", dependencies=[Depends(require_admin)])
+def get_addressing_schema() -> dict:
+    return addressing_schema()
+
+
+@app.post("/api/v1/addressing/from-seed", dependencies=[Depends(require_admin)])
+def address_from_seed(request: AddressFromSeed) -> dict:
+    return synthetic_address(request.seed, request.reading_dimension, request.section_count)
+
+
+@app.post("/api/v1/addressing/encode", dependencies=[Depends(require_admin)])
+def address_encode(request: AddressEncode) -> dict:
+    return read_address(request.fields, request.reading_dimension, request.section_count)
+
+
+@app.post("/api/v1/addressing/read", dependencies=[Depends(require_admin)])
+def address_read(request: AddressRead) -> dict:
+    return read_address(parse_address(request.address), request.reading_dimension, request.section_count)
+
+
+@app.post("/api/v1/addressing/transition", dependencies=[Depends(require_admin)])
+def address_transition(request: AddressTransition) -> dict:
+    return transition_address(
+        request.address,
+        request.binary_state,
+        request.changes,
+        request.changing_lines,
+        request.reading_dimension,
+        request.section_count,
+    )
+
+
+@app.post("/api/v1/addressing/subdivide", dependencies=[Depends(require_admin)])
+def address_subdivide(request: GateSubdivision) -> dict:
+    return subdivide_gate(request.offset_arcseconds)
 
 
 @app.get("/api/v1/drive/status", dependencies=[Depends(require_admin)])

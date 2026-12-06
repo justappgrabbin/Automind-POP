@@ -18,7 +18,7 @@ MAX_BYTES=1_500_000
 @router.get("/")
 def page():
     return FileResponse(ROOT/"unified/source-lab.html", media_type="text/html",headers={
-        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
         "X-Content-Type-Options":"nosniff","Cache-Control":"no-store"})
 
 @router.post("/api")

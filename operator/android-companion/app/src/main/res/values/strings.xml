@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AutoMind Operator</string>
+    <string name="accessibility_description">Observes authorized app context and performs only Linux-approved, owner-confirmed device actions.</string>
+    <string name="capture_channel">Screen awareness</string>
+    <string name="control_channel">Floating controls</string>
+</resources>

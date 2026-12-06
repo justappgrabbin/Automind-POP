@@ -1,0 +1,9 @@
+{
+  "check": "Actual Qwen2.5 0.5B weights generated an English Human Design narrative in the browser",
+  "result": "pass",
+  "provider": "Local Qwen2.5 0.5B Instruct \u00b7 Local Qwen rewrote the structured engine result in English; it performed no engine calculations.",
+  "nature": "local inference from installed official weights; not a mocked response",
+  "narrative_characters": 1136,
+  "narrative": "A resident reflecting on the structure of their personal project might consider the emotional authority aspect, which is defined by the center at the root and solar plexus. This suggests that the individual has a strong emotional connection to their life's purpose and experiences. The profile indicates a level of maturity and understanding, suggesting that they have developed a deep sense of self-worth and purpose.\n\nThe single definition provided implies that there isn't much ambiguity about what the individual wants from their life. However, it also highlights the complexity of their emotional needs and desires, indicating that they may face challenges in balancing these needs with other aspects of their life.\n\nReflecting on this structure could involve exploring your own emotional responses to various situations, such as relationships, career goals, or personal growth. It might also help you identify areas where you feel most emotionally connected and where you need more support or guidance. By doing so, you can develop strategies to better navigate these complex emotions and achieve greater fulfillment in your life.",
+  "errors": []
+}

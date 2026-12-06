@@ -1,0 +1,49 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --base-0: oklch(0.15 0.025 264);
+  --base-1: oklch(0.19 0.03 264);
+  --base-2: oklch(0.23 0.035 264);
+  --base-3: oklch(0.27 0.04 264);
+  --line: oklch(0.31 0.04 264);
+  --text: oklch(0.92 0.018 240);
+  --muted: oklch(0.71 0.025 255);
+  --faint: oklch(0.58 0.03 255);
+  --cyan: oklch(0.82 0.15 210);
+  --violet: oklch(0.61 0.22 293);
+  --mint: oklch(0.78 0.16 160);
+  --amber: oklch(0.8 0.16 80);
+  --red: oklch(0.7 0.2 25);
+  --font-ui: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--base-0); }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: var(--base-0); color: var(--text); font-size: 16px; line-height: 1.55; }
+button, input, textarea, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.025em; }
+p { color: var(--muted); }
+code, pre, .mono { font-family: var(--font-mono); }
+::selection { background: var(--cyan); color: var(--base-0); }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+.modal-open { overflow: hidden; }

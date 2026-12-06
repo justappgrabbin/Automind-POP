@@ -32,6 +32,7 @@ class Settings:
         self.sources_dir = self.data_dir / "sources"
         self.jobs_dir = self.data_dir / "jobs"
         self.implementations_dir = self.data_dir / "implementations"
+        self.applications_dir = self.data_dir / "applications"
         self.secrets_dir = self.data_dir / "secrets"
         for directory in (
             self.data_dir,
@@ -39,6 +40,7 @@ class Settings:
             self.sources_dir,
             self.jobs_dir,
             self.implementations_dir,
+            self.applications_dir,
             self.secrets_dir,
         ):
             directory.mkdir(parents=True, exist_ok=True)

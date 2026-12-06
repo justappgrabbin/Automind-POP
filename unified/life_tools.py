@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PERSONAL = ROOT / "pop/vendor/personal"
 VAULT = frozenset("philosophy self_profile life_os life_compass roadmap career_style love_style investment_style relationship_protocol side_project_strategy saju zodiac".split())
 COACH = frozenset("career crisis startup spiritual".split())
-CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"
 
 @router.get("/")
 def page():

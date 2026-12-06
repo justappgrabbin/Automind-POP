@@ -1,6 +1,6 @@
-# AutoMind Personal Computer r1.0
+# AutoMind Personal Computer r1.1
 
-A persistent, owner-controlled Linux computer for Kimi, ChatGPT, Claude, Grok, and other MCP-capable agents. The phone-first dashboard controls real projects, approved work plans, UTF-8 editing, source intake, Bash jobs, Chromium checks, AutoMind Python execution, and authenticated artifacts.
+A persistent, owner-controlled Linux computer for Kimi, ChatGPT, Claude, Grok, and other MCP-capable agents. The phone-first dashboard controls real projects, approved work plans, UTF-8 editing, source intake, managed application builds and previews, deterministic semantic addressing, Bash jobs, Chromium checks, AutoMind Python execution, and authenticated artifacts.
 
 The complete upstream [`zjunlp/AutoMind`](https://github.com/zjunlp/AutoMind) source is preserved under `computer/vendor/AutoMind`; provenance and the pinned commit are recorded in `computer/vendor/AutoMind.upstream.json`. The personal computer is additive and does not replace upstream with a summary or prompt.
 
@@ -68,13 +68,27 @@ Open **Settings** in the dashboard:
 - **Away / Streamable HTTP** supplies the remote endpoint and separate agent bearer token.
 - **Test local MCP** and **Test remote MCP** perform actual client initialization and tool discovery.
 
-The 15 agent tools cover projects, plans, workspace read/write, shell jobs, Chromium checks, AutoMind Python, evidence states, sources, and artifacts. No tool approves a plan. Remote MCP accepts the agent token, not the owner token. One agent credential currently has access to the shared computer's agent-visible projects, so use it only with agents you trust.
+The 23 agent tools cover projects, plans, workspace read/write, shell jobs, Chromium checks, AutoMind Python, evidence states, sources, artifacts, managed applications, and semantic addresses. No tool approves a plan. Application detection and address reads are non-executing; installation, build, launch, and agent-initiated stop require the current approved plan version. Remote MCP accepts the agent token, not the owner token. One agent credential currently has access to the shared computer's agent-visible projects, so use it only with agents you trust.
 
 ## Source intake and self-modification
 
 Editor Mode accepts individual files and ZIP archives. Uploads are hashed into a preserved source vault. Integration copies them into an explicitly selected project's working copy only after checking the original hashes. Existing nonempty targets are rejected rather than overwritten. ZIP traversal, symlink entries, excessive expansion, and excessive entry counts are rejected.
 
 To work on this computer's own source, preserve a source archive in the vault and integrate it into a separate working project. The running installation and preserved upstream tree are not silently rewritten.
+
+## Application Runner
+
+Editor Mode → **Applications** detects a static `index.html` or an npm frontend with a real `scripts.build`. It shows the exact install/build recipe before execution. Static applications launch directly; Node preparation runs `npm ci` when a lockfile exists (otherwise `npm install`) followed by `npm run build` as a logged job. Built output must contain `index.html` in `dist`, `build` for react-scripts, or an explicit `--outDir`/`--out-dir`.
+
+Installation, lifecycle scripts, builds, launch, and agent-initiated stop require the current owner-approved plan version. Managed preview servers bind only to `127.0.0.1`. The owner interface issues expiring, application-scoped preview tickets in a dedicated preview path, so opaque-origin iframe assets and relative requests inherit only that ticket; uploaded code never receives the owner bearer token. Query-ticket responses also support path-scoped HttpOnly cookies. Interactive iframes use an opaque sandboxed origin without `allow-same-origin`. Stop, edit, rebuild/restart, logs, and Chromium checks operate on the working copy while original uploads stay in the vault.
+
+Current limits: Next.js servers, arbitrary backend processes, dev-server-only packages, and unsupported output layouts are rejected rather than falsely previewed. Applications requiring persistent origin storage or service workers may need a dedicated preview origin. Native execution is not a hostile-code sandbox. npm installation and builds require symlink-capable filesystem storage; the release mount used for packaging does not support npm's required symlinks.
+
+## State space addressing
+
+Editor Mode → **State space** implements deterministic `apc1` addresses with all thirteen fields retained: planet, dimension, zodiac, gate, line, color, tone, base, degree, minute, second, arcsecond, and house. Movement, Evolution, Being, Design, and Space select different four-section reading orders; one-to-four-section views never discard stored coordinates. Space is derived from the four contributing fields. How and the next place are derived from explicit transitions rather than stored as coordinates.
+
+Seeded addresses use SHA-256 and are explicitly synthetic, not astronomical birth or transit calculations. Binary transitions use XOR with line 1 as bit zero. Intra-gate subdivision uses exact rational arithmetic: one gate is `5°37′30″ = 20,250` arcseconds, subdivided into 6 lines × 6 colors × 6 tones × 5 bases. The engine does not infer an unverified zodiac-to-gate ephemeris mapping or claim that any fixed implementation table is the complete state space.
 
 ## Optional configuration
 
@@ -92,8 +106,8 @@ The Resonance Network and science lab remain explicit integration points, not si
 
 ## Security boundaries
 
-- Every protected owner API request requires the owner bearer token; artifact previews and downloads use the same authorization.
-- Child processes receive a sanitized environment without owner/model secrets and run in a separate process group with persistent logs, timeouts, and stop support.
+- Every protected owner API request requires the owner bearer token; artifact previews and downloads use the same authorization. Application previews instead use short-lived, application-scoped tickets and never expose the owner token to uploaded code.
+- Child processes receive a sanitized environment without owner/model secrets and run in a separate process group with persistent logs, timeouts, and stop support. Managed application previews bind to loopback only.
 - Risky external/system commands require one-time owner review in the dashboard.
 - Browser checks reject private, loopback, link-local, and reserved destinations unless the owner explicitly permits them for that check.
 - Workspace file APIs block path traversal and use SHA-256 optimistic concurrency with revision history.

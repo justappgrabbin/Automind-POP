@@ -1,0 +1,3 @@
+583bc9bd16c31c33ffde4498ff796ac0e577697a3795a6fd75000aa83ecf3ec8  AutoMind-Resonance-r1.4-source.zip
+67027dfb7c6ea058cdd8c659deb2fd6207f5b34f425f6f4c312944c25523e0da  AutoMind-Resonance-r1.4-verification.zip
+9a3ebfbc0bca2faeea27a4e71c239b3f0ef3f10996904bbc08a04e0d1d32ce9c  AutoMind-Resonance-r1.4-Verification.md

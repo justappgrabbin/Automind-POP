@@ -1,0 +1,152 @@
+{
+  "version": "r1.5",
+  "checks": [
+    {
+      "check": "r1.5 opens with preserved empty network and zero automatic predictions",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Resident dialog open and close controls work",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Model and source panels open; unavailable adaptive search stays honestly disabled",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Every local model exposes its official Qwen weights link beside on-demand installation",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All five bundled-source license dialogs open with content and close",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Source consent grant/revoke works without executing external refresh",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Human Design English reader returns complete structured context without leaving a blank reader",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Chart creation calculates nine centers, all 36 channels, 24 activations, and no predictions",
+      "result": "pass",
+      "detail": "899decb530c84192ae508d101e59af87"
+    },
+    {
+      "check": "Timed transit overlay calculates without generating an event prediction",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Relationship comparison executes shared, electromagnetic, and composite channel analysis",
+      "result": "pass",
+      "detail": "474dbf330d8043479da89545bb39333d"
+    },
+    {
+      "check": "Jyotish English reader returns complete structured context without leaving a blank reader",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Independent sidereal Jyotish renders nine grahas, twelve houses, navamsha, and eighteen periods",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "MyLife profile, English template guide, full original source, endeavor creation, and status update persist",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Native offline council, competing advisor records, synthesis, decision map, and evolution paths execute",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Decision outcome review saves without rewriting the deliberation",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Text and file ingestion persist; lexical retrieval returns an exact verbatim source quote",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All four complete optional coaching workflows open and a resident-owned session saves",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All daily tags toggle; check-in storage and history Edit restore actual values",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Pod composer, real creation, membership, message storage, and counts work without demo data",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Second resident joins the same pod and stores a distinct message",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Open prediction stays sealed before independent response; outcome causes no layer/dose advancement or reduction",
+      "result": "pass",
+      "detail": "supported"
+    },
+    {
+      "check": "Resident idea creates a prerecorded experiment whose open prediction remains sealed",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Experiment resident filters render actual stored experiences",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Two-resident network inspection remains functional with no desktop overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "768px and 1024px chart and decision workspaces have no page overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All eleven phone navigation destinations render without horizontal page overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Phone practice dialog opens and closes without fabricating an observation",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Zero console, page, and failed-request errors throughout the complete browser pass",
+      "result": "pass",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "check_count": 28,
+  "external_operations_not_executed": [
+    "model weight install/uninstall",
+    "external source refresh",
+    "legacy Lastapp service calls"
+  ]
+}

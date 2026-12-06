@@ -27,6 +27,6 @@ def os_files(rel: str = ""):
 
 @router.get("/grove/{app}/{rel:path}", include_in_schema=False)
 def grove_files(app: str, rel: str = ""):
-    if app not in {"autoassembler", "swarm", "r65"}:
+    if app not in {"autoassembler", "swarm", "r65", "instruction-foundry", "design-grove"}:
         raise HTTPException(404)
     return _file(GROVE / app, rel)

@@ -118,6 +118,40 @@ TOOL_DEFINITIONS = [
             "parameters": {"type": "object", "properties": {}, "additionalProperties": False},
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "start_application",
+            "description": "Install, build, and serve a detected static/Node frontend after exact-version owner plan approval.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "application_id": {"type": "string"},
+                    "expected_plan_version": {"type": "integer", "minimum": 1},
+                },
+                "required": ["application_id", "expected_plan_version"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "transition_semantic_address",
+            "description": "Apply explicit thirteen-field changes and bottom-line-bit-zero XOR; How and the next place are derived.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "address": {"type": "string"},
+                    "binary_state": {"type": "integer", "minimum": 0, "maximum": 63},
+                    "changes": {"type": "object"},
+                    "changing_lines": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 6}},
+                },
+                "required": ["address", "binary_state", "changes", "changing_lines"],
+                "additionalProperties": False,
+            },
+        },
+    },
 ]
 
 
@@ -186,7 +220,9 @@ class ComputerTools:
             "tools": TOOL_DEFINITIONS,
             "execution": "real Bash subprocesses with persistent logs and terminal status",
             "browser": "real Chromium navigation, errors, text, and screenshots",
+            "applications": "owner-approved static/Node frontend detection, dependency installation, build, managed preview, stop, and restart",
+            "addressing": "deterministic thirteen-field apc1 addresses, reading-dimension section orders, exact gate subdivision, and explicit XOR transitions",
             "file_policy": "working copies only; original imports are preserved",
-            "approval_policy": "owner-approved plan required for agent file writes and implementation orders",
+            "approval_policy": "owner-approved plan required for agent file writes, application execution, and implementation orders",
             "model_policy": "a configured local OpenAI-compatible Qwen endpoint is used for autonomous implementation; no OpenAI service is required",
         }

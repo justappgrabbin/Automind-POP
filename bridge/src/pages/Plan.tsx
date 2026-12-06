@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react'
+import { z } from 'zod'
 import { ArrowDown, ArrowUp, Bot, Check, ChevronDown, CirclePlus, LockKeyhole, Play, Save, ShieldCheck, Trash2, X } from 'lucide-react'
 import { useComputer, errorText } from '@/context/ComputerContext'
 import { BusyButton, EmptyState, InlineError, PageHeader, ProjectPicker, StatusBadge, formatTime } from '@/components/Common'
 import type { Implementation, PlanStep, StepStatus, WorkPlan } from '@/types'
+
+const resonanceDraft = z.object({
+  format: z.literal('automind-resonance-draft/v1'),
+  outcome: z.string().trim().min(1).max(12000),
+  definition_of_done: z.array(z.string().trim().min(1).max(1000).regex(/^[^\r\n]+$/)).min(1).max(30),
+  step: z.object({
+    title: z.string().trim().min(1).max(240),
+    details: z.string().max(12000),
+    verification: z.string().trim().min(1).max(4000),
+  }),
+})
 
 function blankPlan(): WorkPlan {
   return {
@@ -24,6 +36,8 @@ function PlanEditor() {
   const { api, selectedProject, health, implementations, refresh, flash } = useComputer()
   const [plan, setPlan] = useState<WorkPlan>(() => selectedProject?.plan ? structuredClone(selectedProject.plan) : blankPlan())
   const [doneText, setDoneText] = useState(() => (selectedProject?.plan?.definition_of_done || ['']).join('\n'))
+  const [importedDraft, setImportedDraft] = useState(false)
+  const [importing, setImporting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [confirmApproval, setConfirmApproval] = useState(false)
@@ -59,6 +73,7 @@ function PlanEditor() {
     try {
       const saved = await api.put<WorkPlan>(`/api/v1/projects/${selectedProject.id}/plan`, payload)
       setPlan(saved)
+      setImportedDraft(false)
       setDoneText(saved.definition_of_done.join('\n'))
       await refresh()
       setConfirmApproval(false)
@@ -116,6 +131,30 @@ function PlanEditor() {
     }
   }
 
+  const canImport = !selectedProject?.plan && !importedDraft &&
+    !plan.outcome.trim() && !doneText.trim() && plan.steps.length === 1 &&
+    !plan.steps[0].title.trim() && !plan.steps[0].details.trim() && !plan.steps[0].verification.trim()
+
+  const importResonanceDraft = async (file: File) => {
+    setImporting(true)
+    setError('')
+    try {
+      if (file.size > 256 * 1024) throw new Error('The Resonance draft exceeds 256 KB.')
+      const draft = resonanceDraft.safeParse(JSON.parse(await file.text()))
+      if (!draft.success) throw new Error('Choose a valid Resonance plan draft JSON file.')
+      const { outcome, definition_of_done, step } = draft.data
+      setPlan({ ...blankPlan(), outcome, definition_of_done, steps: [{ ...step, id: 'step-1', status: 'pending' }] })
+      setDoneText(definition_of_done.join('\n'))
+      setConfirmApproval(false)
+      setImportedDraft(true)
+      flash('Resonance draft loaded. Review and save it before approving.', 'success')
+    } catch (reason) {
+      setError(errorText(reason))
+    } finally {
+      setImporting(false)
+    }
+  }
+
   const valid = plan.outcome.trim() && doneText.split('\n').some((line) => line.trim()) && plan.steps.length > 0 && plan.steps.every((step) => step.title.trim() && step.verification.trim())
   const approvable = plan.status === 'draft' || plan.status === 'needs_reapproval'
 
@@ -127,9 +166,14 @@ function PlanEditor() {
       {implementing && <div className="inline-message warning"><Bot size={17} />Implementation is running against this approved version. Plan editing is locked until it finishes.</div>}
       <InlineError message={error} />
 
-      <fieldset disabled={implementing} className="plan-fieldset">
+      <fieldset disabled={implementing || importing} className="plan-fieldset">
         <section className="panel plan-outcome">
           <div className="section-heading"><div><span className="section-index">01</span><h2>End game</h2></div><ShieldCheck size={18} /></div>
+          {canImport && <label className="field-label">Import a Resonance plan draft<input type="file" accept=".json,application/json" onChange={(event) => {
+            const file = event.currentTarget.files?.[0]
+            event.currentTarget.value = ''
+            if (file) void importResonanceDraft(file)
+          }} /></label>}
           <label className="field-label">Intended outcome<textarea rows={4} value={plan.outcome} onChange={(event) => setPlan({ ...plan, outcome: event.target.value })} placeholder="Describe the concrete, testable result—not a vague direction." /></label>
           <label className="field-label">Definition of done <span className="label-hint">one condition per line</span><textarea rows={4} value={doneText} onChange={(event) => setDoneText(event.target.value)} placeholder={'Production build succeeds\nBrowser check has no page errors\nZIP artifact downloads'} /></label>
         </section>
@@ -153,7 +197,7 @@ function PlanEditor() {
 
       <section className="panel approval-panel">
         <div><span className="section-index">03 / OWNER GATE</span><h2>{approvable ? 'Save, review, then approve.' : plan.status === 'approved' ? 'This version is approved.' : 'Current plan state'}</h2><p>{approvable ? 'Approval permits autonomous implementation inside this outcome. It does not permit silent scope changes or risky external commands.' : plan.status === 'approved' ? 'The system may now implement adaptively, but completion still requires successful execution evidence and every step verified.' : 'The current state is shown above. Save edits as a new draft if changes are required.'}</p></div>
-        <div className="approval-actions"><BusyButton busy={busy} className="button secondary" onClick={save} disabled={!valid || implementing}><Save size={16} />Save as new draft</BusyButton>{approvable && <BusyButton busy={busy} onClick={() => setConfirmApproval(true)} disabled={!valid}><ShieldCheck size={16} />Review approval</BusyButton>}{plan.status === 'approved' && <BusyButton busy={busy} onClick={startImplementation} disabled={!health?.model_configured}><Play size={16} />Start autonomous implementation</BusyButton>}</div>
+        <div className="approval-actions"><BusyButton busy={busy} className="button secondary" onClick={save} disabled={!valid || implementing}><Save size={16} />Save as new draft</BusyButton>{approvable && <BusyButton busy={busy} onClick={() => setConfirmApproval(true)} disabled={!valid || importedDraft}><ShieldCheck size={16} />Review approval</BusyButton>}{plan.status === 'approved' && <BusyButton busy={busy} onClick={startImplementation} disabled={!health?.model_configured}><Play size={16} />Start autonomous implementation</BusyButton>}</div>
         {plan.status === 'approved' && !health?.model_configured && <p className="security-note">MODEL_BASE_URL is not configured, so autonomous implementation cannot start. Manual Editor Mode and execution remain available; no model run is claimed.</p>}
         {confirmApproval && <div className="approval-confirmation"><div><LockKeyhole size={20} /><div><strong>Approve plan v{plan.version} exactly as saved?</strong><p>{plan.outcome}</p><small>{plan.steps.length} ordered steps · {plan.definition_of_done.length} completion conditions · Owner approval only</small></div></div><div className="inline-actions"><button className="button ghost" onClick={() => setConfirmApproval(false)}><X size={15} />Cancel</button><BusyButton busy={busy} onClick={approve}><ShieldCheck size={15} />Approve version {plan.version}</BusyButton></div></div>}
       </section>

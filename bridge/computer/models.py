@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -95,3 +95,43 @@ class StepUpdate(BaseModel):
 class DriveImport(BaseModel):
     file_ids: list[str] = Field(min_length=1, max_length=30)
     name: str = Field(default="Google Drive import", max_length=100)
+
+
+class ApplicationDetect(BaseModel):
+    project_id: str = Field(min_length=1, max_length=100)
+    path: str = Field(default=".", max_length=1000)
+
+
+class ApplicationStart(BaseModel):
+    expected_plan_version: int = Field(ge=1)
+
+
+class AddressFromSeed(BaseModel):
+    seed: str = Field(min_length=1, max_length=4000)
+    reading_dimension: Literal["movement", "evolution", "being", "design", "space"] = "movement"
+    section_count: int = Field(default=4, ge=1, le=4)
+
+
+class AddressEncode(BaseModel):
+    fields: dict[str, Any]
+    reading_dimension: Literal["movement", "evolution", "being", "design", "space"] = "movement"
+    section_count: int = Field(default=4, ge=1, le=4)
+
+
+class AddressRead(BaseModel):
+    address: str = Field(min_length=20, max_length=1000)
+    reading_dimension: Literal["movement", "evolution", "being", "design", "space"] = "movement"
+    section_count: int = Field(default=4, ge=1, le=4)
+
+
+class AddressTransition(BaseModel):
+    address: str = Field(min_length=20, max_length=1000)
+    binary_state: int = Field(ge=0, le=63)
+    changes: dict[str, Any] = Field(default_factory=dict)
+    changing_lines: list[int] = Field(default_factory=list, max_length=6)
+    reading_dimension: Literal["movement", "evolution", "being", "design", "space"] = "movement"
+    section_count: int = Field(default=4, ge=1, le=4)
+
+
+class GateSubdivision(BaseModel):
+    offset_arcseconds: str = Field(min_length=1, max_length=100)

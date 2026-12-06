@@ -176,7 +176,7 @@ def peer_action(code, x):
 @router.get("/")
 def page():
     return FileResponse(ROOT/"unified/exchange.html",media_type="text/html",headers={**NO_STORE,
-        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"})
+        "Content-Security-Policy":"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"})
 
 def check_origin(request: Request):
     origin=request.headers.get("origin")

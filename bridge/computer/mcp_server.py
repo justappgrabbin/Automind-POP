@@ -9,6 +9,8 @@ import uvicorn
 from mcp.server.fastmcp import FastMCP
 
 from . import __version__
+from .addressing import parse_address, read_address, synthetic_address, transition_address
+from .applications import ApplicationManager
 from .automind_adapter import AutoMindAdapter, AutoMindExecute
 from .browser import run_browser_check
 from .config import get_settings
@@ -29,6 +31,7 @@ settings = get_settings()
 store = ComputerStore()
 jobs = JobManager(store)
 tools = ComputerTools(store, jobs)
+applications = ApplicationManager(store, jobs)
 automind = AutoMindAdapter(store)
 
 mcp = FastMCP(
@@ -36,7 +39,8 @@ mcp = FastMCP(
     instructions=(
         "This is the owner's real persistent computer. Create a project and draft a WorkPlan first. "
         "The owner approves plans through their own interface; agents cannot approve their own work. "
-        "After approval, use the real file, shell, browser, AutoMind, and artifact tools. "
+        "After approval, use the real file, shell, browser, AutoMind, application, addressing, and artifact tools. "
+        "Application detection is read-only; installation, building, launch, and stop require the current approved plan. "
         "Never claim success without returned execution evidence."
     ),
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
@@ -184,6 +188,71 @@ async def execute_automind_python(project_id: str, code: str, timeout: int = 120
     return await automind.execute_python(
         AutoMindExecute(project_id=project_id, code=code, timeout=timeout)
     )
+
+
+@mcp.tool()
+def detect_application(project_id: str, path: str = ".") -> dict:
+    """Inspect a working copy and return its real static/Node build recipe without executing it."""
+    return applications.detect(project_id, path)
+
+
+@mcp.tool()
+def list_applications(project_id: str) -> list[dict]:
+    """List detected applications and their persisted runtime states."""
+    return applications.list(project_id)
+
+
+@mcp.tool()
+def get_application(project_id: str, application_id: str) -> dict:
+    """Read an application's recipe, process state, preview address, semantic address, and logs."""
+    record = applications.get(application_id)
+    if record["project_id"] != project_id:
+        raise ValueError("Application belongs to another project")
+    return record
+
+
+@mcp.tool()
+async def start_application(project_id: str, application_id: str, expected_plan_version: int) -> dict:
+    """Install, build, and launch a detected frontend after exact-version owner plan approval."""
+    record = applications.get(application_id, include_log=False)
+    if record["project_id"] != project_id:
+        raise ValueError("Application belongs to another project")
+    return await applications.start(application_id, expected_plan_version)
+
+
+@mcp.tool()
+async def stop_application(project_id: str, application_id: str) -> dict:
+    """Stop a managed preview and any active preparation job inside the approved project boundary."""
+    record = applications.get(application_id, include_log=False)
+    if record["project_id"] != project_id:
+        raise ValueError("Application belongs to another project")
+    store.require_approved_plan(project_id)
+    return await applications.stop(application_id, reason="Stopped by an agent inside the approved plan")
+
+
+@mcp.tool()
+def create_semantic_address(seed: str, reading_dimension: str = "movement", section_count: int = 4) -> dict:
+    """Derive a deterministic synthetic thirteen-field entity address; this is not an astronomical calculation."""
+    return synthetic_address(seed, reading_dimension, section_count)
+
+
+@mcp.tool()
+def read_semantic_address(address: str, reading_dimension: str = "movement", section_count: int = 4) -> dict:
+    """Read a complete address with dimension-dependent section ordering and all fields retained."""
+    return read_address(parse_address(address), reading_dimension, section_count)
+
+
+@mcp.tool()
+def transition_semantic_address(
+    address: str,
+    binary_state: int,
+    changes: dict,
+    changing_lines: list[int],
+    reading_dimension: str = "movement",
+    section_count: int = 4,
+) -> dict:
+    """Apply explicit field changes and bottom-line-bit-zero XOR; derive How and the next place."""
+    return transition_address(address, binary_state, changes, changing_lines, reading_dimension, section_count)
 
 
 class BearerASGIMiddleware:

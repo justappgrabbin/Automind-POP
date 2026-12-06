@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "check": "cold load and resident network",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "desktop network no horizontal overflow",
+      "result": "pass",
+      "detail": "{'scroll': 1440, 'client': 1440}"
+    },
+    {
+      "check": "resident SVG node inspection",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "model panel lists four task-grouped entries",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "idea model off updates honest engine status",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "idea model on restores local provider",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "coder model switch controls adaptive-search availability",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "sage-coach bundled terms dialog",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "here-evidence-memory bundled terms dialog",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "decision-cabinet bundled terms dialog",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "bazi-profile bundled terms dialog",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "consent-enabled external source refresh",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "consent revocation disables refresh",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "resident dialog close button",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "resident creation with optional Bazi and four immutable predictions",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "complete playable experience records supported outcome",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "outcome appears in immutable prediction ledger",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "mobile network no horizontal overflow",
+      "result": "pass",
+      "detail": "{'scroll': 375, 'client': 375}"
+    },
+    {
+      "check": "mobile terms no horizontal overflow",
+      "result": "pass",
+      "detail": "{'scroll': 375, 'client': 375}"
+    },
+    {
+      "check": "mobile model and source controls no horizontal overflow",
+      "result": "pass",
+      "detail": "{'scroll': 375, 'client': 375}"
+    },
+    {
+      "check": "mobile navigation, notices, model panels, and play-dialog close",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "mobile experiments no horizontal overflow",
+      "result": "pass",
+      "detail": "{'scroll': 375, 'client': 375}"
+    }
+  ],
+  "errors": []
+}

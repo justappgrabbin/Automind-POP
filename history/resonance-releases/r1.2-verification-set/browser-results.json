@@ -1,0 +1,112 @@
+{
+  "version": "r1.2",
+  "checks": [
+    {
+      "check": "Initial network renders with empty state",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Empty-state resident control opens and closes",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Five bundled sources render",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Existing local model off/on control restores original state",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "All five in-container license dialogs open with content and close",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "MyLife external consent can be granted and revoked; refresh remains unexecuted",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Adaptive search control validates missing input",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Resident form calculates record and prerecords initial predictions",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Opted-out manual review creates no practice",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Opt-in profile creates Layer 2 dose 2 immutable practice with verified evidence",
+      "result": "pass",
+      "detail": "42aceb0d79784babb138ccf0c015ad4b"
+    },
+    {
+      "check": "Manual review waits instead of duplicating an open prediction",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Three human choices complete the practice as supported",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Supported outcome autonomously prerecords Layer 3 dose 3 without self-observation",
+      "result": "pass",
+      "detail": "3ed13698cc59414394a846d912589db2"
+    },
+    {
+      "check": "Contradicted outcome retains Layer 3 and reduces next dose to 2",
+      "result": "pass",
+      "detail": "6975df41fdbd4cfea27ff2508ba54207"
+    },
+    {
+      "check": "Opt-out preserves records; re-enabling does not duplicate the open practice",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Experiments view and resident filter remain functional",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Network node inspection remains functional",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "375px Cultivation controls have no horizontal overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Mobile practice opens with both choices and closes without recording an outcome",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "375px five-source controls have no horizontal overflow",
+      "result": "pass",
+      "detail": ""
+    },
+    {
+      "check": "Zero console, page, and failed-request errors throughout browser pass",
+      "result": "pass",
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "check_count": 21
+}
