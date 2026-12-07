@@ -1,7 +1,7 @@
 # manifesting-generator Manifesting Generator
 
 ## 核心主题
-你既有回应式生命力，也有把事情快速推进的能力，但前提仍然是先有正确回应。
+You have both responsive life force and the ability to move things forward quickly, but the precondition is still having the right response first.
 
 ## 礼物
 - 适合并行推进、快速迭代、边做边校准。

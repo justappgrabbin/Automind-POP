@@ -1,7 +1,7 @@
 # lunar Lunar
 
 ## 核心主题
-月亮权威需要时间。不要急着敲定，给自己完整周期去看情绪、环境和人际反馈是否仍然支持这个决定。
+Lunar authority needs time. Do not rush to finalize; give yourself a full cycle to see whether emotions, environment and feedback from people still support the decision.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

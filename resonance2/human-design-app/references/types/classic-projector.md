@@ -1,7 +1,7 @@
 # classic-projector Classic Projector
 
 ## 核心主题
-你的优势在识别模式、理解他人、给出定向指导。你的价值常来自洞察，而非拼总工时。
+Your strengths are recognizing patterns, understanding others and giving directed guidance. Your value often comes from insight, not from total hours worked.
 
 ## 礼物
 - 适合做策略、诊断、咨询、陪跑和结构设计。

@@ -55,41 +55,41 @@ FOCUS_SECTIONS = {
 }
 
 FOCUS_GUIDANCE = {
-    "overview": "输出这段关系的整体骨架，说明自然连接点、摩擦点和最值得建立的规则。",
-    "intimacy": "重点看亲密关系中的被看见、情绪处理、节奏差异和靠近方式。",
-    "partnership": "重点把差异翻译成协作、分工、承诺和资源交换规则。",
-    "decision": "重点帮助双方建立共同决策流程，不替任何一方做宿命式判断。",
-    "communication": "重点看沟通、边界、情绪与冲突修复方式。",
+    "overview": "Output the overall skeleton of this relationship, explaining natural points of connection, points of friction and the rules most worth establishing.",
+    "intimacy": "Focus on being seen, handling emotions, differences in rhythm and ways of coming close in an intimate relationship.",
+    "partnership": "Focus on translating differences into rules for collaboration, division of labor, commitment and resource exchange.",
+    "decision": "Focus on helping both people build a shared decision process, without making fatalistic judgments for either side.",
+    "communication": "Focus on communication, boundaries, emotions and ways of repairing conflict.",
 }
 
 FOCUS_FOLLOWUPS = {
     "overview": (
-        "这段关系里最值得先建立的一条规则是什么？",
-        "我们最容易在哪种场景里误把差异当成问题？",
+        "What is the one rule most worth establishing first in this relationship?",
+        "In what situations do we most easily mistake a difference for a problem?",
     ),
     "intimacy": (
-        "我们各自最需要怎样被理解和被接住？",
-        "什么情境最容易触发彼此的不安全感或误读？",
+        "How do each of us most need to be understood and held?",
+        "What situations most easily trigger each other’s insecurity or misreading?",
     ),
     "partnership": (
-        "如果一起做项目，最适合怎样分工和定节奏？",
-        "我们各自最不适合被对方催促或代替决定的点是什么？",
+        "If we do a project together, how is it best to divide the work and set the rhythm?",
+        "What are the points where each of us least suits being rushed by the other or having the other decide for us?",
     ),
     "decision": (
-        "下一次重大决定时，我们应该按什么顺序来确认？",
-        "我们过去做错决定时，通常是谁跳过了自己的权威流程？",
+        "At the next major decision, in what order should we confirm things?",
+        "When we made wrong decisions in the past, who usually skipped their own authority process?",
     ),
     "communication": (
-        "争执开始升级前，最早出现的信号通常是什么？",
-        "我们该怎样区分真实情绪和被放大的场域反应？",
+        "Before an argument starts to escalate, what is usually the earliest signal?",
+        "How should we distinguish real emotion from an amplified reaction of the field?",
     ),
 }
 
 QUESTION_PATTERNS = {
-    "intimacy": ("亲密", "恋爱", "伴侣", "婚姻", "吸引", "喜欢"),
-    "partnership": ("合作", "创业", "搭档", "团队", "项目", "一起做"),
-    "decision": ("要不要", "该不该", "是否", "决定", "结婚", "分开", "复合"),
-    "communication": ("沟通", "边界", "冲突", "争吵", "拉扯", "冷战", "情绪"),
+    "intimacy": ("intimacy", "dating", "partner", "marriage", "attraction", "like"),
+    "partnership": ("collaboration", "start a business", "partner (work)", "team", "project", "do together"),
+    "decision": ("whether to", "should I", "whether", "decision", "get married", "separate", "get back together"),
+    "communication": ("communication", "boundaries", "conflict", "argument", "push and pull", "silent treatment", "emotion"),
 }
 
 SYSTEM_PROMPT = """You are `human-design-relationship-llm`, a Human Design relationship interpretation layer.
@@ -105,10 +105,10 @@ Operating rules:
 """
 
 ASSISTANT_INSTRUCTIONS = (
-    "先给出这段关系最重要的结构结论，再展开，不要先堆术语。",
-    "先说共鸣点和摩擦点，再说建议，不要只讲其中一边。",
-    "涉及重大关系决定时，只提供观察框架和流程建议，不替用户下命令。",
-    "结尾给 2 个可继续追问的问题。",
+    "Give the most important structural conclusion about this relationship first, then expand; do not pile up terminology first.",
+    "Speak first about points of resonance and points of friction, then give advice; do not talk about only one side.",
+    "When major relationship decisions are involved, provide only a framework for observation and process suggestions; do not give the user orders.",
+    "End with 2 questions the user can ask next.",
 )
 
 
@@ -246,23 +246,23 @@ def _render_answer(
 ) -> str:
     citation_map = {citation.key: citation for citation in answer_citations}
     lines: list[str] = []
-    lines.append("# 人类图关系解读")
+    lines.append("# Human Design Relationship Reading")
     lines.append("")
     lines.append(headline)
     lines.append("")
-    lines.append(f"当前聚焦：{focus}")
+    lines.append(f"Current focus: {focus}")
     if question:
-        lines.append(f"当前问题：{question}")
+        lines.append(f"Current question: {question}")
     precision_note = _precision_note(comparison)
     if precision_note:
-        lines.append(f"输入精度提示：{precision_note}")
+        lines.append(f"Input precision notes: {precision_note}")
     if question_lens:
         lines.append("")
-        lines.append("## 问题切口")
+        lines.append("## Angle of the question")
         lines.append(question_lens)
     if focus_highlights:
         lines.append("")
-        lines.append("## 焦点提示")
+        lines.append("## Focus notes")
         lines.append(focus_highlights)
         citation = citation_map.get("focus-highlights")
         if citation_mode == "sources" and citation is not None:
@@ -281,7 +281,7 @@ def _render_answer(
             lines.append("")
             lines.append(_render_source_line(citation.sources))
     lines.append("")
-    lines.append("## 建议继续追问")
+    lines.append("## Suggested follow-up questions")
     for item in followups:
         lines.append(f"- {item}")
     return "\n".join(lines).strip() + "\n"
@@ -296,7 +296,7 @@ def _build_answer_citations(
         citations.append(
             AnswerCitation(
                 key="focus-highlights",
-                title="焦点提示",
+                title="Focus notes",
                 sources=focus_highlight_sources,
             )
         )
@@ -316,13 +316,13 @@ def _build_question_lens(focus: str, question: str | None) -> str | None:
     if not question:
         return None
     if any(token in question for token in QUESTION_PATTERNS["decision"]) or focus == "decision":
-        return "这个问题带有明确的关系决策压力。回答时要优先把双方权威流程拆开，再看能否形成共同结论。"
+        return "This question carries clear pressure of a relationship decision. In answering, first separate the two people’s authority processes, then see whether a shared conclusion can form."
     if any(token in question for token in QUESTION_PATTERNS["communication"]) or focus == "communication":
-        return "这个问题更像沟通和边界场景。回答时要优先看谁在放大情绪、谁在主导节奏，以及冲突是怎么升级的。"
+        return "This question is more of a communication and boundaries scenario. In answering, first look at who is amplifying emotion, who is leading the rhythm, and how the conflict escalates."
     if any(token in question for token in QUESTION_PATTERNS["partnership"]) or focus == "partnership":
-        return "这个问题更像协作场景。回答时要优先看双方节奏、承诺方式和资源交换规则是否一致。"
+        return "This question is more of a collaboration scenario. In answering, first look at whether the two people’s rhythms, ways of committing and rules of resource exchange match."
     if any(token in question for token in QUESTION_PATTERNS["intimacy"]) or focus == "intimacy":
-        return "这个问题更像亲密关系场景。回答时要优先看被看见的需求、靠近节奏和情绪承接方式。"
+        return "This question is more of an intimate relationship scenario. In answering, first look at the need to be seen, the rhythm of coming close and the way emotions are held."
     return None
 
 
@@ -363,27 +363,27 @@ def _summary_highlights(
     right = comparison.right_chart.summary
     highlights: list[RelationshipHighlight] = []
     if comparison.left_chart.summary.authority.code == comparison.right_chart.summary.authority.code:
-        text = "两人的权威机制相近，容易理解彼此如何确认事情，但也要避免互相替对方确认。"
+        text = "The two people’s authority mechanisms are similar, so it is easy to understand how each confirms things, but avoid confirming on each other’s behalf."
     else:
-        text = "两人的权威机制不同，关系里的关键不是谁说服谁，而是各自完成自己的确认流程。"
+        text = "The two people’s authority mechanisms differ; the key in the relationship is not who persuades whom, but each completing their own process of confirmation."
     highlights.append(
         RelationshipHighlight(
             key="authority",
-            label="权威差异",
+            label="Difference in authority",
             text=text,
             priority=100 if focus in {"decision", "communication"} else 92,
             source=_authority_source(left.authority.code),
         )
     )
     profile_text = (
-        "双方的人生角色节奏相近，比较容易理解彼此的角色展开方式。"
+        "The rhythms of both profiles are similar, so it is easier to understand how each other’s role unfolds."
         if comparison.left_chart.summary.profile.code == comparison.right_chart.summary.profile.code
-        else "双方的人生角色不同，意味着一个人要的独处、试错或关系支持，未必和另一方一样。"
+        else "The two profiles differ, meaning the solitude, trial and error or relational support one person needs may not be the same as the other’s."
     )
     highlights.append(
         RelationshipHighlight(
             key="profile",
-            label="人生角色节奏",
+            label="Rhythm of profiles",
             text=profile_text,
             priority=96 if focus == "intimacy" else 84,
             source=_profile_source(left.profile.code),
@@ -402,12 +402,12 @@ def _center_highlights(
         card = get_center_card(code)
         if card is not None:
             text = (
-                f"共享「{normalize_center_title(card.title)}」说明你们在这个主题上更容易觉得彼此懂、也更容易在这里形成稳定感。"
+                f"Sharing “{normalize_center_title(card.title)}” shows that on this theme you more easily feel you understand each other, and more easily form a sense of stability here."
             )
             highlights.append(
                 RelationshipHighlight(
                     key=f"shared-center:{code}",
-                    label=f"共享中心 {normalize_center_title(card.title)}",
+                    label=f"Shared centers {normalize_center_title(card.title)}",
                     text=text,
                     priority=94 if focus in {"intimacy", "communication"} else 82,
                     source=to_source_reference("center", card),
@@ -420,8 +420,8 @@ def _center_highlights(
             highlights.append(
                 RelationshipHighlight(
                     key=f"left-center:{code}",
-                    label=f"{comparison.left_label} 的独有中心",
-                    text=f"{comparison.left_label} 在「{normalize_center_title(card.title)}」议题上更可能自然地主导节奏，另一方未必同步。",
+                    label=f"{comparison.left_label} ’s unique centers",
+                    text=f"{comparison.left_label}  on the issue of “{normalize_center_title(card.title)}” is more likely to lead the rhythm naturally, and the other person may not be in sync.",
                     priority=92 if focus in {"communication", "partnership"} else 78,
                     source=to_source_reference("center", card),
                 )
@@ -433,8 +433,8 @@ def _center_highlights(
             highlights.append(
                 RelationshipHighlight(
                     key=f"right-center:{code}",
-                    label=f"{comparison.right_label} 的独有中心",
-                    text=f"{comparison.right_label} 在「{normalize_center_title(card.title)}」议题上更可能自然地主导节奏，另一方未必同步。",
+                    label=f"{comparison.right_label} ’s unique centers",
+                    text=f"{comparison.right_label}  on the issue of “{normalize_center_title(card.title)}” is more likely to lead the rhythm naturally, and the other person may not be in sync.",
                     priority=92 if focus in {"communication", "partnership"} else 78,
                     source=to_source_reference("center", card),
                 )
@@ -455,7 +455,7 @@ def _channel_highlights(
             highlights.append(
                 RelationshipHighlight(
                     key=f"shared-channel:{code}",
-                    label=f"共享通道 {code}",
+                    label=f"Shared channels {code}",
                     text=text,
                     priority=88 if focus in {"intimacy", "partnership"} else 76,
                     source=to_source_reference("channel", card),
@@ -510,7 +510,7 @@ def _profile_source(code: str) -> SourceReference | None:
 
 def _render_source_line(sources: tuple[SourceReference, ...]) -> str:
     items = [f"[{source.kind}:{source.code}]({source.path})" for source in sources]
-    return "来源：" + "；".join(items)
+    return "Source: " + "；".join(items)
 
 
 def _unique_sources(sources: tuple[SourceReference, ...]) -> tuple[SourceReference, ...]:

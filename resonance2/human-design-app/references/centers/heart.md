@@ -4,10 +4,10 @@
 意志中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义意志中心说明你的意志力和承诺感相对稳定，但也需要更谨慎地答应自己和别人。
+A defined Will Center shows your willpower and sense of commitment are relatively stable, but you also need to be more careful about what you promise yourself and others.
 
 ## 开放
-开放意志中心常容易想证明自己。真正省力的方法，不是拼命证明，而是停止拿价值感去交换认可。
+An open Will Center often wants to prove itself. The truly effortless way is not to prove desperately, but to stop trading your sense of worth for recognition.
 
 ## Career
 工作里，意志中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

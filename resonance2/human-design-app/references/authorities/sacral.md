@@ -1,7 +1,7 @@
 # sacral 荐骨权威
 
 ## 核心主题
-荐骨权威要用身体的即时回应来判断：嗯/不是、扩张/收缩、想靠近/想离开。越接近身体，越接近正确。
+Sacral authority uses the body's immediate response to judge: uh-huh/un-unh, expanding/contracting, wanting to approach/wanting to leave. The closer to the body, the closer to right.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

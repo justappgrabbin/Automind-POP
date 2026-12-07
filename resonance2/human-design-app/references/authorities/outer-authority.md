@@ -1,7 +1,7 @@
 # outer-authority Outer Authority
 
 ## 核心主题
-外在权威并不是别人替你决定，而是你通过高质量对话与环境回声把自己的想法听清楚。
+Outer authority does not mean others decide for you, but that you hear your own thoughts clearly through high-quality conversation and the echo of the environment.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

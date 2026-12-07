@@ -81,7 +81,7 @@ class DeepSeekAnswer:
 
 @runtime_checkable
 class LLMProvider(Protocol):
-    """统一 LLM 提供方接口：DeepSeekClient / ClaudeClient 均满足。"""
+    """Unified LLM provider interface: satisfied by both DeepSeekClient / ClaudeClient."""
 
     @property
     def configured(self) -> bool: ...
@@ -160,7 +160,7 @@ class ClaudeConfig:
 
 
 class ClaudeClient:
-    """Anthropic Messages API（api.anthropic.com/v1/messages），复用手写 _post_json，同步非流式。"""
+    """Anthropic Messages API (api.anthropic.com/v1/messages), reusing the hand-written _post_json, synchronous and non-streaming."""
 
     def __init__(self, config: ClaudeConfig | None = None, transport: JsonTransport | None = None) -> None:
         self.config = config or ClaudeConfig.from_env()
@@ -208,7 +208,7 @@ class ClaudeClient:
 
 
 def resolve_provider(name: str | None = None) -> LLMProvider:
-    """provider 优先级：显式参数 > 环境变量 HD_LLM_PROVIDER > 默认 deepseek。"""
+    """provider priority: explicit argument > environment variable HD_LLM_PROVIDER > defaults to deepseek."""
     choice = (name or os.environ.get("HD_LLM_PROVIDER") or "deepseek").strip().lower()
     if choice == "claude":
         return ClaudeClient()

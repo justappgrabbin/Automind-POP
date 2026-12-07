@@ -1,7 +1,7 @@
 # pure-generator Pure Generator
 
 ## 核心主题
-你的稳定生命力来自回应，而不是凭头脑硬推。真正对的机会，会让身体先亮起来。
+Your stable life force comes from response, not from pushing hard with the mind. The truly right opportunity makes the body light up first.
 
 ## 礼物
 - 一旦回应正确，持续力和投入度都很强。

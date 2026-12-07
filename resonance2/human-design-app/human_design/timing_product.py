@@ -62,9 +62,9 @@ FOCUS_FOLLOWUPS = {
 }
 
 QUESTION_PATTERNS = {
-    "decision": ("要不要", "该不该", "是否", "决定", "现在", "时机"),
-    "energy": ("状态", "累", "能量", "节奏", "压力", "内耗"),
-    "growth": ("成长", "课题", "练习", "最近", "卡点"),
+    "decision": ("whether to", "should I", "whether", "decision", "now", "timing"),
+    "energy": ("state", "累", "能量", "节奏", "pressure", "inner friction"),
+    "growth": ("Growth", "life lesson", "practice", "最近", "blockage"),
 }
 
 SYSTEM_PROMPT = """You are `human-design-timing-llm`, a Human Design timing interpretation layer.
@@ -225,19 +225,19 @@ def _render_answer(
     lines.append("")
     lines.append(headline)
     lines.append("")
-    lines.append(f"当前聚焦：{focus}")
+    lines.append(f"Current focus: {focus}")
     if question:
-        lines.append(f"当前问题：{question}")
+        lines.append(f"Current question: {question}")
     precision_note = _precision_note(timing)
     if precision_note:
-        lines.append(f"输入精度提示：{precision_note}")
+        lines.append(f"Input precision notes: {precision_note}")
     if question_lens:
         lines.append("")
-        lines.append("## 问题切口")
+        lines.append("## Angle of the question")
         lines.append(question_lens)
     if focus_highlights:
         lines.append("")
-        lines.append("## 焦点提示")
+        lines.append("## Focus notes")
         lines.append(focus_highlights)
         citation = citation_map.get("focus-highlights")
         if citation_mode == "sources" and citation is not None:
@@ -256,7 +256,7 @@ def _render_answer(
             lines.append("")
             lines.append(_render_source_line(citation.sources))
     lines.append("")
-    lines.append("## 建议继续追问")
+    lines.append("## Suggested follow-up questions")
     for item in followups:
         lines.append(f"- {item}")
     return "\n".join(lines).strip() + "\n"
@@ -318,7 +318,7 @@ def _authority_highlights(timing: TimingAnalysisResult, focus: str) -> list[Timi
     return [
         TimingHighlight(
             key=f"authority:{timing.natal_chart.summary.authority.code}",
-            label=f"权威 {authority_label}",
+            label=f"Authority {authority_label}",
             text=text,
             priority=100 if focus == "decision" else 88,
             source=to_source_reference("authority", card),
@@ -403,7 +403,7 @@ def _build_answer_citations(
         citations.append(
             AnswerCitation(
                 key="focus-highlights",
-                title="焦点提示",
+                title="Focus notes",
                 sources=focus_highlight_sources,
             )
         )
@@ -446,7 +446,7 @@ def _precision_note(timing: TimingAnalysisResult) -> str | None:
 
 def _render_source_line(sources: tuple[SourceReference, ...]) -> str:
     items = [f"[{source.kind}:{source.code}]({source.path})" for source in sources]
-    return "来源：" + "；".join(items)
+    return "Source: " + "；".join(items)
 
 
 def _unique_sources(sources: tuple[SourceReference, ...]) -> tuple[SourceReference, ...]:

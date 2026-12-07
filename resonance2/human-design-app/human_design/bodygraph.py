@@ -129,19 +129,19 @@ PLANET_ORDER = (
 )
 
 PLANET_LABELS = {
-    "sun": "太阳",
-    "earth": "地球",
-    "north-node": "北交点",
-    "south-node": "南交点",
-    "moon": "月亮",
-    "mercury": "水星",
-    "venus": "金星",
-    "mars": "火星",
-    "jupiter": "木星",
-    "saturn": "土星",
-    "uranus": "天王星",
-    "neptune": "海王星",
-    "pluto": "冥王星",
+    "sun": "Sun",
+    "earth": "Earth",
+    "north-node": "North Node",
+    "south-node": "South Node",
+    "moon": "Moon",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptune": "Neptune",
+    "pluto": "Pluto",
 }
 
 
@@ -390,12 +390,12 @@ def _style_meta(
 
     _append_background(root, expanded_min_x, expanded_min_y, expanded_width, expanded_height)
 
-    title_text = title or "人类图"
+    title_text = title or "Human Design"
     summary_line = " | ".join(
         [
             display_type(chart.summary.type.code, chart.summary.type.label),
             display_authority_professional(chart.summary.authority.code, chart.summary.authority.label),
-            f"{display_profile(chart.summary.profile.code, chart.summary.profile.label)} 人生角色",
+            f"{display_profile(chart.summary.profile.code, chart.summary.profile.label)} Profile",
             display_definition(chart.summary.definition.code, chart.summary.definition.label),
         ]
     )
@@ -438,7 +438,7 @@ def _style_meta(
         x=expanded_min_x + 24,
         y=12,
         width=180,
-        heading="设计面",
+        heading="Design",
         heading_fill=DESIGN_FILL,
         panel_fill=DESIGN_PANEL_FILL,
         align="left",
@@ -449,7 +449,7 @@ def _style_meta(
         x=min_x + width + 36,
         y=12,
         width=180,
-        heading="人格面",
+        heading="Personality",
         heading_fill=PERSONALITY_FILL,
         panel_fill=PERSONALITY_PANEL_FILL,
         align="right",
@@ -601,7 +601,7 @@ def _append_summary_panel(
         root,
         x=x + 22,
         y=y + 30,
-        text="盘面摘要",
+        text="Chart Summary",
         font_size="18",
         font_weight="700",
         anchor="start",
@@ -611,7 +611,7 @@ def _append_summary_panel(
         root,
         x=x + 22,
         y=y + 62,
-        text=f"已定义中心：{'、'.join(defined_centers) if defined_centers else '无'}",
+        text=f"Defined centers: {'、'.join(defined_centers) if defined_centers else 'None'}",
         font_size="15",
         font_weight="600",
         anchor="start",
@@ -621,7 +621,7 @@ def _append_summary_panel(
         root,
         x=x + 22,
         y=y + 90,
-        text=f"完整通道：{'、'.join(channels) if channels else '无'}",
+        text=f"Complete channels: {'、'.join(channels) if channels else 'None'}",
         font_size="15",
         font_weight="600",
         anchor="start",
@@ -631,7 +631,7 @@ def _append_summary_panel(
         root,
         x=x + 22,
         y=y + 116,
-        text=f"开放中心：{'、'.join(undefined_centers) if undefined_centers else '无'}",
+        text=f"Open centers: {'、'.join(undefined_centers) if undefined_centers else 'None'}",
         font_size="14",
         font_weight="400",
         anchor="start",
@@ -641,7 +641,7 @@ def _append_summary_panel(
         root,
         x=x + width - 22,
         y=y + 30,
-        text="黑=人格 红=设计 红黑渐层=双侧激活",
+        text="Black = Personality  Red = Design  Red-black stripes = activated on both sides",
         font_size="13",
         font_weight="500",
         anchor="end",
@@ -661,7 +661,7 @@ def _append_reading_booklet(
         root,
         x=x + width / 2,
         y=y,
-        text="人类图解读本",
+        text="Human Design Reading Book",
         font_size="26",
         font_weight="700",
         anchor="middle",
@@ -700,7 +700,7 @@ def _append_fact_panel(root: ET.Element, *, reading, x: float, y: float, width: 
         root,
         x=x + 24,
         y=y + 30,
-        text="快速摘要",
+        text="Quick Summary",
         font_size="18",
         font_weight="700",
         anchor="start",
@@ -834,7 +834,7 @@ def _append_questions_panel(root: ET.Element, *, reading, x: float, y: float, wi
         root,
         x=x + 24,
         y=y + 30,
-        text="建议继续追问",
+        text="Suggested follow-up questions",
         font_size="18",
         font_weight="700",
         anchor="start",

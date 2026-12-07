@@ -1,7 +1,7 @@
 # self-projected Self Projected
 
 ## 核心主题
-自我投射权威的清晰来自把话说出口。你要听见自己在什么方向上感觉“这就是我”。
+The clarity of Self-Projected Authority comes from saying things out loud. You need to hear in which direction you feel “this is me.”
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

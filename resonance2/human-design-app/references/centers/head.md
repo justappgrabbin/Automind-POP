@@ -4,10 +4,10 @@
 头顶中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义头顶中心会让灵感压力和提问驱动力较稳定，容易长期关注某些问题域。
+A defined Head Center makes the pressure of inspiration and the drive to ask questions steadier, easily focusing long-term on certain domains of questions.
 
 ## 开放
-开放头顶中心会放大外界问题和灵感压力。你的功课不是回答所有问题，而是分辨哪些问题值得你管。
+An open Head Center amplifies outside questions and the pressure of inspiration. Your work is not to answer every question, but to discern which questions are worth your attention.
 
 ## Career
 工作里，头顶中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

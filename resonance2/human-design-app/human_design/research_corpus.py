@@ -11,11 +11,11 @@ CORPUS_ROOT = Path(__file__).resolve().parent / "assets" / "research-corpus" / "
 MAP_RETRIEVAL_TOPICS = {
     "body": ("荐骨回应", "身体资源", "开放中心压力", "能量卡点"),
     "channels": ("已定义通道", "能力线路", "通道组合", "天赋成熟"),
-    "wealth": ("财富来源", "资源配置", "承诺边界", "主航道"),
-    "talent": ("2/4", "02-14", "意识交叉", "关键闸门"),
+    "wealth": ("财富来源", "Allocating resources", "承诺边界", "main course"),
+    "talent": ("2/4", "02-14", "意识交叉", "Key gates"),
     "relationship": ("关系边界", "情绪放大", "信任网络", "方向感"),
     "mission": ("人生使命", "回应", "长期主线", "意识交叉"),
-    "professional": ("图表事实", "专业依据", "中心", "通道", "闸门"),
+    "professional": ("图表事实", "专业依据", "Center", "Channel", "Gate"),
 }
 
 MAP_SYSTEM_PROMPTS = {

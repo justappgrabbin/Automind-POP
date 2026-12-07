@@ -1,7 +1,7 @@
 # splenic Splenic
 
 ## 核心主题
-脾权威是安静、瞬时、一次性的直觉信号。它来得很快，不一定会重复，所以需要学会识别当下那一下真实感。
+Splenic authority is a quiet, instantaneous, one-time intuitive signal. It comes very fast and may not repeat, so you need to learn to recognize that one true sense in the moment.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

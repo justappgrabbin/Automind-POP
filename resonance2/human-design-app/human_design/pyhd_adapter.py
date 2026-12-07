@@ -39,10 +39,10 @@ def load_pyhd_chart() -> tuple[type, str | None, tuple[str, ...]]:
         module = import_module("pyhd")
     except ModuleNotFoundError as exc:
         raise RuntimeError(
-            "`pyhd` 未安装。先运行 `python -m pip install -r requirements-dev.txt`。"
+            "`pyhd`  is not installed. First run  `python -m pip install -r requirements-dev.txt`。"
         ) from exc
     except Exception as exc:
-        raise RuntimeError(f"`pyhd` 导入失败：{exc}") from exc
+        raise RuntimeError(f"`pyhd` Import failed: {exc}") from exc
 
     try:
         installed_version = version("pyhd")

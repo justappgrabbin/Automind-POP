@@ -1,7 +1,7 @@
 # solar-plexus Solar Plexus
 
 ## 核心主题
-情绪权威的关键不是立刻决定，而是等情绪波经过后再看清楚。你最稳的答案来自情绪清明，而不是当下高点或低点。
+The key to emotional authority is not deciding immediately, but waiting for the emotional wave to pass and then seeing clearly. Your steadiest answers come from emotional clarity, not from the high or low of the moment.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。

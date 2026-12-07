@@ -81,7 +81,7 @@ def install_skill(
 ) -> SkillInstallResult:
     source = Path(source_dir).resolve()
     if not (source / "SKILL.md").exists():
-        raise SkillInstallError(f"源目录里缺少 SKILL.md：{source}")
+        raise SkillInstallError(f"SKILL.md is missing from the source directory: {source}")
 
     target = resolve_skill_target(
         skill_name,
@@ -94,7 +94,7 @@ def install_skill(
     if target.exists() or target.is_symlink():
         if not force:
             raise SkillInstallError(
-                f"目标已存在：{target}。如需覆盖，请传 force=True。"
+                f"Target already exists: {target}. To overwrite it, pass force=True."
             )
         _remove_existing_target(target)
 
@@ -103,7 +103,7 @@ def install_skill(
     elif mode == "copy":
         shutil.copytree(source, target, ignore=_copy_ignore)
     else:
-        raise SkillInstallError(f"不支持的安装模式：{mode}")
+        raise SkillInstallError(f"Unsupported install mode: {mode}")
 
     return SkillInstallResult(
         skill_name=skill_name,
@@ -117,7 +117,7 @@ def normalize_agent_host(host: str) -> str:
     normalized = HOST_ALIASES.get(host.strip().lower(), host.strip().lower())
     if normalized not in SUPPORTED_AGENT_HOSTS:
         raise SkillInstallError(
-            f"不支持的 Agent：{host}。可选值：{', '.join(SUPPORTED_AGENT_HOSTS)}"
+            f"Unsupported Agent: {host}. Options: {', '.join(SUPPORTED_AGENT_HOSTS)}"
         )
     return normalized
 
@@ -137,7 +137,7 @@ def resolve_agent_skill_target(
     if scope == "user":
         base = Path(home_dir).expanduser().resolve() if home_dir is not None else Path.home()
         return base.joinpath(*USER_SKILL_ROOTS[host_key], skill_name)
-    raise SkillInstallError("scope 只支持 project 或 user")
+    raise SkillInstallError("scope only supports project or user")
 
 
 def install_agent_skill(
@@ -163,14 +163,14 @@ def install_agent_skill(
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists() or target.is_symlink():
         if not force:
-            raise SkillInstallError(f"目标已存在：{target}。如需覆盖，请传 force=True。")
+            raise SkillInstallError(f"Target already exists: {target}. To overwrite it, pass force=True.")
         _remove_existing_target(target)
     if mode == "copy":
         shutil.copytree(source, target, ignore=_copy_ignore)
     elif mode == "link":
         target.symlink_to(source, target_is_directory=True)
     else:
-        raise SkillInstallError(f"不支持的安装模式：{mode}")
+        raise SkillInstallError(f"Unsupported install mode: {mode}")
     return SkillInstallResult(
         skill_name=skill_name,
         source_dir=str(source),
@@ -201,13 +201,13 @@ def package_skill_bundle(
 def _validate_skill_bundle(source: Path) -> None:
     skill_file = source / "SKILL.md"
     if not source.is_dir() or not skill_file.is_file():
-        raise SkillInstallError(f"Skill 包缺少 SKILL.md：{source}")
+        raise SkillInstallError(f"The Skill package is missing SKILL.md: {source}")
     header = skill_file.read_text(encoding="utf-8")[:2048]
     if not header.startswith("---\n") or "\nname: human-design\n" not in header:
-        raise SkillInstallError("SKILL.md 必须包含 name: human-design 的 YAML frontmatter")
+        raise SkillInstallError("SKILL.md must contain YAML frontmatter with name: human-design")
     for path in source.rglob("*"):
         if path.is_symlink():
-            raise SkillInstallError(f"Skill 包不能包含符号链接：{path}")
+            raise SkillInstallError(f"The Skill package cannot contain symbolic links: {path}")
 
 
 def _skill_files(source: Path) -> tuple[Path, ...]:
@@ -271,4 +271,4 @@ def _remove_existing_target(target: Path) -> None:
     if target.is_dir():
         shutil.rmtree(target)
         return
-    raise SkillInstallError(f"无法处理已有目标：{target}")
+    raise SkillInstallError(f"Cannot handle the existing target: {target}")

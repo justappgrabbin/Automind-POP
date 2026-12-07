@@ -11,7 +11,7 @@
   {
     "atom_id": "authority.sacral.body-signal",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "荐骨权威",
+    "topic": "Sacral Authority",
     "map_types": ["body", "wealth", "relationship", "mission"],
     "chart_keys": ["authority:sacral", "center:sacral:defined"],
     "summary": "荐骨权威依赖即时身体回应，适合用具体问题和现实刺激来确认方向。",

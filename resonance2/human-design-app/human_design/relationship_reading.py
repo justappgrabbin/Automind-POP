@@ -40,9 +40,9 @@ def generate_relationship_reading(
     quick_facts = (
         _person_summary(comparison.left_label, left),
         _person_summary(comparison.right_label, right),
-        f"共享定义中心：{_format_codes(comparison.centers.shared) or '无'}",
-        f"共享通道：{_format_codes(comparison.channels.shared) or '无'}",
-        f"共享闸门数量：{len(comparison.gates.shared)}",
+        f"Shared defined centers: {_format_codes(comparison.centers.shared) or 'None'}",
+        f"Shared channels: {_format_codes(comparison.channels.shared) or 'None'}",
+        f"Number of shared gates: {len(comparison.gates.shared)}",
         *tuple(_precision_facts(comparison)),
     )
     sections = (
@@ -53,9 +53,9 @@ def generate_relationship_reading(
         _practice_section(comparison),
     )
     suggested_questions = (
-        "这段关系里，什么场景最容易让我们各自掉回不对位的决策方式？",
-        "我们最值得有意识练习的一条沟通或协作规则是什么？",
-        "如果把这段关系拉到未来 30 天，最值得观察的重复模式是什么？",
+        "In this relationship, what situations most easily make each of us fall back into a misaligned way of deciding?",
+        "What is the one communication or collaboration rule most worth practicing consciously?",
+        "If we take this relationship forward over the next 30 days, what repeating pattern is most worth observing?",
     )
     return RelationshipReading(
         generated_at_utc=datetime.now(UTC).isoformat(),
@@ -69,11 +69,11 @@ def generate_relationship_reading(
 
 def render_relationship_reading_markdown(reading: RelationshipReading) -> str:
     lines: list[str] = []
-    lines.append("# 人类图关系解读")
+    lines.append("# Human Design Relationship Reading")
     lines.append("")
     lines.append(reading.headline)
     lines.append("")
-    lines.append("## 快速摘要")
+    lines.append("## Quick Summary")
     for fact in reading.quick_facts:
         lines.append(f"- {fact}")
 
@@ -87,7 +87,7 @@ def render_relationship_reading_markdown(reading: RelationshipReading) -> str:
                 lines.append(f"- {bullet}")
 
     lines.append("")
-    lines.append("## 建议继续追问")
+    lines.append("## Suggested follow-up questions")
     for question in reading.suggested_questions:
         lines.append(f"- {question}")
     return "\n".join(lines).strip() + "\n"
@@ -100,32 +100,32 @@ def _relationship_skeleton_section(
     right = comparison.right_chart.summary
     same_authority = _facet_same(comparison, "authority")
     summary = (
-        "关系骨架先看两个人是同频展开，还是异质互补。"
-        f"{comparison.left_label} 更像 {display_type(left.type.code, left.type.label)}，{comparison.right_label} 更像 {display_type(right.type.code, right.type.label)}；"
-        "这会直接决定彼此进入关系、被看见和推进事情的节奏。"
+        "The skeleton of a relationship first looks at whether the two people unfold on the same frequency or complement each other through difference."
+        f"{comparison.left_label}  is more like  {display_type(left.type.code, left.type.label)}，{comparison.right_label}  is more like  {display_type(right.type.code, right.type.label)}；"
+        "This directly decides the rhythm at which each enters the relationship, is seen and moves things forward."
     )
     bullets = (
-        f"类型层：{comparison.left_label} 是「{display_type(left.type.code, left.type.label)}」，{comparison.right_label} 是「{display_type(right.type.code, right.type.label)}」。"
-        + (" 两人的基础节奏相近，比较容易用相似方式理解彼此。"
+        f"Type layer: {comparison.left_label}  is “{display_type(left.type.code, left.type.label)}」，{comparison.right_label}  is “{display_type(right.type.code, right.type.label)}」。"
+        + (" The two people have similar basic rhythms, making it easier for them to understand each other in similar ways."
            if _facet_same(comparison, 'type')
-           else " 两人的能量节奏不同，关键不是谁更对，而是不要逼彼此用同一种启动方式。"),
-        f"权威层：{comparison.left_label} 用「{display_authority(left.authority.code, left.authority.label)}」做决定，{comparison.right_label} 用「{display_authority(right.authority.code, right.authority.label)}」做决定。"
-        + (" 决策速度和确认方式相近，比较容易形成共同步调。"
+           else " The two people have different energy rhythms. The key is not who is more right, but not forcing each other to start things in the same way."),
+        f"Authority level: {comparison.left_label} uses “{display_authority(left.authority.code, left.authority.label)}” to make decisions, {comparison.right_label} uses “{display_authority(right.authority.code, right.authority.label)}” to make decisions."
+        + (" Their decision-making speeds and ways of reaching confirmation are similar, making it easier to establish a shared rhythm."
            if same_authority
-           else " 做决定时很容易一个人觉得该快，一个人觉得还没到点，这本身不是不合，而是机制不同。"),
-        f"人生角色层：{comparison.left_label} 是「{display_profile(left.profile.code, left.profile.label)}」，{comparison.right_label} 是「{display_profile(right.profile.code, right.profile.label)}」。"
-        " 这会影响彼此需要多少独处、多少试错、多少关系回声。",
-        f"定义层：两侧都是「{display_definition(left.definition.code, left.definition.label)}」。"
+           else " When making decisions, one person may easily feel that things should move faster while the other feels the time has not yet come. This is not in itself incompatibility, but a difference in mechanisms."),
+        f"Profile level: {comparison.left_label}  is “{display_profile(left.profile.code, left.profile.label)}」，{comparison.right_label}  is “{display_profile(right.profile.code, right.profile.label)}」。"
+        " This affects how much solitude, trial and error, and feedback from relationships each person needs.",
+        f"Definition level: both sides are “{display_definition(left.definition.code, left.definition.label)}」。"
         if _facet_same(comparison, "definition")
         else (
-            f"定义层：{comparison.left_label} 是「{display_definition(left.definition.code, left.definition.label)}」，"
-            f"{comparison.right_label} 是「{display_definition(right.definition.code, right.definition.label)}」。"
-            " 一个人更容易内部自我整合，另一个人可能更需要关系和场域帮助连线。"
+            f"Definition level: {comparison.left_label}  is “{display_definition(left.definition.code, left.definition.label)}」，"
+            f"{comparison.right_label}  is “{display_definition(right.definition.code, right.definition.label)}」。"
+            " One person may find it easier to integrate internally, while the other may need relationships and their environment to help make connections."
         ),
     )
     return ReadingSection(
         key="relationship-skeleton",
-        title="关系骨架",
+        title="Relationship framework",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -148,31 +148,31 @@ def _resonance_section(comparison: RelationshipComparisonResult) -> ReadingSecti
     shared_channels = comparison.channels.shared
     shared_gates = comparison.gates.shared
     summary = (
-        f"这段关系当前最自然的连接面，来自 {len(shared_centers)} 个共享定义中心、"
-        f"{len(shared_channels)} 条共享通道和 {len(shared_gates)} 个共享闸门。"
-        "共享结构越多，越容易觉得“某些地方我们天生就懂彼此”。"
+        f"The most natural points of connection in this relationship currently come from {len(shared_centers)} shared defined centers, "
+        f"{len(shared_channels)} shared channels and {len(shared_gates)} shared gates."
+        "The more structures you share, the easier it is to feel that “there are certain things about each other we just naturally understand.”"
     )
     bullets = (
         (
-            f"共享中心：{_format_center_codes(shared_centers)}。这意味着在这些议题上，你们更容易感到彼此稳定、好理解。"
+            f"Shared centers: {_format_center_codes(shared_centers)}. This means that in these areas, you are more likely to experience each other as stable and easy to understand."
             if shared_centers
-            else "共享中心：当前没有重合的定义中心，关系中的稳定感更依赖清晰沟通和现实规则，而不是自然同频。"
+            else "Shared centers: there are currently no overlapping defined centers. Stability in the relationship depends more on clear communication and practical rules than on naturally sharing the same rhythm."
         ),
         (
-            "共享通道："
+            "Shared channels: "
             + "；".join(_channel_bullet(code) for code in shared_channels[:3])
             if shared_channels
-            else "共享通道：当前没有完全重合的通道，因此连接感更多来自局部共鸣，而不是整条能量回路的一致。"
+            else "Shared channels: there are currently no fully overlapping channels, so the sense of connection comes more from partial resonance than from alignment of an entire energy circuit."
         ),
         (
-            f"共享闸门：{_format_ints(shared_gates[:6])}。这些重复主题是你们最容易彼此认出、也最容易共同放大的地方。"
+            f"Shared gates: {_format_ints(shared_gates[:6])}. These recurring themes are where you can most easily recognize each other and amplify each other."
             if shared_gates
-            else "共享闸门：当前没有重合的激活闸门，关系更偏差异互补型，而不是镜像同频型。"
+            else "Shared gates: there are currently no overlapping activated gates. The relationship tends toward complementing each other’s differences rather than mirroring each other’s rhythm."
         ),
     )
     return ReadingSection(
         key="resonance",
-        title="共同连接面",
+        title="Shared points of connection",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -189,22 +189,22 @@ def _friction_section(comparison: RelationshipComparisonResult) -> ReadingSectio
     left_label = comparison.left_label
     right_label = comparison.right_label
     summary = (
-        "差异不是坏事，但它通常决定了摩擦会从哪里冒出来。"
-        "关系里的冲突点，很多时候不是价值观冲突，而是节奏、边界和处理压力的方式不同。"
+        "Differences are not a bad thing, but they usually determine where friction will arise."
+        "Many points of conflict in a relationship are not conflicts of values, but differences in rhythm, boundaries and ways of handling pressure."
     )
     bullets = (
-        _difference_bullet(left_label, "中心", comparison.centers.left_only, _format_center_codes),
-        _difference_bullet(right_label, "中心", comparison.centers.right_only, _format_center_codes),
-        _difference_bullet(left_label, "通道", comparison.channels.left_only, _format_codes),
-        _difference_bullet(right_label, "通道", comparison.channels.right_only, _format_codes),
+        _difference_bullet(left_label, "Center", comparison.centers.left_only, _format_center_codes),
+        _difference_bullet(right_label, "Center", comparison.centers.right_only, _format_center_codes),
+        _difference_bullet(left_label, "Channel", comparison.channels.left_only, _format_codes),
+        _difference_bullet(right_label, "Channel", comparison.channels.right_only, _format_codes),
         (
-            f"如果一方带有更多独有结构，另一方常会在这些议题上感觉“被带节奏”或“需要适应”。"
-            " 真正有用的做法不是争输赢，而是先识别是谁在主导哪一类议题。"
+            f"If one person has more unique structures, the other often feels “drawn into their rhythm” or that they “need to adapt” in these areas."
+            " What is genuinely useful is not arguing over who wins, but first identifying who takes the lead in which areas."
         ),
     )
     return ReadingSection(
         key="friction",
-        title="摩擦与互补",
+        title="Friction and complementarity",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -222,22 +222,22 @@ def _decision_section(comparison: RelationshipComparisonResult) -> ReadingSectio
     left = comparison.left_chart.summary
     right = comparison.right_chart.summary
     summary = (
-        "双人关系里最容易出问题的，不是意见不同，而是两个人把“确认方式”混成一种。"
-        "联合决策要先保留各自权威，再讨论共同现实。"
+        "What most readily causes problems in a two-person relationship is not disagreement, but treating both people’s “ways of reaching confirmation” as if they were one."
+        "Joint decisions must first respect each person’s own Authority before addressing their shared circumstances."
     )
     bullets = (
-        f"{comparison.left_label}：优先按「{display_strategy(left.strategy.code, left.strategy.label)} + {display_authority(left.authority.code, left.authority.label)}」确认自己的真实回应，再表达给对方。",
-        f"{comparison.right_label}：优先按「{display_strategy(right.strategy.code, right.strategy.label)} + {display_authority(right.authority.code, right.authority.label)}」确认自己的真实回应，再表达给对方。",
+        f"{comparison.left_label}: prioritize using “{display_strategy(left.strategy.code, left.strategy.label)} + {display_authority(left.authority.code, left.authority.label)}” to confirm your own genuine response before expressing it to the other person.",
+        f"{comparison.right_label}: prioritize using “{display_strategy(right.strategy.code, right.strategy.label)} + {display_authority(right.authority.code, right.authority.label)}” to confirm your own genuine response before expressing it to the other person.",
         (
-            "联合决策规则：先各自完成自己的确认，再进入讨论；不要用说服替代清晰。"
+            "Joint decision-making rule: each person completes their own confirmation before entering the discussion; do not substitute persuasion for clarity."
             if not _facet_same(comparison, "authority")
-            else "联合决策规则：两人的权威机制相近，可以用相似节奏推进，但仍然要避免互相替对方确认。"
+            else "Joint decision-making rule: the two people’s Authority mechanisms are similar, so they can proceed at a similar pace, but should still avoid making confirmations on each other’s behalf."
         ),
-        "如果问题牵涉承诺、搬家、合作、结婚或分开，至少让双方都完整走完自己的权威流程后再定。"
+        "If the issue involves commitment, moving, collaboration, marriage or separation, at least allow both people to go through their entire Authority process before deciding."
     )
     return ReadingSection(
         key="decision-sync",
-        title="共同决策",
+        title="Joint decision-making",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -253,29 +253,29 @@ def _decision_section(comparison: RelationshipComparisonResult) -> ReadingSectio
 
 def _practice_section(comparison: RelationshipComparisonResult) -> ReadingSection:
     summary = (
-        "关系真正能落地，不靠“分析得很对”，而靠你们有没有把差异翻译成规则。"
-        "最有效的练习通常都很具体。"
+        "What makes a relationship work in practice is not “getting the analysis right,” but whether you have translated your differences into rules."
+        "The most effective exercises are usually very concrete."
     )
     shared_center = comparison.centers.shared[0] if comparison.centers.shared else None
     left_only_center = comparison.centers.left_only[0] if comparison.centers.left_only else None
     right_only_center = comparison.centers.right_only[0] if comparison.centers.right_only else None
     bullets = (
-        "先建立一个固定决策协议：重大决定先各自消化，再约一个明确时间回到同一张桌子上讨论。",
+        "First establish a consistent decision-making protocol: digest major decisions separately, then agree on a definite time to return to the same table and discuss them.",
         (
-            f"把「{_center_label(shared_center)}」当作共同落点：每次关系拉扯时，先回到这个主题上确认彼此真正要守护的是什么。"
+            f"Treat “{_center_label(shared_center)}” as common ground: whenever tension arises in the relationship, return to this theme first to confirm what each person truly wants to protect."
             if shared_center
-            else "如果缺少明显共享中心，就更要用明确规则、时间窗口和现实边界代替“你应该懂我”。"
+            else "If there are no obvious shared centers, it is even more important to replace “you should understand me” with clear rules, time windows and practical boundaries."
         ),
         (
-            f"留意 {comparison.left_label} 在「{_center_label(left_only_center)}」议题上的稳定带动力，"
-            f"以及 {comparison.right_label} 在「{_center_label(right_only_center)}」议题上的主导倾向。"
+            f"Pay attention to {comparison.left_label}  on the issue of “{_center_label(left_only_center)}” and their consistent ability to set the pace in that area, "
+            f"as well as {comparison.right_label}  on the issue of “{_center_label(right_only_center)}” and their tendency to take the lead in that area."
             if left_only_center and right_only_center
-            else "把最常重复出现的拉扯场景记录下来，观察到底是节奏差异、边界差异，还是情绪处理差异。"
+            else "Record the situations in which tension recurs most often, and observe whether it comes down to differences in rhythm, boundaries or emotional processing."
         ),
     )
     return ReadingSection(
         key="relationship-practice",
-        title="实践建议",
+        title="Practical suggestions",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -303,11 +303,11 @@ def _precision_facts(comparison: RelationshipComparisonResult) -> tuple[str, ...
     facts: list[str] = []
     if comparison.left_chart.input.warnings:
         facts.append(
-            f"{comparison.left_label} 输入精度提示：{'；'.join(comparison.left_chart.input.warnings)}"
+            f"{comparison.left_label} Input precision notes: {'；'.join(comparison.left_chart.input.warnings)}"
         )
     if comparison.right_chart.input.warnings:
         facts.append(
-            f"{comparison.right_label} 输入精度提示：{'；'.join(comparison.right_chart.input.warnings)}"
+            f"{comparison.right_label} Input precision notes: {'；'.join(comparison.right_chart.input.warnings)}"
         )
     return tuple(facts)
 
@@ -319,8 +319,8 @@ def _facet_same(comparison: RelationshipComparisonResult, key: str) -> bool:
 
 def _difference_bullet(label: str, kind: str, values, formatter) -> str:
     if not values:
-        return f"{label} 的独有{kind}：当前不明显，说明在这层结构上不会总是由一方单边主导。"
-    return f"{label} 的独有{kind}：{formatter(values)}。这些议题更容易由 {label} 先带出节奏或先感到在意。"
+        return f"{label} ’s unique {kind}: not currently pronounced, indicating that one person will not always dominate at this structural level."
+    return f"{label} ’s unique {kind}：{formatter(values)}. These are areas in which {label} is more likely to set the pace or be the first to care."
 
 
 def _channel_bullet(code: str) -> str:
@@ -361,7 +361,7 @@ def _gate_source(code: int) -> SourceReference | None:
 
 def _center_label(code: str | None) -> str:
     if code is None:
-        return "该中心"
+        return "This center"
     card = get_center_card(code)
     return normalize_center_title(card.title) if card is not None else code
 

@@ -24,11 +24,11 @@ def generate_timing_reading(timing: TimingAnalysisResult) -> TimingReading:
     quick_facts = (
         f"当前时点：{timing.transit_datetime_local}",
         f"你的权威：{authority_label}",
-        f"锚定中心：{_format_center_codes(timing.anchored_defined_centers) or '无'}",
-        f"被当前时机放大的开放中心：{_format_center_codes(timing.pressured_open_centers) or '无'}",
-        f"当前新增通道：{_format_codes(timing.channels.transit_only) or '无'}",
-        f"当前新增闸门：{_format_ints(timing.gates.transit_only[:6]) or '无'}",
-        *tuple(f"输入精度提示：{warning}" for warning in natal.input.warnings),
+        f"锚定中心：{_format_center_codes(timing.anchored_defined_centers) or 'None'}",
+        f"被当前时机放大的开放中心：{_format_center_codes(timing.pressured_open_centers) or 'None'}",
+        f"当前新增通道：{_format_codes(timing.channels.transit_only) or 'None'}",
+        f"当前新增闸门：{_format_ints(timing.gates.transit_only[:6]) or 'None'}",
+        *tuple(f"Input precision notes: {warning}" for warning in natal.input.warnings),
     )
     sections = (
         _atmosphere_section(timing),
@@ -57,7 +57,7 @@ def render_timing_reading_markdown(reading: TimingReading) -> str:
     lines.append("")
     lines.append(reading.headline)
     lines.append("")
-    lines.append("## 快速摘要")
+    lines.append("## Quick Summary")
     for fact in reading.quick_facts:
         lines.append(f"- {fact}")
 
@@ -71,7 +71,7 @@ def render_timing_reading_markdown(reading: TimingReading) -> str:
                 lines.append(f"- {bullet}")
 
     lines.append("")
-    lines.append("## 建议继续追问")
+    lines.append("## Suggested follow-up questions")
     for question in reading.suggested_questions:
         lines.append(f"- {question}")
     return "\n".join(lines).strip() + "\n"
@@ -128,7 +128,7 @@ def _pressure_section(timing: TimingAnalysisResult) -> ReadingSection:
             else "被放大的开放中心：当前没有特别突出的外界中心压力，这个阶段更适合靠自己的稳定结构做推进。"
         ),
         (
-            f"共享闸门：{_format_ints(timing.gates.shared[:6])}。这些主题会让你觉得“最近这个议题特别熟”，因为它本来就在你的盘里。"
+            f"Shared gates: {_format_ints(timing.gates.shared[:6])}。这些主题会让你觉得“最近这个议题特别熟”，因为它本来就在你的盘里。"
             if timing.gates.shared
             else "共享闸门：当前和你本命没有太多重合，所以更要区分什么是短期天气，什么是你的长期方向。"
         ),
@@ -258,7 +258,7 @@ def _gate_source(code: int) -> SourceReference | None:
 
 def _center_label(code: str | None) -> str:
     if code is None:
-        return "该中心"
+        return "This center"
     card = get_center_card(code)
     return normalize_center_title(card.title) if card is not None else code
 

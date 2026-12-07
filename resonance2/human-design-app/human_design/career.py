@@ -38,25 +38,25 @@ def generate_career_report(chart: HumanDesignChart) -> CareerReport:
         _direction_filter_section(chart),
     )
     return CareerReport(
-        headline=f"{profile_label} | {authority_label} {type_label} 职业深读",
+        headline=f"{profile_label} | {authority_label} {type_label} Career Deep Reading",
         thesis=thesis,
         sections=sections,
         suggested_experiments=(
-            f"未来 14 天只记录一件事：哪些工作能通过「{authority_label}」确认，哪些只是头脑觉得应该做。",
-            "把当前所有项目分成三类：值得长期投、短期现金流、纯消耗；先砍纯消耗。",
-            "任何新合作先过 48 小时，不用当场证明价值，也不要当场给长期承诺。",
+            f"For the next 14 days, record only one thing: which work can be confirmed through “{authority_label}” and which your mind merely thinks you should do.",
+            "Sort all your current projects into three kinds: worth long-term investment, short-term cash flow, and pure depletion; cut the pure depletion first.",
+            "Let every new collaboration sit for 48 hours first; no need to prove your worth on the spot, and do not give long-term commitments on the spot.",
         ),
         chart=chart,
     )
 
 
 def render_career_report_markdown(report: CareerReport) -> str:
-    lines = ["# 人类图职业深读", "", report.headline, "", report.thesis]
+    lines = ["# Human Design Career Deep Reading", "", report.headline, "", report.thesis]
     for section in report.sections:
         lines.extend(("", f"## {section.title}", section.summary))
         for bullet in section.bullets:
             lines.append(f"- {bullet}")
-    lines.extend(("", "## 14 天实验"))
+    lines.extend(("", "## 14-Day Experiment"))
     for item in report.suggested_experiments:
         lines.append(f"- {item}")
     return "\n".join(lines).strip() + "\n"
@@ -76,33 +76,33 @@ def _career_thesis(
     channel_codes = tuple(channel.code for channel in chart.channels)
     if defined_centers == ("g", "sacral") and channel_codes == ("02-14",):
         return (
-            f"你的职业核心不是找一个更响亮的身份，而是让「{type_label}」的持续生命力、"
-            f"「{authority_label}」的身体回应、以及「{profile_label}」的关系展开，全部服务同一条主航道。"
-            "02-14 这条通道把方向感和资源投放绑在一起；你真正的职业优势，是持续给正确方向供能，"
-            "真正的职业风险，是把这股持续供能交给错误方向。"
+            f"The core of your career is not finding a louder identity, but letting the sustained life force of “{type_label}”, the body response of “"
+            f"「{authority_label}”, and the relational unfolding of “{profile_label}” all serve the same main course."
+            "The 02-14 channel ties a sense of direction to the investment of resources; your real career advantage is continuously powering the right direction,"
+            " and your real career risk is handing that continuous power to the wrong direction."
         )
     return (
-        f"你的职业判断要先回到「{type_label} + {authority_label} + {profile_label}」这组基础机制，"
-        f"再看已定义中心和实际通道（{_channel_summary(chart)}）。方向、能量和关系展开方式对齐以后，职业选择才会稳定。"
+        f"Your career judgment has to go back first to the basic mechanics of “{type_label} + {authority_label} + {profile_label}”,"
+        f" and then look at the defined centers and actual channels ({_channel_summary(chart)}). Only once direction, energy and the way relationships unfold are aligned will career choices become stable."
     )
 
 
 def _thesis_section(chart: HumanDesignChart, thesis: str) -> ReadingSection:
     authority_label = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     bullets = [
-        "这张盘的职业问题不是先套行业标签，而是让类型、权威、人生角色和已定义结构共同决定工作方式。",
+        "The career question in this chart is not about applying an industry label first, but about letting type, authority, profile and the defined structure jointly decide how you work.",
     ]
     if _has_channel(chart, "02-14"):
-        bullets.append("G中心与荐骨中心被 02-14 直接连起来，说明方向感和可持续供能必须绑在一起看。")
-        bullets.append("你不是靠临场证明赢，而是靠长期把资源、时间和注意力投进同一条对的路。")
+        bullets.append("The G Center and the Sacral Center are directly connected by 02-14, which means a sense of direction and sustainable energy supply must be looked at together.")
+        bullets.append("You do not win by proving yourself on the spot, but by investing resources, time and attention over the long term into the same right path.")
     elif chart.channels:
         bullets.append(
-            f"当前已定义通道是 {_channel_summary(chart)}；职业定位必须从这些真实稳定回路出发，不能套用不存在的通道模板。"
+            f"The currently defined channels are  {_channel_summary(chart)}; career positioning must start from these real, stable circuits and cannot use templates for channels that are not there."
         )
-        bullets.append(f"任何长期方向都先经过「{authority_label}」确认，再考虑市场前景、关系机会和商业包装。")
+        bullets.append(f"Every long-term direction is first confirmed through “{authority_label}”, and only then are market prospects, relationship opportunities and business packaging considered.")
     else:
-        bullets.append("当前没有固定通道，职业稳定感更依赖正确环境、正确关系和对开放中心压力的识别。")
-        bullets.append(f"越是外界声音很多，越要让「{authority_label}」成为进入机会和长期承诺的阀门。")
+        bullets.append("There are currently no fixed channels; career stability depends more on the right environment, the right relationships and recognizing the pressure on open centers.")
+        bullets.append(f"The more outside voices there are, the more “{authority_label}” needs to become the valve for entering opportunities and making long-term commitments.")
     sources = _sources(
         ("type", get_type_card(chart.summary.type.code)),
         ("authority", get_authority_card(chart.summary.authority.code)),
@@ -111,7 +111,7 @@ def _thesis_section(chart: HumanDesignChart, thesis: str) -> ReadingSection:
     )
     return ReadingSection(
         key="career-thesis",
-        title="职业命题",
+        title="Career Proposition",
         summary=thesis,
         bullets=tuple(bullets),
         sources=sources,
@@ -122,29 +122,29 @@ def _money_engine_section(chart: HumanDesignChart) -> ReadingSection:
     authority_label = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     profile_label = display_profile(chart.summary.profile.code, chart.summary.profile.label)
     bullets = [
-        f"赚钱入口先过「{authority_label}」：不是每个看起来赚钱的机会都值得长期投入。",
-        f"{profile_label} 人生角色会影响你被市场看见的方式；收入结构要顺着你的学习、关系和角色展开方式设计。",
+        f"Money-making entry points pass through “{authority_label}” first: not every opportunity that looks profitable is worth long-term investment.",
+        f"{profile_label} Your profile affects how the market sees you; your income structure should be designed to follow the way your learning, relationships and role unfold.",
     ]
     if chart.channels:
-        bullets.append(f"把已定义通道（{_channel_summary(chart)}）转成可复用资产：产品、方法、案例、内容、服务流程或客户信任。")
+        bullets.append(f"Turn your defined channels ({_channel_summary(chart)}) into reusable assets: products, methods, case studies, content, service processes or client trust.")
     else:
-        bullets.append("没有固定通道时，不要用高强度硬撑来制造稳定感；更适合用清晰边界、正确场域和可复制流程来承接机会。")
+        bullets.append("When there are no fixed channels, do not create a sense of stability by forcing high intensity; it suits you better to receive opportunities with clear boundaries, the right field and repeatable processes.")
     if _has_gate(chart, 14):
-        bullets.append("14 号闸门强调资源投放：钱不是单纯来自忙，而是来自把资源集中给真正值得的方向。")
+        bullets.append("Gate 14 emphasizes resource allocation: money does not simply come from being busy, but from concentrating resources on the directions that are truly worth it.")
     if _has_gate(chart, 29):
-        bullets.append("29 号闸门强调承诺深度：一旦答应就容易整个人进去，所以错误承诺会直接吞掉赚钱能力。")
+        bullets.append("Gate 29 emphasizes depth of commitment: once you say yes you easily go in completely, so a wrong commitment directly swallows your earning power.")
     if _has_gate(chart, 5):
-        bullets.append("5 号闸门强调节律：你的收入结构更适合稳定复利，而不是长期靠临场爆发和高频接活。")
+        bullets.append("Gate 5 emphasizes rhythm: your income structure suits steady compounding better than relying long-term on on-the-spot bursts and high-frequency gigs.")
     if _has_open_center(chart, "heart"):
-        bullets.append("开放意志中心会让你想用成果证明价值；这会诱导你低价多接、过度承诺、用忙碌补价值感。")
+        bullets.append("An open Will Center makes you want to prove worth through results; this tempts you to take on lots of low-priced work, over-commit, and fill your sense of worth with busyness.")
     elif _has_defined_center(chart, "heart"):
-        bullets.append("已定义意志中心适合把承诺、定价和资源交换说清楚；关键是只承诺真正愿意承担的事情。")
+        bullets.append("A defined Will Center is well suited to stating commitments, pricing and resource exchange clearly; the key is to commit only to what you are truly willing to carry.")
     return ReadingSection(
         key="career-money-engine",
-        title="赚钱结构",
+        title="Money-Making Structure",
         summary=(
-            "你的赚钱结构不是高频换机会，而是把一个能长期生长的能力、产品或方法论做成资产。"
-            "对你来说，最贵的不是能力不足，而是把能力投给了不值得长期供能的方向。"
+            "Your money-making structure is not about switching opportunities at high frequency, but about turning one ability, product or methodology that can keep growing over the long term into an asset."
+            "For you, the most expensive thing is not a lack of ability, but investing ability in directions not worth powering long-term."
         ),
         bullets=tuple(bullets),
         sources=_sources(
@@ -159,26 +159,26 @@ def _money_engine_section(chart: HumanDesignChart) -> ReadingSection:
 def _market_entry_section(chart: HumanDesignChart) -> ReadingSection:
     profile_label = display_profile(chart.summary.profile.code, chart.summary.profile.label)
     bullets = [
-        f"{profile_label} 的市场入口要顺着人生角色来设计：你不需要模仿所有人的获客方式。",
+        f"{profile_label} ’s market entry point should be designed to follow your profile: you do not need to imitate everyone’s way of finding clients.",
     ]
     if _profile_has_line(chart, 2):
-        bullets.append("2线需要独处熟成：真正值钱的东西常常先在你自己的空间里长出来，不适合一开始就被外界需求撕碎。")
+        bullets.append("Line 2 needs to mature in solitude: what is truly valuable often grows first in your own space, and is not suited to being torn apart by outside demand from the start.")
     if _profile_has_line(chart, 4):
-        bullets.append("4线通过关系展开：机会更适合从熟人网络、口碑、信任场、长期合作中放大。")
+        bullets.append("Line 4 unfolds through relationships: opportunities are better amplified from your network of acquaintances, word of mouth, fields of trust and long-term collaborations.")
     if _has_open_center(chart, "throat"):
-        bullets.append("开放喉中心不适合长期靠抢话语权生存；你更适合用作品、产品、方法和结果替你说话。")
+        bullets.append("An open Throat Center is not suited to surviving long-term by grabbing the right to speak; it suits you better to let your work, products, methods and results speak for you.")
     elif _has_defined_center(chart, "throat"):
-        bullets.append("已定义喉中心适合把表达做成稳定出口；关键是让表达服务定位，而不是被外界节奏牵走。")
+        bullets.append("A defined Throat Center is well suited to turning expression into a stable outlet; the key is to let expression serve your positioning instead of being pulled along by outside rhythms.")
     if _has_gate(chart, 13):
-        bullets.append("13 号闸门适合用户研究、访谈、咨询、社群、教育与内容沉淀，因为你能听见经验背后的脉络。")
+        bullets.append("Gate 13 is well suited to user research, interviews, consulting, community, education and building up content, because you can hear the threads behind experience.")
     if _has_gate(chart, 17):
-        bullets.append("17 号闸门适合策略、分析、教学和框架输出，但它必须接受验证，不能把观点当成最终真理。")
+        bullets.append("Gate 17 is well suited to strategy, analysis, teaching and producing frameworks, but it must accept verification and cannot treat opinions as final truth.")
     return ReadingSection(
         key="career-market-entry",
-        title="机会入口",
+        title="Opportunity Entry Points",
         summary=(
-            "你不是陌生市场硬推型，更像先把能力养熟，再通过正确关系网络被看见。"
-            "你的市场入口不是更吵，而是更可信。"
+            "You are not the type who pushes hard into unfamiliar markets; you are more the type who first lets an ability mature, then gets seen through the right network of relationships."
+            "Your market entry point is not about being louder, but about being more trustworthy."
         ),
         bullets=tuple(bullets),
         sources=_sources(
@@ -192,30 +192,30 @@ def _market_entry_section(chart: HumanDesignChart) -> ReadingSection:
 def _role_section(chart: HumanDesignChart) -> ReadingSection:
     type_label = display_type(chart.summary.type.code, chart.summary.type.label)
     role_fragments = [
-        f"工作方式：先按「{type_label}」的能量机制选环境和节奏，不要只按岗位名称判断适不适合。",
-        "方法提炼者：从用户故事、现场经验和复杂信息里提炼可复用结构。",
-        "长期建设者：围绕同一主题持续打磨产品、内容、服务或体系。",
+        f"How you work: first choose environments and rhythm according to the energy mechanics of “{type_label}”; do not judge whether something suits you only by the job title.",
+        "Method distiller: distills reusable structures from user stories, field experience and complex information.",
+        "Long-term builder: keeps refining products, content, services or systems around the same theme.",
     ]
     for channel in chart.channels[:3]:
         card = get_channel_card(channel.code)
         if card and card.focus.get("career"):
-            role_fragments.append(f"通道 {channel.code}：{card.focus['career']}")
+            role_fragments.append(f"Channel {channel.code}：{card.focus['career']}")
         else:
-            role_fragments.append(f"通道 {channel.code}：这是你能稳定调用的职业回路，适合沉淀成角色优势。")
+            role_fragments.append(f"Channel {channel.code}: this is a career circuit you can call on steadily, well suited to being developed into a role advantage.")
     if not chart.channels:
-        role_fragments.append("没有固定通道时，职业位置不宜靠硬标签锁死，更要靠场域匹配、项目筛选和边界管理来稳定。")
+        role_fragments.append("When there are no fixed channels, career position should not be locked in with hard labels; it needs to be stabilized more through matching the field, screening projects and managing boundaries.")
     if _has_gate(chart, 7):
-        role_fragments.append("集体方向感：7 号闸门让你天然会观察团队或群体该往哪里走。")
+        role_fragments.append("Collective sense of direction: Gate 7 makes you naturally observe where a team or group should go.")
     if _has_gate(chart, 13):
-        role_fragments.append("经验倾听者：13 号闸门让你适合吸收故事、理解脉络，并把经验沉淀成洞察。")
+        role_fragments.append("Listener of experience: Gate 13 makes you well suited to absorbing stories, understanding context, and distilling experience into insight.")
     if _has_gate(chart, 17):
-        role_fragments.append("观点结构者：17 号闸门让你适合做框架、分析和策略输出，但需要现实验证。")
+        role_fragments.append("Structurer of viewpoints: Gate 17 makes you well suited to producing frameworks, analysis and strategy, but it needs real-world verification.")
     return ReadingSection(
         key="career-role-architecture",
-        title="职业位置",
+        title="Career Position",
         summary=(
-            "你的职业位置要从真实已定义结构出发。"
-            "如果把自己放到长期违背类型、权威和通道的位置，盘里的核心能力会被压扁。"
+            "Your career position must start from your real defined structure."
+            "If you put yourself long-term in a position that goes against your type, authority and channels, the core abilities in your chart get flattened."
         ),
         bullets=tuple(role_fragments),
         sources=_sources(
@@ -230,39 +230,39 @@ def _distortion_loop_section(chart: HumanDesignChart) -> ReadingSection:
     authority_label = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     loop_parts: list[str] = []
     if _has_open_center(chart, "head") or _has_open_center(chart, "ajna"):
-        loop_parts.append("开放头顶/阿姬娜容易把焦虑包装成必须立刻想清楚")
+        loop_parts.append("An open Head/Ajna easily dresses anxiety up as something that must be figured out right now")
     if _has_open_center(chart, "root"):
-        loop_parts.append("开放根部容易把外界压力放大成马上解决")
+        loop_parts.append("An open Root easily amplifies outside pressure into needing to solve it immediately")
     if _has_open_center(chart, "heart"):
-        loop_parts.append("开放意志容易用成果、价格或承诺证明自己值钱")
+        loop_parts.append("An open Will easily uses results, price or commitments to prove you are worth something")
     if _has_open_center(chart, "throat"):
-        loop_parts.append("开放喉中心容易为了被看见而抢表达、抢机会")
+        loop_parts.append("An open Throat Center easily grabs at expression and opportunities in order to be seen")
     if _has_gate(chart, 29):
-        loop_parts.append("29 号闸门会让你在错误时机答应到底")
+        loop_parts.append("Gate 29 can make you say yes all the way at the wrong time")
     has_gate_63 = _has_gate(chart, 63)
     has_gate_64 = _has_gate(chart, 64)
     if has_gate_63 and has_gate_64:
-        loop_parts.append("63/64 的压力会把怀疑和混乱推成过度分析")
+        loop_parts.append("The pressure of 63/64 can push doubt and confusion into over-analysis")
     elif has_gate_63:
-        loop_parts.append("63 号闸门的怀疑压力会把验证需求推成过度分析")
+        loop_parts.append("The doubt pressure of Gate 63 can push the need for verification into over-analysis")
     elif has_gate_64:
-        loop_parts.append("64 号闸门的混乱压力会把想不清楚推成过度分析")
-    loop = "，".join(loop_parts) if loop_parts else "这张盘的职业误判更可能来自跳过自己的权威、被外界节奏带走，或把短期机会误当长期方向"
+        loop_parts.append("The confusion pressure of Gate 64 can push not being able to think it through into over-analysis")
+    loop = "，".join(loop_parts) if loop_parts else "Career misjudgments in this chart are more likely to come from skipping your own authority, being carried off by outside rhythms, or mistaking a short-term opportunity for a long-term direction"
     bullets = [
-        f"第一步：先分辨当前决定是来自「{authority_label}」，还是来自焦虑、证明、怕错过和外界催促。",
-        "第二步：任何会影响长期方向、定价、合作关系的决定，都不要在压力最高的时候当场定。",
-        "第三步：把承诺写成边界清楚的范围、周期、交付物和退出条件，而不是一句模糊的“我可以”。",
+        f"Step one: first distinguish whether the current decision comes from “{authority_label}”, or from anxiety, the need to prove yourself, fear of missing out and outside pressure.",
+        "Step two: any decision that affects long-term direction, pricing or partnerships should not be made on the spot when pressure is at its highest.",
+        "Step three: write commitments as a clearly bounded scope, period, deliverables and exit conditions, rather than a vague “I can do it.”",
     ]
     if _has_gate(chart, 29):
-        bullets.append("如果 29 号闸门被激活，尤其要防止一时答应后长期被错误项目绑定。")
+        bullets.append("If Gate 29 is activated, be especially careful not to say yes in the moment and then be bound to the wrong project long-term.")
     else:
-        bullets.append("即使没有强承诺主题被激活，也要避免用短期热度替代长期方向判断。")
-    bullets.append("真正要练的不是更努力，而是在承诺前识别误判链有没有启动。")
+        bullets.append("Even if no strong commitment theme is activated, avoid letting short-term excitement replace judgment about long-term direction.")
+    bullets.append("What you really need to practice is not working harder, but recognizing, before you commit, whether the misjudgment chain has started.")
     return ReadingSection(
         key="career-distortion-loop",
-        title="职业误判环路",
+        title="Career Misjudgment Loop",
         summary=(
-            f"{loop}。这会形成一个很隐蔽的职业陷阱：你不是做不成，而是可能把不属于你的事也做得很认真。"
+            f"{loop}. This creates a very hidden career trap: it is not that you cannot succeed, but that you may do things that do not belong to you very conscientiously."
         ),
         bullets=tuple(bullets),
         sources=_sources(
@@ -276,27 +276,27 @@ def _distortion_loop_section(chart: HumanDesignChart) -> ReadingSection:
 def _direction_filter_section(chart: HumanDesignChart) -> ReadingSection:
     authority_label = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     bullets = [
-        f"权威门槛：这件事能不能通过「{authority_label}」确认，而不是头脑觉得应该。",
-        "承诺门槛：如果它要你持续做两三年，你是否仍然愿意把生命力投进去。",
-        "资产门槛：它能不能沉淀成产品、内容、方法、客户信任、数据或系统。",
-        "表达门槛：它是否允许你用作品和结构说话，而不是长期逼你临场表演。",
-        "关系门槛：它能不能进入你的信任网络，让机会通过正确的人和场域放大。",
-        "代价门槛：它是否长期触发证明、赶快、怕错过和过度承诺。",
+        f"Authority threshold: can this be confirmed through “{authority_label}”, rather than the mind thinking you should?",
+        "Commitment threshold: if it asks you to keep doing it for two or three years, would you still be willing to put your life force into it?",
+        "Asset threshold: can it be built up into products, content, methods, client trust, data or systems?",
+        "Expression threshold: does it let you speak through your work and structure, instead of forcing you to perform on the spot long-term?",
+        "Relationship threshold: can it enter your network of trust, so opportunities get amplified through the right people and fields?",
+        "Cost threshold: does it keep triggering proving yourself, rushing, fear of missing out and over-commitment?",
     ]
     if _has_channel(chart, "02-14"):
         summary = (
-            "你选方向不能只看前景和收入，要先看它是否配得上 02-14 的长期资源投放。"
-            "对你来说，错误方向的机会越大，损耗越大。"
+            "When you choose a direction you cannot look only at prospects and income; first check whether it is worthy of the long-term resource investment of 02-14."
+            "For you, the bigger the opportunity in the wrong direction, the bigger the loss."
         )
-        bullets.insert(1, "资源门槛：它是否值得 02-14 持续投放时间、钱、人、注意力和执行力。")
+        bullets.insert(1, "Resource threshold: is it worth 02-14 continually investing time, money, people, attention and execution?")
     else:
         summary = (
-            "你选方向不能只看前景和收入，要先看它是否符合你的权威、人生角色、已定义中心和真实通道。"
-            "对你来说，错误方向的机会越大，后续修正成本越高。"
+            "When you choose a direction you cannot look only at prospects and income; first check whether it fits your authority, profile, defined centers and real channels."
+            "For you, the bigger the opportunity in the wrong direction, the higher the cost of correcting it later."
         )
     return ReadingSection(
         key="career-direction-filter",
-        title="方向筛选门槛",
+        title="Direction Screening Thresholds",
         summary=summary,
         bullets=tuple(bullets),
         sources=_sources(
@@ -329,7 +329,7 @@ def _profile_has_line(chart: HumanDesignChart, line: int) -> bool:
 
 
 def _channel_summary(chart: HumanDesignChart) -> str:
-    return ", ".join(channel.code for channel in chart.channels) or "无固定通道"
+    return ", ".join(channel.code for channel in chart.channels) or "No fixed channels"
 
 
 def _channel_source_items(chart: HumanDesignChart) -> tuple[tuple[str, object], ...]:

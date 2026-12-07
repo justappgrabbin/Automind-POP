@@ -69,7 +69,7 @@ class NominatimLocationResolver:
 
         if not payload:
             raise InputNormalizationError(
-                f"无法解析出生地点：{query}。请补充更完整的城市/地区/国家信息，或直接传入 --timezone。"
+                f"Could not resolve the birth place: {query}. Please add more complete city/region/country information, or pass --timezone directly."
             )
 
         item = payload[0]
@@ -143,7 +143,7 @@ def normalize_birth_time_range(
     location_resolver: LocationResolver | None = None,
 ) -> NormalizedBirthRange:
     if interval_minutes <= 0:
-        raise InputNormalizationError("区间采样间隔必须大于 0 分钟。")
+        raise InputNormalizationError("The range sampling interval must be greater than 0 minutes.")
 
     _, start_value = _coerce_birth_time(start_birth_time)
     _, end_value = _coerce_birth_time(end_birth_time)
@@ -161,7 +161,7 @@ def normalize_birth_time_range(
     localized_start = _localize_datetime(start_value, resolved.timezone_name)
     localized_end = _localize_datetime(end_value, resolved.timezone_name)
     if localized_end < localized_start:
-        raise InputNormalizationError("出生时间区间的结束时间不能早于开始时间。")
+        raise InputNormalizationError("The end of the birth-time range cannot be earlier than the start.")
 
     samples = tuple(
         _build_normalized_sample(sample_time, resolved)
@@ -203,14 +203,14 @@ def _build_normalized_sample(
 def _validate_range_endpoints(start_value: datetime, end_value: datetime) -> None:
     if (start_value.tzinfo is None) != (end_value.tzinfo is None):
         raise InputNormalizationError(
-            "区间开始和结束时间必须同时带时区，或同时不带时区。"
+            "The range start and end times must both have a time zone, or both have none."
         )
     if start_value.tzinfo is not None and end_value.tzinfo is not None:
         start_offset = start_value.utcoffset()
         end_offset = end_value.utcoffset()
         if start_offset != end_offset:
             raise InputNormalizationError(
-                "带显式 offset 的区间开始和结束时间当前必须使用同一个 offset；若跨 DST，改用无 offset 时间并配合 --timezone。"
+                "Range start and end times with an explicit offset currently must use the same offset; if the range crosses DST, use times without an offset together with --timezone."
             )
 
 
@@ -246,7 +246,7 @@ def _resolve_timezone(
 
     if birth_time.tzinfo is not None:
         if timezone_name or has_location_hint:
-            warnings.append("出生时间已包含 UTC offset，额外的地点或时区提示未参与计算。")
+            warnings.append("The birth time already includes a UTC offset; the extra place or time zone hint was not used in the calculation.")
         tz_name = _tz_display_name(birth_time)
         return ResolvedTimezone(
             timezone_name=tz_name,
@@ -258,7 +258,7 @@ def _resolve_timezone(
     if timezone_name:
         _load_zoneinfo(timezone_name)
         if has_location_hint:
-            warnings.append("已优先使用明确传入的时区，地点信息仅保留为参考。")
+            warnings.append("The explicitly provided time zone was used first; the place information is kept only for reference.")
         return ResolvedTimezone(
             timezone_name=timezone_name,
             source_precision="timezone-name",
@@ -268,13 +268,13 @@ def _resolve_timezone(
 
     if has_location_hint:
         if not city:
-            raise InputNormalizationError("使用地点解析时区时，至少需要提供 --city。")
+            raise InputNormalizationError("When resolving the time zone from a place, at least --city must be provided.")
         resolver = _coerce_location_resolver(location_resolver)
         location = resolver.resolve(city=city, region=region, country=country)
         resolved_timezone_name = _resolve_timezone_from_coordinates(location)
         if not country:
-            warnings.append("地点解析未提供国家信息，结果可能存在歧义。")
-        warnings.append("当前 UTC 时间来自地点推断出的 IANA 时区；夏令时和历史时区规则已按该时区计算。")
+            warnings.append("No country was provided for place resolution; the result may be ambiguous.")
+        warnings.append("The current UTC time comes from the IANA time zone inferred from the place; daylight saving time and historical time zone rules have been calculated for that zone.")
         return ResolvedTimezone(
             timezone_name=resolved_timezone_name,
             source_precision="city-resolved",
@@ -282,7 +282,7 @@ def _resolve_timezone(
             location=location,
         )
 
-    warnings.append("出生时间未提供时区，当前按 UTC 处理；这会影响人类图结果精度。")
+    warnings.append("No time zone was provided for the birth time, so it is currently treated as UTC; this affects the precision of the Human Design result.")
     return ResolvedTimezone(
         timezone_name="UTC",
         source_precision="assumed-utc",
@@ -315,7 +315,7 @@ def _resolve_timezone_from_coordinates(location: InputLocation) -> str:
     timezone_name = payload.get("timeZone")
     if not timezone_name:
         raise InputNormalizationError(
-            f"地点已解析，但无法确定时区：{location.query}。请改用 --timezone 明确指定 IANA 时区。"
+            f"The place was resolved, but the time zone could not be determined: {location.query}. Please use --timezone to specify the IANA time zone explicitly."
         )
     return timezone_name
 
@@ -331,7 +331,7 @@ def _load_zoneinfo(timezone_name: str) -> ZoneInfo:
         return ZoneInfo(timezone_name)
     except ZoneInfoNotFoundError as exc:
         raise InputNormalizationError(
-            f"无法识别时区：{timezone_name}。请传入合法的 IANA 时区，例如 Asia/Shanghai。"
+            f"Unrecognized time zone: {timezone_name}. Please pass a valid IANA time zone, for example America/Los_Angeles."
         ) from exc
 
 

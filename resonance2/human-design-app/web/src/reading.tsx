@@ -15,21 +15,21 @@ const bannedMetaPhrases = [
   "chart facts",
   "chart_facts",
   "reading context",
-  "专业信息必须",
-  "专业依据必须",
-  "回到图表事实",
-  "方便后续",
-  "知识原子",
-  "门线解读",
-  "产品价值",
-  "系统有没有编造",
-  "当前解读地图",
+  "Professional information must",
+  "The professional basis must",
+  "return to the chart facts",
+  "to make it easier later",
+  "Knowledge atoms",
+  "gate and line interpretation",
+  "product value",
+  "Did the system make anything up",
+  "Current interpretation map",
   "当前图表事实",
-  "可引用解读上下文",
+  "Citable interpretation context",
   "本轮历史",
   "本次任务",
-  "本次图表事实",
-  "用户当前展开的条目",
+  "Chart facts for this session",
+  "Item the user is currently expanding",
   "白名单之外",
   "prompt",
   "fallback",
@@ -76,24 +76,24 @@ export function splitParagraphs(text: string): string[] {
 function simplifyMainParagraph(text: string): string {
   return (text.match(/[^。！？!?]+[。！？!?]?/g) ?? [text])
     .map((sentence) => sentence.trim())
-    .filter((sentence) => !/(已定义.{0,8}中心|开放.{0,8}中心|闸门)/.test(sentence))
+    .filter((sentence) => !/(已定义.{0,8}Center|开放.{0,8}Center|闸门)/.test(sentence))
     .join("")
     .trim();
 }
 
 function useExactAuthorityName(text: string, chart: SavedChartResponse): string {
   const labelByCode: Record<string, string> = {
-    sacral: "荐骨权威",
-    "solar-plexus": "情绪权威",
-    emotional: "情绪权威",
-    splenic: "脾权威",
-    ego: "意志力权威",
-    "ego-manifested": "意志力权威",
-    "ego-projected": "意志力权威",
-    "self-projected": "自我投射权威",
-    mental: "环境权威",
-    "outer-authority": "环境权威",
-    lunar: "月亮权威"
+    sacral: "Sacral Authority",
+    "solar-plexus": "Emotional Authority",
+    emotional: "Emotional Authority",
+    splenic: "Splenic Authority",
+    ego: "Ego Authority",
+    "ego-manifested": "Ego Authority",
+    "ego-projected": "Ego Authority",
+    "self-projected": "Self-Projected Authority",
+    mental: "Environmental Authority",
+    "outer-authority": "Environmental Authority",
+    lunar: "Lunar Authority"
   };
   const source = labelByCode[chart.chart.summary.authority.code];
   const exact = chart.display_summary.authority_professional;
@@ -108,7 +108,7 @@ function useExactAuthorityName(text: string, chart: SavedChartResponse): string 
 export function buildLocalMainReading(chart: SavedChartResponse): MainReadingResponse {
   const summary = chart.display_summary;
   return {
-    l1: `你是${summary.type}。先按「${summary.strategy}」进入事情，再用 ${summary.authority_professional} 确认是否继续。`,
+    l1: `你是${summary.type}。先按「${summary.strategy}」进入事情，再用 ${summary.authority_professional} to confirm whether to continue.`,
     l2: [
       `你是${summary.type}，人生角色是${summary.profile}。真正值得观察的，不是标签本身，而是什么事情会让你越做越有力，什么事情会让你越做越拧。`,
       `遇到机会时，先按「${summary.strategy}」进入现实，再用 ${summary.authority_professional} 确认要不要继续。进入机会和作出决定，是两件不同的事。`,
@@ -296,7 +296,7 @@ export function ReadingFlow({ chart, reading, onReset }: ReadingFlowProps) {
   return (
     <div className={chatOpen ? "reading-shell chat-open" : "reading-shell"}>
       <header className="reading-topbar">
-        <button type="button" className="brand-button" onClick={returnToChart}>人类图 <span>{PUBLIC_VERSION}</span></button>
+        <button type="button" className="brand-button" onClick={returnToChart}>Human Design <span>{PUBLIC_VERSION}</span></button>
         <div className="topbar-actions">
           <button type="button" className="chat-nav-button" onClick={() => openConsultation()}>和咨询师聊聊</button>
           <button type="button" className="text-button" onClick={onReset}>重新排盘</button>
@@ -368,11 +368,11 @@ function BodyGraph({ chart }: { chart: SavedChartResponse }) {
 function CoreFacts({ chart }: { chart: SavedChartResponse }) {
   const summary = chart.display_summary;
   const facts = [
-    { label: "类型", value: summary.type, explanation: typeExplanation(chart.chart.summary.type.code) },
+    { label: "Type", value: summary.type, explanation: typeExplanation(chart.chart.summary.type.code) },
     { label: "行动方式", value: summary.strategy, explanation: strategyExplanation(chart.chart.summary.strategy.code) },
     { label: "Authority", value: summary.authority_professional, explanation: authorityExplanation(chart.chart.summary.authority.code) },
-    { label: "人生角色", value: summary.profile, explanation: profileExplanation(chart.chart.summary.profile.code) },
-    { label: "定义", value: summary.definition, explanation: definitionExplanation(chart.chart.summary.definition.code) },
+    { label: "Profile", value: summary.profile, explanation: profileExplanation(chart.chart.summary.profile.code) },
+    { label: "Definition", value: summary.definition, explanation: definitionExplanation(chart.chart.summary.definition.code) },
     {
       label: "人生主题",
       value: summary.incarnation_cross,
@@ -640,9 +640,9 @@ function cleanLines(lines: string[]): string[] {
 function defaultReports(): MainReadingResponse["explore"] {
   return [
     { key: "body", title: "身体", hint: "怎样做决定、使用能量、从压力里回来" },
-    { key: "talent", title: "天赋", hint: "什么能力最值得练成你的代表作" },
+    { key: "talent", title: "gifts", hint: "什么能力最值得练成你的代表作" },
     { key: "wealth", title: "财富", hint: "怎样创造价值、定价并守住承诺边界" },
-    { key: "relationship", title: "关系", hint: "你怎样靠近一个人，又不丢掉自己" },
+    { key: "relationship", title: "relationships", hint: "你怎样靠近一个人，又不丢掉自己" },
     { key: "mission", title: "人生方向", hint: "你的生命主线怎样落到日常选择里" }
   ];
 }

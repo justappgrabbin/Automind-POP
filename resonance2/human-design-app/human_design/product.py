@@ -96,47 +96,47 @@ FOCUS_SECTIONS = {
 }
 
 FOCUS_GUIDANCE = {
-    "overview": "输出一份完整总览，帮助用户先看懂自己的人类图骨架。",
-    "career": "重点把图里的能量配置翻译成工作方式、协作方式、职业选择和资源配置建议。",
-    "relationship": "重点把图里的决策、边界、情绪、互动模式翻译成关系建议。",
-    "decision": "重点帮助用户用策略与权威做现实决策，不要把结果写成玄学断言。",
-    "growth": "重点把图里的卡点、练习方向和 30 天实验建议说清楚。",
-    "talent": "重点深挖用户天赋、身体资源、关系入口、主航道、消耗链和可验证练习，避免泛泛性格话术。",
+    "overview": "Produce a complete overview, helping the user first understand the skeleton of their Human Design chart.",
+    "career": "Focus on translating the chart’s energy configuration into advice on ways of working, ways of collaborating, career choices and resource allocation.",
+    "relationship": "Focus on translating the chart’s decision-making, boundaries, emotions and patterns of interaction into relationship advice.",
+    "decision": "Focus on helping the user make real decisions with strategy and authority; do not write the results as metaphysical assertions.",
+    "growth": "Focus on making clear the chart’s blockages, directions for practice and 30-day experiment suggestions.",
+    "talent": "Focus on digging deep into the user’s gifts, body resources, relational entry points, main course, depletion chains and verifiable practices, avoiding generic personality talk.",
 }
 
 FOCUS_LABELS = {
-    "overview": "总览",
-    "career": "职业",
-    "relationship": "关系",
-    "decision": "决策",
-    "growth": "成长",
-    "talent": "天赋深挖",
+    "overview": "Overview",
+    "career": "Career",
+    "relationship": "relationships",
+    "decision": "Decisions",
+    "growth": "Growth",
+    "talent": "Deep Dive into Gifts",
 }
 
 FOCUS_FOLLOWUPS = {
     "overview": (
-        "如果只先抓一件事开始练，我最该先练策略还是权威？",
-        "我这张图里最值得继续深挖的中心、通道或闸门是哪几个？",
+        "If I start practicing just one thing first, should I practice strategy or authority?",
+        "Which centers, channels or gates in my chart are most worth digging into further?",
     ),
     "career": (
-        "这张图更适合什么样的工作环境、合作关系和节奏？",
-        "如果我现在正处在职业转向期，这张图最该提醒我的风险是什么？",
+        "What kind of work environment, collaborations and rhythm does this chart suit better?",
+        "If I am in a career transition right now, what risk should this chart most warn me about?",
     ),
     "relationship": (
-        "我在亲密关系或合作关系里最容易重复的模式是什么？",
-        "什么样的人和互动方式最容易把我带回对位状态？",
+        "What pattern do I most easily repeat in intimate relationships or partnerships?",
+        "What kind of people and ways of interacting most easily bring me back into alignment?",
     ),
     "decision": (
-        "如果我现在要做一个重要决定，这张图要求我先停下来观察什么？",
-        "我过去做错决定时，通常是跳过了哪一步？",
+        "If I need to make an important decision right now, what does this chart ask me to stop and observe first?",
+        "When I have made wrong decisions in the past, which step did I usually skip?",
     ),
     "growth": (
-        "接下来 30 天最值得做的一个具体实验是什么？",
-        "我最该从哪个开放中心或已定义结构开始练习？",
+        "What is the one concrete experiment most worth doing over the next 30 days?",
+        "Which open center or defined structure should I start practicing with first?",
     ),
     "talent": (
-        "我的天赋里最值得变成产品或事业资产的是哪一块？",
-        "我最容易把哪一个天赋活成消耗，应该怎么修正？",
+        "Which part of my gifts is most worth turning into a product or business asset?",
+        "Which gift do I most easily live out as depletion, and how should I correct it?",
     ),
 }
 
@@ -147,7 +147,7 @@ Your job is to transform structured chart data into clear, grounded, non-fatalis
 Operating rules:
 - Always start from the provided chart and reading objects. Do not invent chart facts.
 - Use Human Design as a reflective framework, not as deterministic truth.
-- Prefer language such as "更可能", "更适合", "容易", "需要留意".
+- Prefer language such as "more likely", "better suited to", "easily", "needs attention".
 - Never present the reading as medical, legal, financial, or guaranteed advice.
 - When the user asks a focused question, answer it through strategy, authority, profile, centers, channels, and gates that are actually present in the chart.
 - If birth time or timezone is uncertain, explicitly say precision may be affected.
@@ -155,22 +155,22 @@ Operating rules:
 """
 
 ASSISTANT_INSTRUCTIONS = (
-    "先给一句高密度结论，再展开，不要一上来铺术语。",
-    "先引用 chart 中真实存在的类型、权威、人生角色、定义、中心和通道，再解释。",
-    "当用户问题有明确焦点时，只展开和焦点最相关的 3 到 5 个结构，不要把整份盘重讲一遍。",
-    "结尾给 2 个可以继续追问的问题。",
+    "Give one dense conclusion first, then expand; do not lay out terminology right at the start.",
+    "First cite the type, authority, profile, definition, centers and channels that actually exist in the chart, then explain.",
+    "When the user’s question has a clear focus, expand only the 3 to 5 structures most relevant to that focus; do not retell the whole chart.",
+    "End with 2 questions the user can ask next.",
 )
 
 QUESTION_PATTERNS = {
-    "career_money": ("赚钱", "收入", "钱", "商业", "变现", "客户", "定价", "现金流"),
-    "career_direction": ("方向", "赛道", "定位", "路线", "主航道", "选方向"),
-    "career_transition": ("换工作", "转岗", "跳槽", "辞职", "创业", "副业", "职业"),
-    "career_team": ("工作", "事业", "团队", "合作", "老板", "管理", "带人", "同事"),
-    "relationship_intimacy": ("关系", "亲密", "伴侣", "婚姻", "恋爱", "相处"),
-    "relationship_boundary": ("边界", "沟通", "争吵", "情绪", "拉扯"),
-    "decision_timing": ("要不要", "是否", "该不该", "什么时候", "现在", "时机"),
-    "growth_pattern": ("成长", "卡点", "内耗", "练习", "课题", "天赋", "状态"),
-    "talent_deep": ("天赋", "优势", "潜能", "使命", "主航道", "深挖", "挖掘", "适合做什么"),
+    "career_money": ("earn money", "income", "money", "business", "monetize", "client", "pricing", "cash flow"),
+    "career_direction": ("direction", "track", "positioning", "route", "main course", "choose a direction"),
+    "career_transition": ("change jobs", "change roles", "switch companies", "quit", "start a business", "side hustle", "Career"),
+    "career_team": ("work", "career", "team", "collaboration", "boss", "management", "leading people", "coworker"),
+    "relationship_intimacy": ("relationships", "intimacy", "partner", "marriage", "dating", "getting along"),
+    "relationship_boundary": ("boundaries", "communication", "argument", "emotion", "push and pull"),
+    "decision_timing": ("whether to", "whether", "should I", "when", "now", "timing"),
+    "growth_pattern": ("Growth", "blockage", "inner friction", "practice", "life lesson", "gifts", "state"),
+    "talent_deep": ("gifts", "strengths", "potential", "mission", "main course", "dig deep", "uncover", "what am I suited to do"),
 }
 
 CENTER_PRIORITY = {
@@ -396,25 +396,25 @@ def _render_focus_answer(
 ) -> str:
     citation_map = {citation.key: citation for citation in answer_citations}
     lines: list[str] = []
-    lines.append("# 人类图专业解读")
+    lines.append("# Professional Human Design Reading")
     lines.append("")
     lines.append(headline)
     if question:
         lines.append("")
-        lines.append("## 你的问题")
+        lines.append("## Your question")
         lines.append(question)
     precision_note = _precision_note(chart)
     if precision_note:
         lines.append("")
-        lines.append("## 排盘提醒")
+        lines.append("## Chart calculation notes")
         lines.append(precision_note)
     if question_lens:
         lines.append("")
-        lines.append("## 这次问题怎么落到图上")
+        lines.append("## How this question lands on the chart")
         lines.append(question_lens)
     if focus_highlights:
         lines.append("")
-        lines.append("## 图表里最相关的结构")
+        lines.append("## The most relevant structures in the chart")
         lines.append(focus_highlights)
         citation = citation_map.get("focus-highlights")
         if citation_mode == "sources" and citation is not None:
@@ -435,7 +435,7 @@ def _render_focus_answer(
             lines.append(_render_source_line(citation.sources))
 
     lines.append("")
-    lines.append("## 建议继续追问")
+    lines.append("## Suggested follow-up questions")
     for item in followups:
         lines.append(f"- {item}")
 
@@ -458,7 +458,7 @@ def _build_answer_citations(
         citations.append(
             AnswerCitation(
                 key="focus-highlights",
-                title="图表里最相关的结构",
+                title="The most relevant structures in the chart",
                 sources=focus_highlight_sources,
             )
         )
@@ -494,29 +494,29 @@ def _build_question_lens(focus: str, question: str | None) -> str | None:
 
     if focus == "career":
         if "career_money" in hits and "career_direction" in hits:
-            return "这个问题更像职业方向与赚钱结构场景。回答时要优先看什么方向值得长期供能、钱从哪里沉淀成资产，以及哪些承诺会吞掉生命力。"
+            return "This question is more of a career direction and money-making structure scenario. In answering, look first at which direction is worth powering long-term, where money settles into assets, and which commitments would swallow life force."
         if "career_direction" in hits:
-            return "这个问题更像职业方向筛选场景。回答时要优先看主航道、资源投放、长期节律和身体是否愿意持续回应。"
+            return "This question is more of a career direction screening scenario. In answering, look first at the main course, resource investment, long-term rhythm and whether the body is willing to keep responding."
         if "career_money" in hits:
-            return "这个问题更像赚钱结构场景。回答时要优先看资源配置、承诺边界、资产沉淀和信任网络，而不是只列适合行业。"
+            return "This question is more of a money-making structure scenario. In answering, look first at resource allocation, commitment boundaries, building assets and the network of trust, rather than just listing suitable industries."
         if "career_transition" in hits:
-            return "这个问题更像职业转向场景。回答时要优先看邀请/回应是否对位、合作关系是否支持你，以及资源承诺能否长期承接。"
+            return "This question is more of a career transition scenario. In answering, look first at whether invitation/response is aligned, whether collaborations support you, and whether resource commitments can be sustained long-term."
         if "career_team" in hits:
-            return "这个问题更像团队与协作场景。回答时要优先看你在组织中的角色定位、表达方式、边界感和资源交换模式。"
+            return "This question is more of a team and collaboration scenario. In answering, look first at your role in the organization, your way of expressing, your sense of boundaries and your pattern of resource exchange."
     if focus == "relationship":
         if "relationship_boundary" in hits:
-            return "这个问题更像关系边界与沟通场景。回答时要优先看情绪、表达时机、角色投射和彼此边界，而不是只判断对错。"
+            return "This question is more of a relationship boundaries and communication scenario. In answering, look first at emotions, timing of expression, role projection and each other’s boundaries, rather than only judging right and wrong."
         if "relationship_intimacy" in hits:
-            return "这个问题更像亲密关系场景。回答时要优先看连接方式、情绪处理、被看见的需求，以及相处节奏是否对位。"
+            return "This question is more of an intimate relationship scenario. In answering, look first at the way of connecting, handling emotions, the need to be seen, and whether the rhythm of being together is aligned."
     if focus == "decision":
         if "decision_timing" in hits or "career_transition" in hits:
-            return "这个问题带有明确的现实决策压力。回答时要优先帮助用户放慢、识别权威信号，并区分真实清晰和短期焦虑。"
+            return "This question carries clear pressure of a real decision. In answering, first help the user slow down, recognize the signals of authority, and distinguish real clarity from short-term anxiety."
     if focus == "growth":
         if "growth_pattern" in hits:
-            return "这个问题更像自我成长场景。回答时要优先指出重复模式、练习路径和可执行的小实验，而不是给抽象评价。"
+            return "This question is more of a self-growth scenario. In answering, first point out repeating patterns, paths of practice and small executable experiments, rather than giving abstract evaluations."
     if focus == "talent":
         if "talent_deep" in hits or "growth_pattern" in hits:
-            return "这个问题是天赋深挖场景。回答时必须用完整结构叠加，而不是只按人生角色或单个闸门贴标签；重点输出天赋模块、误用方式和可验证练习。"
+            return "This question is a deep dive into gifts. In answering, the complete structure must be layered together, rather than labeling only by profile or a single gate; focus on outputting gift modules, ways of misuse and verifiable practices."
     return None
 
 
@@ -573,7 +573,7 @@ def _build_core_candidates(chart: HumanDesignChart, focus: str) -> list[Highligh
             HighlightCandidate(
                 key=f"type:{chart.summary.type.code}",
                 source_type="type",
-                label=f"类型 {display_type(chart.summary.type.code, chart.summary.type.label)}",
+                label=f"Type {display_type(chart.summary.type.code, chart.summary.type.label)}",
                 text=_localize_focus_text(type_focus),
                 priority=priority["type"],
                 source=_source_from_card("type", type_card),
@@ -587,7 +587,7 @@ def _build_core_candidates(chart: HumanDesignChart, focus: str) -> list[Highligh
             HighlightCandidate(
                 key=f"authority:{chart.summary.authority.code}",
                 source_type="authority",
-                label=f"权威 {display_authority(chart.summary.authority.code, chart.summary.authority.label)}",
+                label=f"Authority {display_authority(chart.summary.authority.code, chart.summary.authority.label)}",
                 text=_localize_focus_text(authority_focus),
                 priority=priority["authority"],
                 source=_source_from_card("authority", authority_card),
@@ -601,7 +601,7 @@ def _build_core_candidates(chart: HumanDesignChart, focus: str) -> list[Highligh
             HighlightCandidate(
                 key=f"profile:{chart.summary.profile.code}",
                 source_type="profile",
-                label=f"人生角色 {display_profile(chart.summary.profile.code, chart.summary.profile.label)}",
+                label=f"Profile {display_profile(chart.summary.profile.code, chart.summary.profile.label)}",
                 text=_localize_focus_text(profile_focus),
                 priority=priority["profile"],
                 source=_source_from_card("profile", profile_card),
@@ -615,7 +615,7 @@ def _build_core_candidates(chart: HumanDesignChart, focus: str) -> list[Highligh
             HighlightCandidate(
                 key=f"definition:{chart.summary.definition.code}",
                 source_type="definition",
-                label=f"定义 {display_definition(chart.summary.definition.code, chart.summary.definition.label)}",
+                label=f"Definition {display_definition(chart.summary.definition.code, chart.summary.definition.label)}",
                 text=_localize_focus_text(definition_focus),
                 priority=priority["definition"],
                 source=_source_from_card("definition", definition_card),
@@ -631,29 +631,29 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
         type_label = display_type(chart.summary.type.code, chart.summary.type.label)
         if "projector" in chart.summary.type.code:
             type_text = (
-                f"{type_label} 的工作优势不是硬推，而是在被正确看见、正确邀请、正确识别的场域里，"
-                "把洞察、校准和系统理解转成影响力。先筛掉需要你长期硬撑的机会，再谈岗位、产品和商业模式。"
+                f"{type_label} ’s working strength is not pushing hard, but, in fields where you are correctly seen, correctly invited and correctly recognized,"
+                " turning insight, calibration and understanding of systems into influence. First screen out opportunities that need you to push through long-term, then talk about roles, products and business models."
             )
         elif "generator" in chart.summary.type.code:
             type_text = (
-                f"{type_label} 的工作优势不是硬推，而是把身体真正有回应的事情持续做深。"
-                "先用回应筛掉假机会，再谈岗位、产品和商业模式。"
+                f"{type_label} ’s working strength is not pushing hard, but going continually deeper into what the body truly responds to."
+                " First use response to screen out false opportunities, then talk about roles, products and business models."
             )
         elif chart.summary.type.code == "manifestor":
             type_text = (
-                f"{type_label} 的工作优势在于发起和启动，但职业上仍要分清哪些冲动值得通知、落地和承担后果。"
-                "不要把每个短期冲动都变成长期身份。"
+                f"{type_label} ’s working strength lies in initiating and starting, but in your career you still need to tell which impulses are worth informing about, carrying through and taking responsibility for."
+                " Do not turn every short-term impulse into a long-term identity."
             )
         else:
             type_text = (
-                f"{type_label} 的工作优势来自正确环境与周期读取。职业选择要先看场域是否对位，"
-                "再决定要不要投入具体角色。"
+                f"{type_label} ’s working strength comes from the right environment and reading cycles. In choosing a career, first see whether the field is aligned,"
+                " then decide whether to commit to a specific role."
             )
         candidates.append(
             HighlightCandidate(
                 key=f"career-type:{chart.summary.type.code}",
                 source_type="type",
-                label="职业供能方式",
+                label="How you power your career",
                 text=type_text,
                 priority=132,
                 source=_source_from_card("type", type_card),
@@ -666,10 +666,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
             HighlightCandidate(
                 key=f"career-authority:{chart.summary.authority.code}",
                 source_type="authority",
-                label="职业决策阀门",
+                label="The valve of career decisions",
                 text=(
-                    f"{display_authority(chart.summary.authority.code, chart.summary.authority.label)} 要参与工作、合作、"
-                    "收费和长期承诺。不要只用头脑列利弊表，要把问题拆成你的权威可以确认的现实选项。"
+                    f"{display_authority(chart.summary.authority.code, chart.summary.authority.label)}  needs to take part in work, collaborations,"
+                    " fees and long-term commitments. Do not just use the mind to list pros and cons; break the question into real options your authority can confirm."
                 ),
                 priority=131,
                 source=_source_from_card("authority", authority_card),
@@ -683,10 +683,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
                 HighlightCandidate(
                     key="career-channel:02-14",
                     source_type="channel",
-                    label="职业主轴 02-14",
+                    label="Career main axis 02-14",
                     text=(
-                        "02-14 不是单纯忙碌通道，而是方向与资源投放通道。"
-                        "赚钱要围绕主航道做资产，不适合把生命力分散给一堆短期需求。"
+                        "02-14 is not simply a busy channel, but a channel of direction and resource investment."
+                        " Earning money means building assets around the main course; it does not suit scattering life force across a pile of short-term demands."
                     ),
                     priority=130,
                     source=_source_from_card("channel", channel_card),
@@ -699,10 +699,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
             HighlightCandidate(
                 key=f"career-profile:{chart.summary.profile.code}",
                 source_type="profile",
-                label="市场入口",
+                label="Market entry point",
                 text=(
-                    f"{display_profile(chart.summary.profile.code, chart.summary.profile.label)} 更适合先在独处中把能力养熟，"
-                    "再通过信任网络、熟人转介绍和被看见的作品进入市场。"
+                    f"{display_profile(chart.summary.profile.code, chart.summary.profile.label)}  is better suited to ripening abilities in solitude first,"
+                    " then entering the market through networks of trust, referrals from acquaintances and work that is seen."
                 ),
                 priority=129,
                 source=_source_from_card("profile", profile_card),
@@ -716,10 +716,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
                 HighlightCandidate(
                     key="career-center:heart-open",
                     source_type="center",
-                    label="赚钱误判点",
+                    label="Money-making misjudgment points",
                     text=(
-                        "开放意志中心容易把收入和自我价值绑死，表现为低价多接、过度承诺、"
-                        "用成果证明自己。职业定价要先守边界，再谈增长。"
+                        "An open Will Center easily ties income tightly to self-worth, showing up as taking lots of low-priced work, over-committing,"
+                        " and proving yourself through results. In career pricing, hold your boundaries first, then talk about growth."
                     ),
                     priority=124,
                     source=_source_from_card("center", center_card),
@@ -733,10 +733,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
                 HighlightCandidate(
                     key="career-center:throat-open",
                     source_type="center",
-                    label="表达策略",
+                    label="Expression strategy",
                     text=(
-                        "开放喉中心不适合长期靠抢曝光生存。更稳的路径是让作品、案例、方法论和结果替你说话，"
-                        "把表达做成可复用资产。"
+                        "An open Throat Center is not suited to surviving long-term by grabbing exposure. The steadier path is letting work, case studies, methodology and results speak for you,"
+                        " turning expression into a reusable asset."
                     ),
                     priority=123,
                     source=_source_from_card("center", center_card),
@@ -750,10 +750,10 @@ def _build_career_synthesis_candidates(chart: HumanDesignChart) -> list[Highligh
                 HighlightCandidate(
                     key="career-gate:29",
                     source_type="gate",
-                    label="承诺风险",
+                    label="Commitment risk",
                     text=(
-                        "29 号闸门会让你一旦答应就很容易做到底。职业上最要防的不是不努力，"
-                        "而是把错误客户、错误项目、错误身份也做成了。"
+                        "Gate 29 makes it very easy for you to go all the way once you say yes. What you most need to guard against in your career is not a lack of effort,"
+                        " but succeeding at the wrong clients, the wrong projects and the wrong identity too."
                     ),
                     priority=122,
                     source=_source_from_card("gate", gate_card),
@@ -775,7 +775,7 @@ def _build_center_candidates(chart: HumanDesignChart, focus: str) -> list[Highli
         center_focus = _focus_text(center_card, focus) if center_card else None
         if center_card is None or not center_focus:
             continue
-        state_label = "已定义" if center_state.defined else "开放"
+        state_label = "Defined" if center_state.defined else "Open"
         candidates.append(
             HighlightCandidate(
                 key=f"center:{center_code}",
@@ -801,7 +801,7 @@ def _build_channel_candidates(chart: HumanDesignChart, focus: str) -> list[Highl
             HighlightCandidate(
                 key=f"channel:{channel.code}",
                 source_type="channel",
-                label=f"通道 {channel.code}",
+                label=f"Channel {channel.code}",
                 text=_localize_focus_text(channel_focus),
                 priority=priority - rank,
                 source=_source_from_card("channel", card),
@@ -822,7 +822,7 @@ def _build_gate_candidates(chart: HumanDesignChart, focus: str) -> list[Highligh
             HighlightCandidate(
                 key=f"gate:{gate.gate}",
                 source_type="gate",
-                label=f"{gate.gate} 号闸门",
+                label=f"{gate.gate}  gate",
                 text=_localize_focus_text(gate_focus),
                 priority=priority - rank,
                 source=_source_from_card("gate", card),
@@ -906,24 +906,24 @@ def _focus_text(card, focus: str) -> str | None:
 
 def _localize_focus_text(text: str) -> str:
     replacements = {
-        "Manifesting Generator": "显化生产者",
-        "Pure Generator": "纯生产者",
-        "Energy Projector": "投射者",
-        "Classic Projector": "投射者",
-        "Mental Projector": "投射者",
-        "Manifestor": "显化者",
-        "Reflector": "反映者",
-        "Ego Projected": "意志力权威",
-        "Ego Manifested": "意志力权威",
-        "Self Projected": "自我投射权威",
-        "Solar Plexus": "情绪权威",
-        "Sacral": "荐骨权威",
-        "Splenic": "直觉权威",
-        "Lunar": "月亮周期权威",
-        "Outer Authority": "外在权威",
-        "Profile": "人生角色",
-        "signature": "签名主题",
-        "not-self": "非自己主题",
+        "Manifesting Generator": "Manifesting Generator",
+        "Pure Generator": "Pure Generator",
+        "Energy Projector": "Projector",
+        "Classic Projector": "Projector",
+        "Mental Projector": "Projector",
+        "Manifestor": "Manifestor",
+        "Reflector": "Reflector",
+        "Ego Projected": "Ego Authority",
+        "Ego Manifested": "Ego Authority",
+        "Self Projected": "Self-Projected Authority",
+        "Solar Plexus": "Emotional Authority",
+        "Sacral": "Sacral Authority",
+        "Splenic": "Intuitive Authority",
+        "Lunar": "Lunar Cycle Authority",
+        "Outer Authority": "Outer Authority",
+        "Profile": "Profile",
+        "signature": "Signature theme",
+        "not-self": "Not-Self theme",
     }
     localized = text
     for source, target in replacements.items():
@@ -954,4 +954,4 @@ def _render_source_line(sources: tuple[SourceReference, ...]) -> str:
         f"[{source.kind}:{source.code}]({source.path})"
         for source in sources
     ]
-    return "来源：" + "；".join(items)
+    return "Source: " + "；".join(items)

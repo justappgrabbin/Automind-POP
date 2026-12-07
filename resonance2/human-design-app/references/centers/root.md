@@ -4,10 +4,10 @@
 根中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义根中心会让压力转化为推动力的方式相对稳定，你往往擅长在压力中启动行动。
+A defined Root Center makes the way pressure turns into drive relatively stable; you are often good at starting action under pressure.
 
 ## 开放
-开放根中心会放大“赶快做完”的冲动。你的功课不是逃离压力，而是不替不属于你的压力买单。
+An open Root Center amplifies the urge to “hurry up and finish.” Your work is not to escape pressure, but not to pay for pressure that does not belong to you.
 
 ## Career
 工作里，根中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

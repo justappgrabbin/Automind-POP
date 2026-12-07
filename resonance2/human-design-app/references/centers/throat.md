@@ -4,10 +4,10 @@
 喉中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义喉中心让表达与外化路径较稳定，别人更容易感到你的声音是持续存在的。
+A defined Throat Center makes the path of expression and externalization steadier; others more easily feel your voice is consistently present.
 
 ## 开放
-开放喉中心时，你会对“被看见、被听见”更敏感。越急着证明存在感，越容易失真。
+With an open Throat Center you are more sensitive to “being seen, being heard.” The more you rush to prove your presence, the more easily you become distorted.
 
 ## Career
 工作里，喉中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

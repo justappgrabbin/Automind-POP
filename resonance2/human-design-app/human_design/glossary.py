@@ -1,4 +1,4 @@
-"""统一翻译层（单一数据源，确定性、零 LLM）。
+"""Unified translation layer (single data source, deterministic, zero LLM).
 
 所有用户可见出口必须经过这里的 display_* 函数：
 - 行星（代码/符号 → 中文名）
@@ -23,186 +23,186 @@ logger = logging.getLogger("human_design.glossary")
 # ---------------------------------------------------------------- 行星
 
 PLANET_LABELS = {
-    "sun": "太阳",
-    "earth": "地球",
-    "moon": "月亮",
-    "north-node": "北交点",
-    "south-node": "南交点",
-    "mercury": "水星",
-    "venus": "金星",
-    "mars": "火星",
-    "jupiter": "木星",
-    "saturn": "土星",
-    "uranus": "天王星",
-    "neptune": "海王星",
-    "pluto": "冥王星",
+    "sun": "Sun",
+    "earth": "Earth",
+    "moon": "Moon",
+    "north-node": "North Node",
+    "south-node": "South Node",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptune": "Neptune",
+    "pluto": "Pluto",
 }
 
 PLANET_SYMBOLS = {
-    "☉": "太阳",
-    "⊕": "地球",
-    "☽": "月亮",
-    "☊": "北交点",
-    "☋": "南交点",
-    "☿": "水星",
-    "♀": "金星",
-    "♂": "火星",
-    "♃": "木星",
-    "♄": "土星",
-    "⛢": "天王星",
-    "♅": "天王星",
-    "♆": "海王星",
-    "♇": "冥王星",
+    "☉": "Sun",
+    "⊕": "Earth",
+    "☽": "Moon",
+    "☊": "North Node",
+    "☋": "South Node",
+    "☿": "Mercury",
+    "♀": "Venus",
+    "♂": "Mars",
+    "♃": "Jupiter",
+    "♄": "Saturn",
+    "⛢": "Uranus",
+    "♅": "Uranus",
+    "♆": "Neptune",
+    "♇": "Pluto",
 }
 
-# 英文行星名 → 中文（pyhd 的 planet_label 可能是 "☉ Sun" 这类混合串）
+# 英文行星名 → 中文（pyhd 的 planet_label 可能是 "☉ Sun" 这类混合串)
 PLANET_EN_LABELS = {
-    "sun": "太阳",
-    "earth": "地球",
-    "moon": "月亮",
-    "north node": "北交点",
-    "south node": "南交点",
-    "mercury": "水星",
-    "venus": "金星",
-    "mars": "火星",
-    "jupiter": "木星",
-    "saturn": "土星",
-    "uranus": "天王星",
-    "neptune": "海王星",
-    "pluto": "冥王星",
+    "sun": "Sun",
+    "earth": "Earth",
+    "moon": "Moon",
+    "north node": "North Node",
+    "south node": "South Node",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
+    "neptune": "Neptune",
+    "pluto": "Pluto",
 }
 
 # ---------------------------------------------------------------- 面向（imprint）
 
 IMPRINT_LABELS = {
-    "design": "设计面（身体层）",
-    "personality": "人格面（意识层）",
+    "design": "Design (body layer)",
+    "personality": "Personality (conscious layer)",
 }
 
 IMPRINT_SHORT_LABELS = {
-    "design": "设计面",
-    "personality": "人格面",
+    "design": "Design",
+    "personality": "Personality",
 }
 
 # ---------------------------------------------------------------- 回路与通道类型
 
 CIRCUIT_GROUP_LABELS = {
-    "individual": "个体人回路",
-    "tribal": "社群人回路",
-    "collective": "集体人回路",
-    "integration": "整合回路",
+    "individual": "Individual circuit",
+    "tribal": "Tribal circuit",
+    "collective": "Collective circuit",
+    "integration": "Integration circuit",
 }
 
 CIRCUIT_GROUP_HINTS = {
-    "individual": "推动「与众不同」和突变的能量",
-    "tribal": "关于支持、契约、照顾彼此",
-    "collective": "关于分享经验、为众人探路",
-    "integration": "关于自我保存与本能整合",
+    "individual": "Energy that drives “being different” and mutation",
+    "tribal": "About support, agreements, and caring for one another",
+    "collective": "About sharing experience and finding the way for everyone",
+    "integration": "About self-preservation and instinctive integration",
 }
 
 CHANNEL_TYPE_LABELS = {
-    "projected": "投射型",
-    "generated": "生成型",
-    "manifested": "显示型",
-    "manifesting-generated": "显示生成型",
+    "projected": "Projected",
+    "generated": "Generated",
+    "manifested": "Manifested",
+    "manifesting-generated": "Manifesting-Generated",
 }
 
 # ---------------------------------------------------------------- 变量六项（全部白话）
 
 MOTIVATION_LABELS = {
-    "Fear": "恐惧",
-    "Hope": "希望",
-    "Desire": "渴望",
-    "Need": "需要",
-    "Guilt": "愧疚",
-    "Innocence": "纯真",
+    "Fear": "Fear",
+    "Hope": "Hope",
+    "Desire": "Desire",
+    "Need": "Need",
+    "Guilt": "Guilt",
+    "Innocence": "Innocence",
 }
 
 MOTIVATION_HINTS = {
-    "Fear": "你做事更多被「想守住什么」推动，先看清风险反而让你安心",
-    "Hope": "你做事更多被「盼着会更好」推动，希望感在，劲就在",
-    "Desire": "你做事更多被「想要」而非「害怕」推动",
-    "Need": "你做事更多被「真的需要」推动，可有可无的事很难让你上心",
-    "Guilt": "你容易被「我是不是亏欠了谁」推动，值得留意这股劲的来处",
-    "Innocence": "你状态最好的时候是不带算计地去做，越单纯越有力",
+    "Fear": "You are driven more by “wanting to protect something”; seeing the risks clearly first actually puts you at ease",
+    "Hope": "You are driven more by “hoping things will be better”; as long as there is hope, you have drive",
+    "Desire": "You are driven more by “wanting” than by “fear”",
+    "Need": "You are driven more by “what is truly needed”; things that are optional rarely hold your attention",
+    "Guilt": "You are easily driven by “do I owe someone something”; it is worth noticing where this drive comes from",
+    "Innocence": "You are at your best when you act without calculation; the simpler, the more powerful",
 }
 
 PERSPECTIVE_LABELS = {
-    "Smell": "直觉嗅觉",
-    "Taste": "品味分辨",
-    "Outer Vision": "外观全景",
-    "Inner Vision": "内在画面",
-    "Feeling": "感受",
-    "Touch": "贴近触感",
+    "Smell": "Intuitive smell",
+    "Taste": "Discernment of taste",
+    "Outer Vision": "Outer panorama",
+    "Inner Vision": "Inner picture",
+    "Feeling": "Feeling",
+    "Touch": "Close touch",
 }
 
 PERSPECTIVE_HINTS = {
-    "Smell": "你习惯先靠一种说不清的「气味感」判断对不对劲",
-    "Taste": "你习惯先分辨「合不合口味」，挑剔其实是你的天线",
-    "Outer Vision": "你习惯先扫一眼全景，把局面尽收眼底再说",
-    "Inner Vision": "你习惯先在心里成像，画面清楚了才觉得看懂了",
-    "Feeling": "你习惯先用感受去读一个人、一件事，而不是先讲道理",
-    "Touch": "你习惯靠得足够近、亲手碰过，才真正相信自己看到的",
+    "Smell": "You tend to judge whether something is off first by an indescribable “sense of smell”",
+    "Taste": "You tend to first discern “whether it suits your taste”; being picky is actually your antenna",
+    "Outer Vision": "You tend to scan the whole panorama first, taking in the entire situation before anything else",
+    "Inner Vision": "You tend to form an image in your mind first; only when the picture is clear do you feel you understand",
+    "Feeling": "You tend to read a person or a matter first by feeling, rather than by reasoning first",
+    "Touch": "You tend to only truly believe what you see once you are close enough and have touched it yourself",
 }
 
 COGNITION_LABELS = PERSPECTIVE_LABELS
 
 # Determination：pyhd 输出 "Touch, Calm" 这类完整串
 DETERMINATION_LABELS = {
-    "Appetite, Consecutive": "一次专注一样、按顺序来，身体最好消化",
-    "Appetite, Alternating": "换着花样来，身体反而吸收得好",
-    "Taste, Open": "口味开放、多尝多试，营养面宽一点更滋养你",
-    "Taste, Closed": "认准合适的就固定下来，重复反而养人",
-    "Thirst, Hot": "偏温热的饮食和环境更养你",
-    "Thirst, Cold": "偏清凉的饮食和环境更养你",
-    "Touch, Calm": "靠身体触感判断、需要安静不被打扰",
-    "Touch, Nervous": "身体敏感度高，有点动静反而帮你消化",
-    "Sound, High": "环境里有清亮的声音时你吸收得更好",
-    "Sound, Low": "低沉安稳的声音环境里你更能消化",
-    "Light, Direct": "光线充足、白天进食状态最好",
-    "Light, Indirect": "柔和的光线下你更放松、吸收更好",
+    "Appetite, Consecutive": "Focus on one thing at a time, in order; that is what your body digests best",
+    "Appetite, Alternating": "Changing things up actually helps your body absorb well",
+    "Taste, Open": "An open palate, trying many things; a broader range of nutrition nourishes you more",
+    "Taste, Closed": "Once you find what suits you, settle on it; repetition actually nourishes you",
+    "Thirst, Hot": "Warmer food and environments nourish you more",
+    "Thirst, Cold": "Cooler food and environments nourish you more",
+    "Touch, Calm": "Judges by the body’s sense of touch and needs quiet, undisturbed",
+    "Touch, Nervous": "The body is highly sensitive; a little activity actually helps you digest",
+    "Sound, High": "You absorb better when there are clear, bright sounds in the environment",
+    "Sound, Low": "You digest better in a low, steady sound environment",
+    "Light, Direct": "Plenty of light and eating in the daytime is your best state",
+    "Light, Indirect": "Under soft light you are more relaxed and absorb better",
 }
 
 # Environment：pyhd 输出 "Valleys, Wide" 这类完整串
 ENVIRONMENT_LABELS = {
-    "Caves, Selective": "有安全感的小空间最让你松下来，入口由你把关",
-    "Caves, Blending": "有包裹感又不封死的空间最养你",
-    "Markets, Internal": "有人来人往、可交换的地方让你有活力，但要能退回自己的角落",
-    "Markets, External": "热闹的交换场域让你状态好，越开放越自在",
-    "Kitchens, Wet": "湿润、有烟火气的环境最让你舒服",
-    "Kitchens, Dry": "干爽、有烟火气的环境最让你舒服",
-    "Mountains, Active": "地势高、空气流动的地方让你清醒有力",
-    "Mountains, Passive": "地势高、安静开阔的地方最能安你的神",
-    "Valleys, Narrow": "地势偏低、有围合感的空间让你踏实",
-    "Valleys, Wide": "地势偏低、视野开阔的空间最让你松下来",
-    "Shores, Natural": "水边、边界地带最养你，越自然越好",
-    "Shores, Artificial": "水边、边界地带最养你，城市水岸也可以",
+    "Caves, Selective": "A small space that feels safe relaxes you most, with you guarding the entrance",
+    "Caves, Blending": "A space that feels enveloping but not sealed off nourishes you most",
+    "Markets, Internal": "Places with people coming and going and exchanging energize you, but you need to be able to retreat to your own corner",
+    "Markets, External": "Lively fields of exchange put you in a good state; the more open, the more at ease",
+    "Kitchens, Wet": "Humid environments with the bustle of everyday life are most comfortable for you",
+    "Kitchens, Dry": "Dry environments with the bustle of everyday life are most comfortable for you",
+    "Mountains, Active": "High ground with moving air makes you clear-headed and strong",
+    "Mountains, Passive": "High, quiet, open places settle your spirit best",
+    "Valleys, Narrow": "Lower ground with a sense of enclosure makes you feel grounded",
+    "Valleys, Wide": "Lower ground with a wide view relaxes you most",
+    "Shores, Natural": "Waterside and border zones nourish you most; the more natural the better",
+    "Shores, Artificial": "Waterside and border zones nourish you most; a city waterfront works too",
 }
 
 SENSE_LABELS = {
-    "Uncertainty": "不确定",
-    "Certainty": "确定",
-    "Action": "行动",
-    "Meditation": "静观",
-    "Observation": "观察",
-    "Acceptance": "接纳",
+    "Uncertainty": "Uncertainty",
+    "Certainty": "Certainty",
+    "Action": "Action",
+    "Meditation": "Meditation",
+    "Observation": "Observation",
+    "Acceptance": "Acceptance",
 }
 
 VARIABLE_TITLES = {
-    "motivation": "驱动你的内在动力",
-    "perspective": "你习惯先用什么角度看世界",
-    "determination": "你最适合的吸收节奏",
-    "environment": "你状态最好的环境",
-    "cognition": "你天生的感知通道",
-    "sense": "你的意识底色",
+    "motivation": "The inner drive that moves you",
+    "perspective": "The angle you tend to view the world from first",
+    "determination": "Your best rhythm of absorption",
+    "environment": "The environment where you are at your best",
+    "cognition": "Your innate channel of perception",
+    "sense": "The underlying tone of your consciousness",
 }
 
 # ---------------------------------------------------------------- 轮回交叉降级模板
 
 CROSS_ANGLE_LABELS = {
-    "r": "右角度交叉",
-    "l": "左角度交叉",
-    "j": "并列交叉",
+    "r": "Right Angle Cross",
+    "l": "Left Angle Cross",
+    "j": "Juxtaposition Cross",
 }
 
 _CROSS_CODE_RE = re.compile(r"^(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})-([rlj])$")
@@ -219,7 +219,7 @@ def display_planet(code_or_symbol: str, fallback: str = "") -> str:
     lowered = key.lower()
     if lowered in PLANET_EN_LABELS:
         return PLANET_EN_LABELS[lowered]
-    # 混合串："☉ Sun" / "North Node" 等：逐 token 找
+    # 混合串："☉ Sun" / "North Node" etc.: search token by token
     for token in re.split(r"[\s_-]+", lowered):
         if token in PLANET_EN_LABELS:
             return PLANET_EN_LABELS[token]
@@ -227,7 +227,7 @@ def display_planet(code_or_symbol: str, fallback: str = "") -> str:
         if symbol in key:
             return zh
     logger.warning("glossary miss: planet %r", code_or_symbol)
-    return "行星"
+    return "Planet"
 
 
 def display_imprint(code: str, *, short: bool = False) -> str:
@@ -236,7 +236,7 @@ def display_imprint(code: str, *, short: bool = False) -> str:
     if label:
         return label
     logger.warning("glossary miss: imprint %r", code)
-    return "本命面"
+    return "Natal side"
 
 
 def display_circuit_group(code: str) -> str:
@@ -244,7 +244,7 @@ def display_circuit_group(code: str) -> str:
     if label:
         return label
     logger.warning("glossary miss: circuit group %r", code)
-    return "能量回路"
+    return "Energy circuit"
 
 
 def display_channel_type(code: str) -> str:
@@ -252,7 +252,7 @@ def display_channel_type(code: str) -> str:
     if label:
         return label
     logger.warning("glossary miss: channel type %r", code)
-    return "通道"
+    return "Channel"
 
 
 def _display_variable_value(table: dict[str, str], raw: str, kind: str) -> str:
@@ -260,7 +260,7 @@ def _display_variable_value(table: dict[str, str], raw: str, kind: str) -> str:
     if key in table:
         return table[key]
     logger.warning("glossary miss: %s %r", kind, raw)
-    return "见专业信息"
+    return "see the professional information"
 
 
 def display_motivation(raw: str) -> str:
@@ -288,10 +288,10 @@ def display_sense(raw: str) -> str:
 
 
 def display_variables(variables) -> tuple[str, ...]:
-    """把 VariableSet 变成一组白话行（零英文、零代码串）。"""
+    """Turn a VariableSet into a set of plain-language lines (no English, no code strings)."""
     lines = [
-        f"{VARIABLE_TITLES['motivation']}：{display_motivation(variables.motivation.label)}——{MOTIVATION_HINTS.get(variables.motivation.label, '看看就好，不必当规定')}。",
-        f"{VARIABLE_TITLES['perspective']}：{display_perspective(variables.perspective.label)}——{PERSPECTIVE_HINTS.get(variables.perspective.label, '看看就好，不必当规定')}。",
+        f"{VARIABLE_TITLES['motivation']}：{display_motivation(variables.motivation.label)}——{MOTIVATION_HINTS.get(variables.motivation.label, 'Just take a look; no need to treat it as a rule')}。",
+        f"{VARIABLE_TITLES['perspective']}：{display_perspective(variables.perspective.label)}——{PERSPECTIVE_HINTS.get(variables.perspective.label, 'Just take a look; no need to treat it as a rule')}。",
         f"{VARIABLE_TITLES['determination']}：{display_determination(variables.determination.label)}。",
         f"{VARIABLE_TITLES['environment']}：{display_environment(variables.environment.label)}。",
     ]
@@ -299,7 +299,7 @@ def display_variables(variables) -> tuple[str, ...]:
 
 
 def display_incarnation_cross_theme(code: str, label: str, gate_theme_labels: dict[int, str]) -> str:
-    """轮回交叉降级模板：角度 + 主轴闸门中文主题词。
+    """Incarnation cross fallback template: angle + the plain-language theme words of the main-axis gates.
 
     不逐条翻译 192 个全名；labels.py 已有的精译条目优先于本函数。
     """
@@ -311,33 +311,33 @@ def display_incarnation_cross_theme(code: str, label: str, gate_theme_labels: di
         if theme:
             return f"{angle}·{theme}"
         logger.warning("glossary miss: gate theme %s in cross %r", main_gate, code)
-        return f"{angle}·第{main_gate}号闸门主题"
+        return f"{angle} · Gate {main_gate} gate theme"
     lowered = (label or "").lower()
     if "right angle" in lowered:
-        return "右角度交叉"
+        return "Right Angle Cross"
     if "left angle" in lowered:
-        return "左角度交叉"
+        return "Left Angle Cross"
     if "juxtaposition" in lowered:
-        return "并列交叉"
+        return "Juxtaposition Cross"
     logger.warning("glossary miss: incarnation cross %r / %r", code, label)
-    return "轮回交叉（详见专业信息）"
+    return "Incarnation Cross (see the professional information for details)"
 
 
 # ---------------------------------------------------------------- 精度提示中文化
 
 _PRECISION_TOKEN_REPLACEMENTS = (
-    ("UTC offset", "时区偏移"),
-    ("IANA 时区", "标准时区"),
-    ("IANA", "标准时区"),
-    ("UTC 时间", "世界时"),
-    ("UTC 处理", "世界时处理"),
-    ("按 UTC", "按世界时"),
-    ("UTC", "世界时"),
+    ("UTC offset", "time zone offset"),
+    ("IANA time zone", "standard time zone"),
+    ("IANA", "standard time zone"),
+    ("UTC time", "Universal Time"),
+    ("treated as UTC", "treated as Universal Time"),
+    ("by UTC", "by Universal Time"),
+    ("UTC", "Universal Time"),
 )
 
 
 def scrub_technical_terms(text: str) -> str:
-    """把精度提示里的技术缩写替换成中文（确定性替换，不改语义）。"""
+    """Replace technical abbreviations in the precision notes with plain language (deterministic replacement, meaning unchanged)."""
     result = text or ""
     for src, dst in _PRECISION_TOKEN_REPLACEMENTS:
         result = result.replace(src, dst)
@@ -361,7 +361,7 @@ def build_glossary_entries() -> list[dict[str, str]]:
     for symbol, zh in PLANET_SYMBOLS.items():
         add("planet-symbol", symbol, symbol, zh, tier="hide")
     for code, zh in IMPRINT_LABELS.items():
-        add("imprint", code, code, zh, hint="设计面来自身体层，人格面来自意识层")
+        add("imprint", code, code, zh, hint="Design comes from the body layer, Personality comes from the conscious layer")
     for code, zh in CIRCUIT_GROUP_LABELS.items():
         add("circuit", code, code, zh, hint=CIRCUIT_GROUP_HINTS.get(code, ""))
     for code, zh in CHANNEL_TYPE_LABELS.items():

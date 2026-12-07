@@ -69,7 +69,7 @@ REPORT_CONFIG = {
     "career": {
         "focus": "career",
         "depth": "deep",
-        "question": "我最适合怎么工作、赚钱、选方向？",
+        "question": "How am I best suited to work, earn money and choose a direction?",
     },
     "talent": {
         "focus": "talent",
@@ -215,9 +215,9 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
             "required_birth_fields": ["birth_date", "birth_time", "city/region"],
             "precision_policy": "birthday_only_is_guidance_not_formal_chart",
             "terminology": {
-                "sacral": "荐骨中心",
-                "ajna": "阿姬娜中心",
-                "throat": "喉咙中心",
+                "sacral": "Sacral Center",
+                "ajna": "Ajna Center",
+                "throat": "Throat Center",
             },
         }
 
@@ -551,23 +551,23 @@ def _report_config(report_type: str) -> dict[str, str]:
 
 
 def _infer_focus(question: str) -> str:
-    if any(keyword in question for keyword in ("天赋", "优势", "潜能", "使命", "主航道", "深挖", "挖掘")):
+    if any(keyword in question for keyword in ("gifts", "strengths", "potential", "mission", "main course", "dig deep", "uncover")):
         return "talent"
-    if any(keyword in question for keyword in ("职业", "工作", "赚钱", "收入", "方向", "事业")):
+    if any(keyword in question for keyword in ("Career", "work", "earn money", "income", "direction", "career")):
         return "career"
-    if any(keyword in question for keyword in ("关系", "亲密", "伴侣", "沟通", "边界")):
+    if any(keyword in question for keyword in ("relationships", "intimacy", "partner", "communication", "boundaries")):
         return "relationship"
-    if any(keyword in question for keyword in ("决定", "要不要", "该不该", "选择", "时机")):
+    if any(keyword in question for keyword in ("decision", "whether to", "should I", "选择", "timing")):
         return "decision"
-    if any(keyword in question for keyword in ("身体", "能量", "中心", "通道", "闸门", "卡点", "淤堵", "内耗")):
+    if any(keyword in question for keyword in ("身体", "能量", "Center", "Channel", "Gate", "blockage", "淤堵", "inner friction")):
         return "growth"
     return "overview"
 
 
 def _infer_map_type(question: str, focus: str) -> str:
-    if any(keyword in question for keyword in ("通道", "能力线路")):
+    if any(keyword in question for keyword in ("Channel", "能力线路")):
         return "channels"
-    if any(keyword in question for keyword in ("使命", "人生主轴", "轮回交叉", "人生主题")):
+    if any(keyword in question for keyword in ("mission", "人生主轴", "轮回交叉", "人生主题")):
         return "mission"
     return map_type_from_focus(focus)
 
@@ -718,17 +718,17 @@ def _chart_fact_digest(chart) -> str:
     ]
     return "\n".join(
         (
-            f"类型：{summary['type']}",
-            f"策略：{summary['strategy']}",
+            f"Type: {summary['type']}",
+            f"Strategy: {summary['strategy']}",
             f"Authority：{summary['authority_professional']}",
-            f"人生角色：{summary['profile']}",
-            f"定义：{summary['definition']}",
-            f"签名/非自己主题：{summary['signature']} / {summary['not_self_theme']}",
-            f"使命名称：{summary['incarnation_cross']}",
-            "已定义中心：" + ("、".join(defined_centers) if defined_centers else "无"),
-            "开放中心：" + ("、".join(open_centers) if open_centers else "无"),
-            "通道：" + ("、".join(channels) if channels else "无"),
-            "闸门：" + ("、".join(gates[:32]) if gates else "无"),
+            f"Profile: {summary['profile']}",
+            f"Definition: {summary['definition']}",
+            f"Signature / Not-Self theme: {summary['signature']} / {summary['not_self_theme']}",
+            f"Name of mission: {summary['incarnation_cross']}",
+            "Defined centers: " + ("、".join(defined_centers) if defined_centers else "None"),
+            "Open centers: " + ("、".join(open_centers) if open_centers else "None"),
+            "Channels: " + ("、".join(channels) if channels else "None"),
+            "Gates: " + ("、".join(gates[:32]) if gates else "None"),
         )
     )
 
@@ -736,7 +736,7 @@ def _chart_fact_digest(chart) -> str:
 def _professionalize_authority_terms(text: str, chart) -> str:
     chinese = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     professional = display_authority_professional(chart.summary.authority.code, chart.summary.authority.label)
-    normalized = (text or "").replace(chinese, professional).replace("权威", professional)
+    normalized = (text or "").replace(chinese, professional).replace("Authority", professional)
     duplicate = re.compile(
         rf"{re.escape(professional)}\s*(?:是|为|：|:)?\s*{re.escape(professional)}",
         re.IGNORECASE,
@@ -773,7 +773,7 @@ def _fallback_map_answer(map_package, question: str, map_item_key: str | None = 
             lines.append("")
         cause = _first_item(selected.stuck_causes)
         if cause:
-            clean_cause = cause.replace("盘面机制：", "").replace("；现实场景：", "。")
+            clean_cause = cause.replace("Chart mechanics: ", "").replace("；现实场景：", "。")
             lines.append(_trim_text(clean_cause, 170))
             lines.append("")
         practice = _first_item(selected.practices)
@@ -804,7 +804,7 @@ def _dialogue_pattern(item, supporting) -> str:
 
 
 def _dialogue_fact_subset(facts: tuple[str, ...] | list[str]) -> list[str]:
-    priority_prefixes = ("类型：", "权威：", "人生角色：", "定义：", "使命名称：", "已定义通道：")
+    priority_prefixes = ("Type: ", "Authority: ", "Profile: ", "Definition: ", "Name of mission: ", "Defined channels: ")
     selected: list[str] = []
     for prefix in priority_prefixes:
         selected.extend(fact for fact in facts if fact.startswith(prefix))
@@ -868,10 +868,10 @@ def _trim_text(text: str, limit: int) -> str:
 def _normalize_chat_answer(text: str) -> str:
     internal_markers = (
         "当前图表事实",
-        "当前解读地图",
-        "可引用解读上下文",
+        "Current interpretation map",
+        "Citable interpretation context",
         "本轮历史",
-        "用户当前展开的条目",
+        "Item the user is currently expanding",
         "chart facts",
         "reading context",
         "内部字段",
@@ -1008,10 +1008,10 @@ def _build_visual_prompt(saved_chart: SavedChart, user_prompt: str | None) -> st
         "可以用抽象几何、九个能量中心的柔和轮廓、红黑能量线、纸张纹理、细腻光影表达。"
         f"主题：{custom}。"
         f"图表事实：类型 {summary['type']}，策略 {summary['strategy']}，权威 {summary['authority']}，"
-        f"人生角色 {summary['profile']}，定义 {summary['definition']}。"
-        f"已定义中心：{'、'.join(defined_centers) if defined_centers else '无'}。"
-        f"开放中心：{'、'.join(open_centers) if open_centers else '无'}。"
-        f"主要通道：{'、'.join(channels) if channels else '无'}。"
+        f"Profile {summary['profile']}，定义 {summary['definition']}。"
+        f"Defined centers: {'、'.join(defined_centers) if defined_centers else 'None'}。"
+        f"Open centers: {'、'.join(open_centers) if open_centers else 'None'}。"
+        f"主要通道：{'、'.join(channels) if channels else 'None'}。"
         "画面目标：不是正式排盘图，而是报告封面/能量视觉；正式 BodyGraph 会由系统模板另行渲染。"
     )
 
@@ -1028,7 +1028,7 @@ def _compose_export_markdown(
         lines.extend(("", "## 天赋深挖补充"))
         lines.append(str(deep_synthesis["thesis"]))
         lines.append("")
-        lines.append(f"结构公式：{deep_synthesis['structure_formula']}")
+        lines.append(f"Structural formula: {deep_synthesis['structure_formula']}")
         lines.append("")
         lines.append("### 非泛化检查")
         for item in deep_synthesis["non_genericity_checks"]:
@@ -1045,7 +1045,7 @@ def _compose_export_markdown(
         for item in body_energy["center_notes"]:
             lines.append(
                 f"- {item['label']}（{item['state_label']}）：{item['body_resource']} "
-                f"消耗模式：{item['consumption_pattern']} 练习：{item['practice']}"
+                f"消耗模式：{item['consumption_pattern']} Practice: {item['practice']}"
             )
         lines.append("")
         lines.append("### 能量管理")

@@ -2,592 +2,592 @@
   {
     "key": "sun",
     "en": "sun",
-    "zh": "太阳",
+    "zh": "Sun",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "earth",
     "en": "earth",
-    "zh": "地球",
+    "zh": "Earth",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "moon",
     "en": "moon",
-    "zh": "月亮",
+    "zh": "Moon",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "north-node",
     "en": "north-node",
-    "zh": "北交点",
+    "zh": "North Node",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "south-node",
     "en": "south-node",
-    "zh": "南交点",
+    "zh": "South Node",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "mercury",
     "en": "mercury",
-    "zh": "水星",
+    "zh": "Mercury",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "venus",
     "en": "venus",
-    "zh": "金星",
+    "zh": "Venus",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "mars",
     "en": "mars",
-    "zh": "火星",
+    "zh": "Mars",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "jupiter",
     "en": "jupiter",
-    "zh": "木星",
+    "zh": "Jupiter",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "saturn",
     "en": "saturn",
-    "zh": "土星",
+    "zh": "Saturn",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "uranus",
     "en": "uranus",
-    "zh": "天王星",
+    "zh": "Uranus",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "neptune",
     "en": "neptune",
-    "zh": "海王星",
+    "zh": "Neptune",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "pluto",
     "en": "pluto",
-    "zh": "冥王星",
+    "zh": "Pluto",
     "tier": "translate",
     "group": "planet"
   },
   {
     "key": "☉",
     "en": "☉",
-    "zh": "太阳",
+    "zh": "Sun",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "⊕",
     "en": "⊕",
-    "zh": "地球",
+    "zh": "Earth",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "☽",
     "en": "☽",
-    "zh": "月亮",
+    "zh": "Moon",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "☊",
     "en": "☊",
-    "zh": "北交点",
+    "zh": "North Node",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "☋",
     "en": "☋",
-    "zh": "南交点",
+    "zh": "South Node",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "☿",
     "en": "☿",
-    "zh": "水星",
+    "zh": "Mercury",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♀",
     "en": "♀",
-    "zh": "金星",
+    "zh": "Venus",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♂",
     "en": "♂",
-    "zh": "火星",
+    "zh": "Mars",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♃",
     "en": "♃",
-    "zh": "木星",
+    "zh": "Jupiter",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♄",
     "en": "♄",
-    "zh": "土星",
+    "zh": "Saturn",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "⛢",
     "en": "⛢",
-    "zh": "天王星",
+    "zh": "Uranus",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♅",
     "en": "♅",
-    "zh": "天王星",
+    "zh": "Uranus",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♆",
     "en": "♆",
-    "zh": "海王星",
+    "zh": "Neptune",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "♇",
     "en": "♇",
-    "zh": "冥王星",
+    "zh": "Pluto",
     "tier": "hide",
     "group": "planet-symbol"
   },
   {
     "key": "design",
     "en": "design",
-    "zh": "设计面（身体层）",
+    "zh": "Design (body layer)",
     "tier": "translate",
     "group": "imprint",
-    "first_hint": "设计面来自身体层，人格面来自意识层"
+    "first_hint": "Design comes from the body layer, Personality comes from the conscious layer"
   },
   {
     "key": "personality",
     "en": "personality",
-    "zh": "人格面（意识层）",
+    "zh": "Personality (conscious layer)",
     "tier": "translate",
     "group": "imprint",
-    "first_hint": "设计面来自身体层，人格面来自意识层"
+    "first_hint": "Design comes from the body layer, Personality comes from the conscious layer"
   },
   {
     "key": "individual",
     "en": "individual",
-    "zh": "个体人回路",
+    "zh": "Individual circuit",
     "tier": "translate",
     "group": "circuit",
-    "first_hint": "推动「与众不同」和突变的能量"
+    "first_hint": "Energy that drives “being different” and mutation"
   },
   {
     "key": "tribal",
     "en": "tribal",
-    "zh": "社群人回路",
+    "zh": "Tribal circuit",
     "tier": "translate",
     "group": "circuit",
-    "first_hint": "关于支持、契约、照顾彼此"
+    "first_hint": "About support, agreements, and caring for one another"
   },
   {
     "key": "collective",
     "en": "collective",
-    "zh": "集体人回路",
+    "zh": "Collective circuit",
     "tier": "translate",
     "group": "circuit",
-    "first_hint": "关于分享经验、为众人探路"
+    "first_hint": "About sharing experience and finding the way for everyone"
   },
   {
     "key": "integration",
     "en": "integration",
-    "zh": "整合回路",
+    "zh": "Integration circuit",
     "tier": "translate",
     "group": "circuit",
-    "first_hint": "关于自我保存与本能整合"
+    "first_hint": "About self-preservation and instinctive integration"
   },
   {
     "key": "projected",
     "en": "projected",
-    "zh": "投射型",
+    "zh": "Projected",
     "tier": "translate",
     "group": "channel-type"
   },
   {
     "key": "generated",
     "en": "generated",
-    "zh": "生成型",
+    "zh": "Generated",
     "tier": "translate",
     "group": "channel-type"
   },
   {
     "key": "manifested",
     "en": "manifested",
-    "zh": "显示型",
+    "zh": "Manifested",
     "tier": "translate",
     "group": "channel-type"
   },
   {
     "key": "manifesting-generated",
     "en": "manifesting-generated",
-    "zh": "显示生成型",
+    "zh": "Manifesting-Generated",
     "tier": "translate",
     "group": "channel-type"
   },
   {
     "key": "Fear",
     "en": "Fear",
-    "zh": "恐惧",
+    "zh": "Fear",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你做事更多被「想守住什么」推动，先看清风险反而让你安心"
+    "first_hint": "You are driven more by “wanting to protect something”; seeing the risks clearly first actually puts you at ease"
   },
   {
     "key": "Hope",
     "en": "Hope",
-    "zh": "希望",
+    "zh": "Hope",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你做事更多被「盼着会更好」推动，希望感在，劲就在"
+    "first_hint": "You are driven more by “hoping things will be better”; as long as there is hope, you have drive"
   },
   {
     "key": "Desire",
     "en": "Desire",
-    "zh": "渴望",
+    "zh": "Desire",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你做事更多被「想要」而非「害怕」推动"
+    "first_hint": "You are driven more by “wanting” than by “fear”"
   },
   {
     "key": "Need",
     "en": "Need",
-    "zh": "需要",
+    "zh": "Need",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你做事更多被「真的需要」推动，可有可无的事很难让你上心"
+    "first_hint": "You are driven more by “what is truly needed”; things that are optional rarely hold your attention"
   },
   {
     "key": "Guilt",
     "en": "Guilt",
-    "zh": "愧疚",
+    "zh": "Guilt",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你容易被「我是不是亏欠了谁」推动，值得留意这股劲的来处"
+    "first_hint": "You are easily driven by “do I owe someone something”; it is worth noticing where this drive comes from"
   },
   {
     "key": "Innocence",
     "en": "Innocence",
-    "zh": "纯真",
+    "zh": "Innocence",
     "tier": "translate",
     "group": "motivation",
-    "first_hint": "你状态最好的时候是不带算计地去做，越单纯越有力"
+    "first_hint": "You are at your best when you act without calculation; the simpler, the more powerful"
   },
   {
     "key": "Smell",
     "en": "Smell",
-    "zh": "直觉嗅觉",
+    "zh": "Intuitive smell",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯先靠一种说不清的「气味感」判断对不对劲"
+    "first_hint": "You tend to judge whether something is off first by an indescribable “sense of smell”"
   },
   {
     "key": "Taste",
     "en": "Taste",
-    "zh": "品味分辨",
+    "zh": "Discernment of taste",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯先分辨「合不合口味」，挑剔其实是你的天线"
+    "first_hint": "You tend to first discern “whether it suits your taste”; being picky is actually your antenna"
   },
   {
     "key": "Outer Vision",
     "en": "Outer Vision",
-    "zh": "外观全景",
+    "zh": "Outer panorama",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯先扫一眼全景，把局面尽收眼底再说"
+    "first_hint": "You tend to scan the whole panorama first, taking in the entire situation before anything else"
   },
   {
     "key": "Inner Vision",
     "en": "Inner Vision",
-    "zh": "内在画面",
+    "zh": "Inner picture",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯先在心里成像，画面清楚了才觉得看懂了"
+    "first_hint": "You tend to form an image in your mind first; only when the picture is clear do you feel you understand"
   },
   {
     "key": "Feeling",
     "en": "Feeling",
-    "zh": "感受",
+    "zh": "Feeling",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯先用感受去读一个人、一件事，而不是先讲道理"
+    "first_hint": "You tend to read a person or a matter first by feeling, rather than by reasoning first"
   },
   {
     "key": "Touch",
     "en": "Touch",
-    "zh": "贴近触感",
+    "zh": "Close touch",
     "tier": "translate",
     "group": "perspective",
-    "first_hint": "你习惯靠得足够近、亲手碰过，才真正相信自己看到的"
+    "first_hint": "You tend to only truly believe what you see once you are close enough and have touched it yourself"
   },
   {
     "key": "Appetite, Consecutive",
     "en": "Appetite, Consecutive",
-    "zh": "一次专注一样、按顺序来，身体最好消化",
+    "zh": "Focus on one thing at a time, in order; that is what your body digests best",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Appetite, Alternating",
     "en": "Appetite, Alternating",
-    "zh": "换着花样来，身体反而吸收得好",
+    "zh": "Changing things up actually helps your body absorb well",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Taste, Open",
     "en": "Taste, Open",
-    "zh": "口味开放、多尝多试，营养面宽一点更滋养你",
+    "zh": "An open palate, trying many things; a broader range of nutrition nourishes you more",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Taste, Closed",
     "en": "Taste, Closed",
-    "zh": "认准合适的就固定下来，重复反而养人",
+    "zh": "Once you find what suits you, settle on it; repetition actually nourishes you",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Thirst, Hot",
     "en": "Thirst, Hot",
-    "zh": "偏温热的饮食和环境更养你",
+    "zh": "Warmer food and environments nourish you more",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Thirst, Cold",
     "en": "Thirst, Cold",
-    "zh": "偏清凉的饮食和环境更养你",
+    "zh": "Cooler food and environments nourish you more",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Touch, Calm",
     "en": "Touch, Calm",
-    "zh": "靠身体触感判断、需要安静不被打扰",
+    "zh": "Judges by the body’s sense of touch and needs quiet, undisturbed",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Touch, Nervous",
     "en": "Touch, Nervous",
-    "zh": "身体敏感度高，有点动静反而帮你消化",
+    "zh": "The body is highly sensitive; a little activity actually helps you digest",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Sound, High",
     "en": "Sound, High",
-    "zh": "环境里有清亮的声音时你吸收得更好",
+    "zh": "You absorb better when there are clear, bright sounds in the environment",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Sound, Low",
     "en": "Sound, Low",
-    "zh": "低沉安稳的声音环境里你更能消化",
+    "zh": "You digest better in a low, steady sound environment",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Light, Direct",
     "en": "Light, Direct",
-    "zh": "光线充足、白天进食状态最好",
+    "zh": "Plenty of light and eating in the daytime is your best state",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Light, Indirect",
     "en": "Light, Indirect",
-    "zh": "柔和的光线下你更放松、吸收更好",
+    "zh": "Under soft light you are more relaxed and absorb better",
     "tier": "translate",
     "group": "determination"
   },
   {
     "key": "Caves, Selective",
     "en": "Caves, Selective",
-    "zh": "有安全感的小空间最让你松下来，入口由你把关",
+    "zh": "A small space that feels safe relaxes you most, with you guarding the entrance",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Caves, Blending",
     "en": "Caves, Blending",
-    "zh": "有包裹感又不封死的空间最养你",
+    "zh": "A space that feels enveloping but not sealed off nourishes you most",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Markets, Internal",
     "en": "Markets, Internal",
-    "zh": "有人来人往、可交换的地方让你有活力，但要能退回自己的角落",
+    "zh": "Places with people coming and going and exchanging energize you, but you need to be able to retreat to your own corner",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Markets, External",
     "en": "Markets, External",
-    "zh": "热闹的交换场域让你状态好，越开放越自在",
+    "zh": "Lively fields of exchange put you in a good state; the more open, the more at ease",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Kitchens, Wet",
     "en": "Kitchens, Wet",
-    "zh": "湿润、有烟火气的环境最让你舒服",
+    "zh": "Humid environments with the bustle of everyday life are most comfortable for you",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Kitchens, Dry",
     "en": "Kitchens, Dry",
-    "zh": "干爽、有烟火气的环境最让你舒服",
+    "zh": "Dry environments with the bustle of everyday life are most comfortable for you",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Mountains, Active",
     "en": "Mountains, Active",
-    "zh": "地势高、空气流动的地方让你清醒有力",
+    "zh": "High ground with moving air makes you clear-headed and strong",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Mountains, Passive",
     "en": "Mountains, Passive",
-    "zh": "地势高、安静开阔的地方最能安你的神",
+    "zh": "High, quiet, open places settle your spirit best",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Valleys, Narrow",
     "en": "Valleys, Narrow",
-    "zh": "地势偏低、有围合感的空间让你踏实",
+    "zh": "Lower ground with a sense of enclosure makes you feel grounded",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Valleys, Wide",
     "en": "Valleys, Wide",
-    "zh": "地势偏低、视野开阔的空间最让你松下来",
+    "zh": "Lower ground with a wide view relaxes you most",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Shores, Natural",
     "en": "Shores, Natural",
-    "zh": "水边、边界地带最养你，越自然越好",
+    "zh": "Waterside and border zones nourish you most; the more natural the better",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Shores, Artificial",
     "en": "Shores, Artificial",
-    "zh": "水边、边界地带最养你，城市水岸也可以",
+    "zh": "Waterside and border zones nourish you most; a city waterfront works too",
     "tier": "translate",
     "group": "environment"
   },
   {
     "key": "Uncertainty",
     "en": "Uncertainty",
-    "zh": "不确定",
+    "zh": "Uncertainty",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "Certainty",
     "en": "Certainty",
-    "zh": "确定",
+    "zh": "Certainty",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "Action",
     "en": "Action",
-    "zh": "行动",
+    "zh": "Action",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "Meditation",
     "en": "Meditation",
-    "zh": "静观",
+    "zh": "Meditation",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "Observation",
     "en": "Observation",
-    "zh": "观察",
+    "zh": "Observation",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "Acceptance",
     "en": "Acceptance",
-    "zh": "接纳",
+    "zh": "Acceptance",
     "tier": "translate",
     "group": "sense"
   },
   {
     "key": "r",
     "en": "r",
-    "zh": "右角度交叉",
+    "zh": "Right Angle Cross",
     "tier": "translate",
     "group": "cross-angle"
   },
   {
     "key": "l",
     "en": "l",
-    "zh": "左角度交叉",
+    "zh": "Left Angle Cross",
     "tier": "translate",
     "group": "cross-angle"
   },
   {
     "key": "j",
     "en": "j",
-    "zh": "并列交叉",
+    "zh": "Juxtaposition Cross",
     "tier": "translate",
     "group": "cross-angle"
   }

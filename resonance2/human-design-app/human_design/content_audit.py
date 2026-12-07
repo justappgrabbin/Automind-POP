@@ -14,30 +14,30 @@ INTERNAL_PHRASES = (
     "prompt",
     "fallback",
     "validator",
-    "当前聚焦",
-    "问题切口",
-    "专业信息必须",
-    "系统有没有编造",
-    "知识原子",
-    "本次图表事实",
-    "当前解读地图",
-    "可引用解读上下文",
-    "用户当前展开的条目",
+    "Current focus",
+    "Angle of the question",
+    "Professional information must",
+    "Did the system make anything up",
+    "Knowledge atoms",
+    "Chart facts for this session",
+    "Current interpretation map",
+    "Citable interpretation context",
+    "Item the user is currently expanding",
 )
 GENERIC_FILLER = (
-    "多觉察",
-    "相信自己",
-    "顺其自然",
-    "一切都是最好的安排",
-    "提升能量",
+    "be more aware",
+    "trust yourself",
+    "go with the flow",
+    "everything is the best arrangement",
+    "raise your energy",
 )
 MAP_REQUIRED_TERMS = {
-    "body": ("决定", "压力", "恢复"),
-    "channels": ("通道", "能力", "成熟"),
-    "wealth": ("收入", "承诺", "资产"),
-    "talent": ("天赋", "人生角色", "代表作"),
-    "relationship": ("关系", "边界", "冲突"),
-    "mission": ("使命", "主线", "90 天"),
+    "body": ("decision", "pressure", "recovery"),
+    "channels": ("Channel", "ability", "maturity"),
+    "wealth": ("income", "commitment", "assets"),
+    "talent": ("gifts", "Profile", "signature work"),
+    "relationship": ("relationships", "boundaries", "conflict"),
+    "mission": ("mission", "main line", "90 days"),
 }
 
 
@@ -82,7 +82,7 @@ def audit_report_content(chart: HumanDesignChart) -> ContentAuditResult:
         "content_is_actionable": all(item.practices for item in all_items),
         "channel_number_agreement": _channel_number_agreement(packages, len(channel_codes)),
         "authority_terms_are_distinct": not any(
-            phrase in all_user_text for phrase in ("自我投射的Ego Authority", "自我投射的意志权威")
+            phrase in all_user_text for phrase in ("Self-Projected Ego Authority", "Self-Projected Will Authority")
         ),
         "no_generic_filler": not any(phrase in all_user_text for phrase in GENERIC_FILLER),
         "no_internal_language": not any(phrase in all_user_text.lower() for phrase in INTERNAL_PHRASES),
@@ -118,16 +118,16 @@ def _channel_number_agreement(packages: dict[str, object], channel_count: int) -
         return True
     text = "\n".join(_package_text(package) for package in packages.values())
     single_channel_placeholders = (
-        "它们不会一条一条",
-        "彼此配合",
-        "分别卖一次",
-        "共同解决一个客户",
-        "一部分能力",
-        "另一部分能力",
-        "有的负责看见",
-        "每条通道拆成",
-        "哪几种能力总是一起",
-        "让这组能力",
+        "They do not one by one",
+        "cooperate with each other",
+        "each sold once",
+        "jointly solve one client’s problem",
+        "one part of the ability",
+        "another part of the ability",
+        "some are responsible for seeing",
+        "each channel broken down into",
+        "which abilities always go together",
+        "let this set of abilities",
     )
     return not any(phrase in text for phrase in single_channel_placeholders)
 

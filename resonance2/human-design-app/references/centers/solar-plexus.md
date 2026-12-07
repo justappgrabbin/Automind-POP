@@ -4,10 +4,10 @@
 情绪中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义情绪中心代表你会周期性经过情绪波。清晰来自穿越波，而不是立刻解决。
+A defined Emotional Center means you periodically go through an emotional wave. Clarity comes from going through the wave, not from solving it immediately.
 
 ## 开放
-开放情绪中心会强烈感到别人的情绪。你的边界练习，是知道哪些情绪不是你的。
+An open Emotional Center feels other people's emotions strongly. Your boundary practice is knowing which emotions are not yours.
 
 ## Career
 工作里，情绪中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

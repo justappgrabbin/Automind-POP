@@ -1,7 +1,7 @@
 # reflector Reflector
 
 ## 核心主题
-你像环境的高灵敏度镜子，适合用时间和空间来感受什么真正适合自己。
+You are like a highly sensitive mirror of the environment, suited to using time and space to feel what really suits you.
 
 ## 礼物
 - 能非常敏锐地映照团队、家庭或系统的真实状态。

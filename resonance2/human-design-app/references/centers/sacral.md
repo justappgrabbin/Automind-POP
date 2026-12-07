@@ -4,10 +4,10 @@
 荐骨中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义荐骨中心带来稳定生命力。真正的关键不是多忙，而是忙在正确回应上。
+A defined Sacral Center brings stable life force. The real key is not how busy you are, but being busy with the right responses.
 
 ## 开放
-开放荐骨中心说明你不是持续输出型。节奏、休息和边界不是奢侈品，而是核心配置。
+An open Sacral Center shows you are not a sustained-output type. Rhythm, rest and boundaries are not luxuries but core configuration.
 
 ## Career
 工作里，荐骨中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

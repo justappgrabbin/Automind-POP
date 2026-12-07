@@ -4,10 +4,10 @@
 G 中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义 G 中心代表身份感、方向感和爱之流动相对稳定，适合围绕自己一致的方向长期展开。
+A defined G Center represents a relatively stable sense of identity, direction and the flow of love, well suited to unfolding long-term around a direction consistent with yourself.
 
 ## 开放
-开放 G 中心更依赖环境与关系来映照方向。关键不是逼自己固定，而是待在真正对的场域里。
+An open G Center relies more on environment and relationships to reflect direction. The key is not forcing yourself to be fixed, but staying in the truly right field.
 
 ## Career
 工作里，G 中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

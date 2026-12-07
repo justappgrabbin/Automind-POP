@@ -1,7 +1,7 @@
 # manifestor Manifestor
 
 ## 核心主题
-你的能量更适合主动发起、打开局面，而不是等外界先给许可。
+Your energy is better suited to initiating actively and opening things up, rather than waiting for the outside to give permission first.
 
 ## 礼物
 - 擅长率先点火，把事情从静止推到开始。

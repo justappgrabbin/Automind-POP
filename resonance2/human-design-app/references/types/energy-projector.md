@@ -1,7 +1,7 @@
 # energy-projector Energy Projector
 
 ## 核心主题
-你擅长看懂系统、看懂人和资源如何运转，核心不是硬拼体力，而是精准引导能量。
+You are good at understanding how systems, people and resources operate; the core is not brute physical effort but guiding energy precisely.
 
 ## 礼物
 - 看见问题核心和最优路径的速度很快。

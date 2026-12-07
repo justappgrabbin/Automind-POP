@@ -30,10 +30,10 @@ VALID_SOURCE_KINDS = frozenset(
 )
 PUBLIC_FIGURE_ALLOWED_RATINGS = frozenset(("AA", "A"))
 PUBLIC_FIGURE_BANNED_TERMS = (
-    "骶骨",
-    "额骨",
-    "阿扎那",
-    "阿基那",
+    "Sacral bone",
+    "Frontal bone",
+    "Azhana",
+    "Ajina",
     "Energy Projector",
     "Classic Projector",
     "Mental Projector",
@@ -41,14 +41,14 @@ PUBLIC_FIGURE_BANNED_TERMS = (
     "Wait for the Invitation",
 )
 EMPIRICAL_PROTOCOL_REQUIRED_TERMS = (
-    "可证伪",
-    "盲测",
-    "随机",
-    "对照",
-    "机会基线",
-    "p 值",
-    "置信区间",
-    "不能宣称",
+    "falsifiable",
+    "blind test",
+    "random",
+    "control",
+    "chance baseline",
+    "p-value",
+    "confidence interval",
+    "must not claim",
 )
 
 
@@ -392,7 +392,7 @@ def run_public_figure_accuracy_suite(fixtures_path: str | Path) -> EvalSuiteResu
         career_package = build_llm_product(
             chart,
             focus="career",
-            question="我最适合怎么工作、赚钱、选方向？",
+            question="How am I best suited to work, earn money and choose a direction?",
             citation_mode="sources",
             depth="deep",
         )
@@ -621,8 +621,8 @@ def run_empirical_readiness_suite(
         EvalCheck(
             name="truth-claim-discipline",
             passed=(
-                "不能宣称人类图已经被科学证明" in protocol_text
-                and "独立复现实验" in protocol_text
+                "must not claim that Human Design has been scientifically proven" in protocol_text
+                and "independent replication experiment" in protocol_text
             ),
             detail="requires explicit no-proof-without-real-data language",
         )
@@ -880,7 +880,7 @@ def run_relationship_narrative_eval_suite(cases_path: str | Path) -> EvalSuiteRe
         checks.append(
             EvalCheck(
                 name="has-focus",
-                passed=f"当前聚焦：{case['focus']}" in text,
+                passed=f"Current focus: {case['focus']}" in text,
                 detail=case["focus"],
             )
         )
@@ -1135,7 +1135,7 @@ def run_timing_narrative_eval_suite(cases_path: str | Path) -> EvalSuiteResult:
         checks.append(
             EvalCheck(
                 name="has-focus",
-                passed=f"当前聚焦：{case['focus']}" in text,
+                passed=f"Current focus: {case['focus']}" in text,
                 detail=case["focus"],
             )
         )
@@ -1424,7 +1424,7 @@ def _answer_markdown_citation_mismatches(package) -> list[str]:
 
 def _render_expected_source_line(sources: tuple[SourceReference, ...]) -> str:
     items = [f"[{source.kind}:{source.code}]({source.path})" for source in sources]
-    return "来源：" + "；".join(items)
+    return "Source: " + "；".join(items)
 
 
 def _load_jsonl(path: str | Path) -> list[dict[str, Any]]:
@@ -1438,7 +1438,7 @@ def _load_jsonl(path: str | Path) -> list[dict[str, Any]]:
 def _mentioned_channels(text: str) -> set[str]:
     channels: set[str] = set()
     channel_patterns = (
-        r"通道\s*(\d{1,2})-(\d{1,2})",
+        r"Channel\s*(\d{1,2})-(\d{1,2})",
         r"\[channel:(\d{1,2})-(\d{1,2})\]",
         r"/channels/(\d{1,2})-(\d{1,2})\.md",
     )
@@ -1456,7 +1456,7 @@ def _mentioned_gate_numbers(text: str) -> set[int]:
         gates.add(int(match.group(1)))
     for match in re.finditer(r"/gates/(\d{1,2})\.md", text):
         gates.add(int(match.group(1)))
-    for match in re.finditer(r"(?<!\d)(\d{1,2})/(\d{1,2})(?:\s*(?:号闸门|闸门|主题|压力)|\s*的压力)", text):
+    for match in re.finditer(r"(?<!\d)(\d{1,2})/(\d{1,2})(?:\s*(?:号Gate|Gate|主题|压力)|\s*的压力)", text):
         gates.add(int(match.group(1)))
         gates.add(int(match.group(2)))
     return gates

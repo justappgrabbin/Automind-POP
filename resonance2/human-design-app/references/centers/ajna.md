@@ -4,10 +4,10 @@
 阿姬娜中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义阿姬娜中心会让思考方式和认知结构较稳定，适合形成自己的分析框架。
+A defined Ajna Center makes the way of thinking and cognitive structure steadier, well suited to forming your own analytical framework.
 
 ## 开放
-开放阿姬娜中心说明你思路更灵活，但也容易想把一切想确定。真正的成熟是允许自己不急着定论。
+An open Ajna Center shows your thinking is more flexible, but you also easily want to make everything certain. Real maturity is allowing yourself not to rush to conclusions.
 
 ## Career
 工作里，阿姬娜中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

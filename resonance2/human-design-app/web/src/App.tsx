@@ -175,7 +175,7 @@ export default function App() {
       )}
       <section className="intake-card">
         <div className="product-title-row">
-          <h1 className="intake-title">人类图</h1>
+          <h1 className="intake-title">Human Design</h1>
           <span className="version-badge">{PUBLIC_VERSION}</span>
         </div>
         <p className="intake-sub">输入出生信息，生成 BodyGraph，并查看身体、天赋、财富、关系和人生方向。</p>

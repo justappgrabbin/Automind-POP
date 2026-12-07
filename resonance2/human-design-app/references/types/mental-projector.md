@@ -1,7 +1,7 @@
 # mental-projector Mental Projector
 
 ## 核心主题
-你的清晰来自环境、对话和被看见后的回响，不适合在压力里独自逼自己做决定。
+Your clarity comes from the environment, conversation and the echo after being seen; you are not suited to forcing yourself to decide alone under pressure.
 
 ## 礼物
 - 擅长通过语言和空间感知来发现真正的清晰。

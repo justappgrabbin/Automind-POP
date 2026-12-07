@@ -4,10 +4,10 @@
 脾中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
 
 ## 已定义
-定义脾中心让直觉、生存感和风险判断更稳定，很多判断会以很细微的身体信号出现。
+A defined Spleen Center makes intuition, the sense of survival and risk judgment steadier; many judgments appear as very subtle body signals.
 
 ## 开放
-开放脾中心会放大对安全感和熟悉感的依恋。成长点在于分辨：这是安全，还是只是熟悉。
+An open Spleen Center amplifies attachment to safety and familiarity. The growth point is discerning: is this safety, or just familiarity?
 
 ## Career
 工作里，脾中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。

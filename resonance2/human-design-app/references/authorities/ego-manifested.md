@@ -1,7 +1,7 @@
 # ego-manifested Ego Manifested
 
 ## 核心主题
-意志权威要先问自己：我真想不想？我愿不愿意为这件事投入意志与承诺？不是该不该，而是我到底要不要。
+Ego authority asks first: do I really want it? Am I willing to put will and commitment into this? Not whether I should, but whether I actually want to.
 
 ## 礼物
 - 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。
