@@ -1,0 +1,82 @@
+name: Import complete owner-requested donors
+on:
+  push:
+    branches: [integration/automind-unified-os]
+    paths: ['.github/workflows/import-complete-donors.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: automind-complete-donor-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/integration/automind-unified-os'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Import all tracked files at pinned source commits
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'AutoMind donor import'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.autocrlf false
+          mkdir -p resonance2/sources
+          backup="_not-in-app/history/owner-full-donor-import-2026-12-07"
+          receipt="resonance2/COMPLETE-DONOR-IMPORT.tsv"
+          printf 'repository\tupstream_commit\ttracked_files\tverification\n' > "$receipt"
+          while read -r name rev; do
+            git fetch --no-tags --depth=1 "https://github.com/joyozhang333-lgtm/$name.git" "$rev"
+            test "$(git rev-parse FETCH_HEAD)" = "$rev"
+            dst="resonance2/sources/$name"
+            # Preserve previous tracked source copies, including any local changes, intact.
+            if git cat-file -e "HEAD:$dst" 2>/dev/null && ! git cat-file -e "HEAD:$backup/$name" 2>/dev/null; then
+              git read-tree --prefix="$backup/$name/" "HEAD:$dst"
+            fi
+            tmp="$(mktemp -d)"
+            git archive "$rev" | tar -x -C "$tmp"
+            mkdir -p "$dst"
+            cp -a "$tmp/." "$dst/"
+            rm -rf "$tmp"
+            git add -f -- "$dst"
+            # Check every source path, mode and blob ID, not just counts.
+            python3 - "$rev" "$dst" <<'PY'
+          import subprocess, sys
+          rev, dst = sys.argv[1:]
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          upstream = {}
+          for row in git('ls-tree','-r','-z',rev).split(b'\0'):
+              if not row: continue
+              meta, path = row.split(b'\t',1)
+              mode, kind, sha = meta.split()
+              if kind != b'blob': raise SystemExit(f'Unsupported tracked object: {path!r}')
+              upstream[path] = (mode,sha)
+          indexed = {}
+          prefix = dst.encode()+b'/'
+          for row in git('ls-files','--stage','-z','--',dst).split(b'\0'):
+              if not row: continue
+              meta,path = row.split(b'\t',1)
+              mode,sha,stage = meta.split()
+              if stage != b'0': raise SystemExit('Unmerged entry')
+              indexed[path[len(prefix):]] = (mode,sha)
+          errors = [p for p,v in upstream.items() if indexed.get(p)!=v]
+          if errors: raise SystemExit(f'Import mismatch: {errors!r}')
+          print(f'{dst}: verified {len(upstream)} original paths, modes and blob IDs')
+          PY
+            count="$(git ls-tree -r --name-only "$rev" | wc -l)"
+            printf '%s\t%s\t%s\texact-upstream-files\n' "$name" "$rev" "$count" >> "$receipt"
+          done <<'DONORS'
+          bazi-profile 0681c16c92488a7da6b5cab9d6dcc5714658a94d
+          coach-os-frontend-v0.1 0c23f3eee3c4f61710b921cf947457eca3803e3d
+          here-evidence-memory 1782347a96bc29e55ad1ea0dbace12f83a0082e3
+          jyotish-nadi-template 6e9e5304b9f14837cc153c33da00e68e70ad789e
+          sage-coach 7b60a7d11360a910fe4647d2b661aa853639dfc3
+          DONORS
+          git add -- "$receipt"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Import all five complete upstream donor snapshots; preserve prior copies'
+          git push origin HEAD:refs/heads/integration/automind-unified-os
