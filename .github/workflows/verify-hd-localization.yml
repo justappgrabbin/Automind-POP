@@ -70,7 +70,7 @@ jobs:
           allowed={str(root/loc.rsplit(':',1)[0]) for locs in cat.values() for loc in locs}
           names=subprocess.check_output(['git','diff','--name-only','-z']).decode().split('\0')
           names=[n for n in names if n]
-          if not names or any(n not in allowed for n in names): raise SystemExit(f'Unexpected changes: {names}')
+          if any(n not in allowed for n in names): raise SystemExit(f'Unexpected changes: {names}')
           for name in names:
               before=subprocess.check_output(['git','show','HEAD:'+name])
               after=pathlib.Path(name).read_bytes()
@@ -80,5 +80,17 @@ jobs:
           PY
           git config user.name 'AutoMind localization'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Apply currently supplied faithful English localization after chart and reading verification'
-          git push origin HEAD:refs/heads/integration/automind-unified-os
+          if ! git diff --cached --quiet; then
+            git commit -m 'Apply currently supplied faithful English localization after chart and reading verification'
+            git push origin HEAD:refs/heads/integration/automind-unified-os
+          fi
+      - name: Inventory all residual Chinese text and missed extraction locations
+        if: always()
+        run: python resonance2/human-design-app/translation-kit/audit_residual.py --output /tmp/localization-audit
+      - name: Upload residual localization inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: localization-audit
+          path: /tmp/localization-audit
+          if-no-files-found: error
