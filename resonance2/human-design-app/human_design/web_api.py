@@ -639,8 +639,8 @@ def _build_deepseek_messages(
     system = "\n".join(
         (
             package.system_prompt,
-            "You are now addressing Simplified Chinese users. Your answers must be natural, specific, and actionable.",
-            "You must use the target Chinese terms: Sacral Center (荐骨中心), Sacral Authority (荐骨权威), Ajna Center (阿姬娜中心), and Throat Center (喉咙中心); do not use the alternative terms 骶骨中心, 额骨中心, or 阿扎那.",
+            "You are now addressing English-speaking users. Your answers must be natural, specific, and actionable.",
+            "You must use the corresponding standard English terms: Sacral Center, Sacral Authority, Ajna Center, and Throat Center; do not substitute nonstandard anatomical names.",
             "Answer only based on the chart facts, reading context, and conversation history below; if you do not know, state that it cannot be inferred from the current chart.",
             "Do not assemble three or more independent gates into an invented ability axis, circuit, system, module, or combination; refer only to complete channels genuinely present in the current facts.",
             "Defined channels already exist stably. Invitations, recognition, and Strategy affect only entry into matters and the timing of expression; do not say that they activate, start, or create channels.",
@@ -672,7 +672,7 @@ def _build_deepseek_messages(
             "【Current reading map】\n" + map_context_text(map_package, selected_item_key=map_item_key),
             "【Citable reading context】\n" + context,
             "【History for this turn】\n" + history if history else "【History for this turn】\nNone yet.",
-            "Please output natural conversational text, not Markdown. Keep it to 180–320 Chinese characters and 3–5 short paragraphs. Advance only one judgment this turn: first respond to what the user just said, then explain one chart mechanism, give one real-world observation point, and ask only one specific question at the end.",
+            "Please output natural conversational text, not Markdown. Keep the equivalent brevity in English (approximately 100–180 words) and use 3–5 short paragraphs. Advance only one judgment this turn: first respond to what the user just said, then explain one chart mechanism, give one real-world observation point, and ask only one specific question at the end.",
         )
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -736,14 +736,14 @@ def _chart_fact_digest(chart) -> str:
 def _professionalize_authority_terms(text: str, chart) -> str:
     chinese = display_authority(chart.summary.authority.code, chart.summary.authority.label)
     professional = display_authority_professional(chart.summary.authority.code, chart.summary.authority.label)
-    normalized = (text or "").replace(chinese, professional).replace("Authority", professional)
+    normalized = text or ""; normalized = re.sub(r"(?<![\w-])" + re.escape(chinese) + r"(?![\w-])", professional, normalized) if chinese and chinese.casefold() not in professional.casefold() else normalized
     duplicate = re.compile(
-        rf"{re.escape(professional)}\s*(?:是|为|：|:)?\s*{re.escape(professional)}",
+        rf"{re.escape(professional)}\s*(?:是|为|is|:|：)?\s*{re.escape(professional)}",
         re.IGNORECASE,
     )
     normalized = duplicate.sub(professional, normalized)
     generic_prefix = re.compile(
-        rf"(?<![A-Za-z-])Authority\s*(?:是|为|：|:)?\s*{re.escape(professional)}",
+        rf"(?<![A-Za-z-])Authority\s*(?:是|为|is|:|：)?\s*{re.escape(professional)}",
         re.IGNORECASE,
     )
     normalized = generic_prefix.sub(professional, normalized)
@@ -950,7 +950,7 @@ def _normalize_question_for_comparison(question: str) -> str:
 
 def _progressive_chat_followup(map_package, question: str, map_item_key: str | None) -> str:
     map_type = getattr(map_package, "map_type", "")
-    if any(keyword in question for keyword in ("In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak")):
+    if any(keyword.casefold() in question.casefold() for keyword in ("In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak", "提前", "忍不住", "冒犯", "立刻指出", "抢着说")):
         return "The next time you want to point out a problem immediately, would you be willing to first confirm whether the other person is inviting your judgment, then observe how the effect of your expression differs?"
     if map_type == "channels":
         return "Which concrete recent situation is best suited to a comparison experiment in which you first confirm the person and timing, then use this ability?"
@@ -1124,7 +1124,7 @@ def _split_paragraphs(text: str, *, max_chars: int = 118) -> list[str]:
     cleaned = (text or "").strip()
     if not cleaned:
         return []
-    sentences = re.findall(r"[^。！？；\n]*[。！？；\n]|[^。！？；\n]+", cleaned)
+    sentences = re.findall(r"[^。！？；.!?;\n]*[。！？；.!?;\n]|[^。！？；.!?;\n]+", cleaned)
     paragraphs: list[str] = []
     buffer = ""
 
@@ -1141,12 +1141,12 @@ def _split_paragraphs(text: str, *, max_chars: int = 118) -> list[str]:
         # A single over-long sentence is hard-wrapped so no paragraph breaks the budget.
         if len(sentence) > max_chars:
             flush()
-            for start in range(0, len(sentence), max_chars):
-                paragraphs.append(sentence[start : start + max_chars])
+            import textwrap
+            paragraphs.extend(textwrap.wrap(sentence, width=max_chars, break_long_words=False, break_on_hyphens=False))
             continue
         if buffer and len(buffer) + len(sentence) > max_chars:
             flush()
-        buffer = f"{buffer}{sentence}" if buffer else sentence
+        buffer = f"{buffer} {sentence}" if buffer else sentence
     flush()
     return paragraphs
 
