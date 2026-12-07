@@ -6,7 +6,12 @@ from tempfile import TemporaryDirectory
 
 # The package initializer imports the full ML stack. This component test exercises
 # the interpreter module directly with the same import name in its spawned child.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vendor/automind/automind"))
+pop = Path(__file__).resolve().parents[1]
+upstream = pop / "vendor/automind"
+if not (upstream / "automind/interpreter.py").is_file():
+    upstream = pop.parent / "bridge/computer/vendor/AutoMind"
+assert (upstream / "automind/interpreter.py").is_file(), "Original AutoMind interpreter is missing"
+sys.path.insert(0, str(upstream / "automind"))
 from interpreter import Interpreter
 
 

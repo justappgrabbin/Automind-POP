@@ -17,7 +17,16 @@ from functools import partial
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "vendor" / "automind"))
+# The original donor survives in the unified Computer source tree. Some earlier
+# POP branches had another copy under pop/vendor/automind, but the unified app
+# does not. Resolve the preserved original instead of importing a nonexistent
+# path or silently substituting a different repair engine.
+UPSTREAM = ROOT / "vendor" / "automind"
+if not (UPSTREAM / "automind" / "agent.py").is_file():
+    UPSTREAM = ROOT.parent / "bridge" / "computer" / "vendor" / "AutoMind"
+if not (UPSTREAM / "automind" / "agent.py").is_file():
+    raise RuntimeError("Original AutoMind donor not found in POP or unified Computer")
+sys.path.insert(0, str(UPSTREAM))
 
 from automind.agent import Agent
 from automind.backend import query_backend
