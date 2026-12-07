@@ -1,0 +1,13 @@
+services:
+  automind:
+    build:
+      context: .
+      dockerfile: Dockerfile.unified
+    ports:
+      - '127.0.0.1:6969:6969'
+    volumes:
+      - automind-unified-state:/data
+    init: true
+    restart: unless-stopped
+volumes:
+  automind-unified-state:
