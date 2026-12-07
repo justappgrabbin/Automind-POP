@@ -85,6 +85,25 @@ jobs:
             git commit -m 'Apply currently supplied faithful English localization after chart and reading verification'
             git push origin HEAD:refs/heads/integration/automind-unified-os
           fi
+      - name: Verify complete reference-card content survives English heading adapter
+        working-directory: resonance2/human-design-app
+        run: |
+          python - <<'PY'
+          from human_design.knowledge import load_reference_index, get_type_card, get_authority_card, get_profile_card, get_center_card, get_channel_card, get_gate_card, get_definition_card
+          getters = dict(types=get_type_card, authorities=get_authority_card, profiles=get_profile_card, centers=get_center_card, channels=get_channel_card, gates=get_gate_card, definitions=get_definition_card)
+          count = 0
+          for collection, entry in load_reference_index()["collections"].items():
+              for code in entry["items"]:
+                  card = getters[collection](code)
+                  assert card is not None and card.summary, (collection, code, "missing summary")
+                  if collection != "centers":
+                      assert card.gifts and card.shadows, (collection, code, "missing gifts or imbalance")
+                  else:
+                      assert card.defined and card.undefined, (collection, code, "missing center content")
+                  assert all(card.focus.values()), (collection, code, "missing focus section")
+                  count += 1
+          print(f"All {count} reference cards have populated original content sections.")
+          PY
       - name: Inventory all residual Chinese text and missed extraction locations
         if: always()
         run: python resonance2/human-design-app/translation-kit/audit_residual.py --output /tmp/localization-audit
