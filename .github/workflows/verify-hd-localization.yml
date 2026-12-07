@@ -1,0 +1,84 @@
+name: Verify supplied Human Design localization
+on:
+  push:
+    branches: [integration/automind-unified-os]
+    paths: ['.github/workflows/verify-hd-localization.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: automind-hd-localization
+  cancel-in-progress: false
+jobs:
+  localize:
+    if: github.ref == 'refs/heads/integration/automind-unified-os'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned calculation dependency
+        run: python -m pip install 'pyhd @ git+https://github.com/ppo/pyhd.git@d80aef667e561fb588dd883f8ce39ceea9593a12' tzdata 'timezonefinder>=8,<10' 'geonamescache>=3,<4'
+      - name: Compare native chart structures and run actual readings before and after translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          root="$PWD"
+          app="$root/resonance2/human-design-app"
+          cd "$app"
+          cat > /tmp/hd-localization-check.py <<'PY'
+          from datetime import datetime, timezone
+          import json, sys
+          from human_design import calculate_chart, generate_reading, render_reading_markdown, compare_relationship, generate_relationship_reading, render_relationship_reading_markdown
+          from human_design.report_maps import build_report_sections, build_report_overview
+          charts = [calculate_chart(datetime(*args,tzinfo=timezone.utc)) for args in [(1990,1,1,12),(1985,6,15,8),(2000,3,21,22)]]
+          data = []
+          for chart in charts:
+              assert len(chart.centers) == 9
+              text = render_reading_markdown(generate_reading(chart))
+              assert len(text) > 100
+              for name in ('body','channels','wealth','talent','relationship','mission'):
+                  assert build_report_sections(name,chart)
+                  assert build_report_overview(name,chart)
+              data.append({'type':chart.summary.type.code,'authority':chart.summary.authority.code,'profile':chart.summary.profile.code,'definition':chart.summary.definition.code,'centers':[(c.code,c.defined) for c in chart.centers],'channels':sorted(c.code for c in chart.channels),'gates':sorted(g.gate for g in chart.activated_gates)})
+          rel = render_relationship_reading_markdown(generate_relationship_reading(compare_relationship(charts[0],charts[1])))
+          assert len(rel)>100
+          print(json.dumps(data,sort_keys=True,ensure_ascii=False))
+          PY
+          PYTHONPATH="$app" python /tmp/hd-localization-check.py > /tmp/hd-before.json
+          python translation-kit/apply.py .
+          python - <<'PY'
+          import ast,json,pathlib
+          catalog=json.loads(pathlib.Path('translation-kit/catalog.json').read_text())
+          allowed={location.rsplit(':',1)[0] for locations in catalog.values() for location in locations}
+          for name in allowed:
+              p=pathlib.Path(name)
+              text=p.read_text(encoding='utf-8')
+              if p.suffix=='.py': ast.parse(text,filename=name)
+              if p.suffix=='.json': json.loads(text)
+          print('Catalog Python and JSON files validated')
+          PY
+          PYTHONPATH="$app" python /tmp/hd-localization-check.py > /tmp/hd-after.json
+          cmp /tmp/hd-before.json /tmp/hd-after.json
+          cd "$root"
+          python - <<'PY'
+          import json,pathlib,subprocess
+          root=pathlib.Path('resonance2/human-design-app')
+          cat=json.loads((root/'translation-kit/catalog.json').read_text())
+          allowed={str(root/loc.rsplit(':',1)[0]) for locs in cat.values() for loc in locs}
+          names=subprocess.check_output(['git','diff','--name-only','-z']).decode().split('\0')
+          names=[n for n in names if n]
+          if not names or any(n not in allowed for n in names): raise SystemExit(f'Unexpected changes: {names}')
+          for name in names:
+              before=subprocess.check_output(['git','show','HEAD:'+name])
+              after=pathlib.Path(name).read_bytes()
+              if before.count(b'\n')!=after.count(b'\n'): raise SystemExit('Line count changed: '+name)
+          subprocess.run(['git','add','--',*names],check=True)
+          print(f'Only {len(names)} catalog files changed; chart structures unchanged; native readings and six report maps ran.')
+          PY
+          git config user.name 'AutoMind localization'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Apply currently supplied faithful English localization after chart and reading verification'
+          git push origin HEAD:refs/heads/integration/automind-unified-os
