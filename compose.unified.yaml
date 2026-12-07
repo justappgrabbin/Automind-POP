@@ -7,6 +7,18 @@ services:
       - '127.0.0.1:6969:6969'
     volumes:
       - automind-unified-state:/data
+    environment:
+      # Autonomous implementation needs an OpenAI-compatible endpoint.
+      # Blank keeps autonomous implementation disabled (the existing behaviour).
+      # Example with the bundled GGUF runtime on the host:
+      #   python -m llama_cpp.server --model qwen2.5-coder-0.5b-instruct-q4_k_m.gguf \
+      #     --chat_format chatml-function-calling --port 8090
+      #   MODEL_BASE_URL=http://host.docker.internal:8090/v1
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-qwen2.5-coder-0.5b}
+      MODEL_API_KEY: ${MODEL_API_KEY:-local-not-required}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
     init: true
     restart: unless-stopped
 volumes:
