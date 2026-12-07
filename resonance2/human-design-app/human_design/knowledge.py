@@ -317,9 +317,9 @@ def _parse_markdown_card(code: str, path: Path) -> ReferenceCard:
     return ReferenceCard(
         code=code,
         title=title,
-        summary=_join_section(sections.get("Core theme", [])),
-        gifts=_collect_bullets(sections.get("Gift", [])),
-        shadows=_collect_bullets(sections.get("When out of balance", [])),
+        summary=_join_section(sections.get("core theme", [])),
+        gifts=_collect_bullets(sections.get("gifts", [])),
+        shadows=_collect_bullets(sections.get("signs of imbalance", [])),
         focus={
             "career": _join_section(sections.get("career", [])),
             "relationship": _join_section(sections.get("relationship", [])),
@@ -335,9 +335,9 @@ def _parse_center_card(code: str, path: Path) -> CenterGuideCard:
     return CenterGuideCard(
         code=code,
         title=title,
-        summary=_join_section(sections.get("Core theme", [])),
-        defined=_join_section(sections.get("Defined", [])),
-        undefined=_join_section(sections.get("Open", [])),
+        summary=_join_section(sections.get("core theme", [])),
+        defined=_join_section(sections.get("defined", [])),
+        undefined=_join_section(sections.get("open", [])),
         focus={
             "career": _join_section(sections.get("career", [])),
             "relationship": _join_section(sections.get("relationship", [])),
@@ -362,7 +362,7 @@ def _parse_markdown_sections(path: Path, default_title: str) -> tuple[str, dict[
             title = stripped[2:].strip()
             continue
         if stripped.startswith("## "):
-            current_heading = stripped[3:].strip().lower()
+            current_heading = stripped[3:].strip().casefold(); current_heading = {"核心主题": "core theme", "礼物": "gifts", "gift": "gifts", "失衡表现": "signs of imbalance", "when out of balance": "signs of imbalance", "已定义": "defined", "开放": "open", "职业": "career", "关系": "relationship", "决策": "decision", "成长": "growth"}.get(current_heading, current_heading)
             sections.setdefault(current_heading, [])
             continue
         if current_heading is None:
