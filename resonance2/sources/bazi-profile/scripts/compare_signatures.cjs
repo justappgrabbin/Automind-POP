@@ -2,6 +2,7 @@
 
 const path = require("node:path");
 const {
+  loadSignatureOrChart,
   parseArgs,
   readJson,
   ensureSignature,
@@ -126,12 +127,9 @@ function main() {
   console.log(JSON.stringify(output, null, 2));
 }
 
-module.exports = { compare };
-if (require.main === module) {
-  try {
-    main();
-  } catch(error) {
-    console.error(error && error.message ? error.message : String(error));
-    process.exitCode = 1;
-  }
+try {
+  main();
+} catch (error) {
+  console.error(error && error.message ? error.message : String(error));
+  process.exit(1);
 }

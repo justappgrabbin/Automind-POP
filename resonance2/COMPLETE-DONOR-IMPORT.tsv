@@ -1,0 +1,6 @@
+repository	upstream_commit	tracked_files	verification
+bazi-profile	0681c16c92488a7da6b5cab9d6dcc5714658a94d	38	exact-upstream-files
+coach-os-frontend-v0.1	0c23f3eee3c4f61710b921cf947457eca3803e3d	92	exact-upstream-files
+here-evidence-memory	1782347a96bc29e55ad1ea0dbace12f83a0082e3	16	exact-upstream-files
+jyotish-nadi-template	6e9e5304b9f14837cc153c33da00e68e70ad789e	50	exact-upstream-files
+sage-coach	7b60a7d11360a910fe4647d2b661aa853639dfc3	8	exact-upstream-files

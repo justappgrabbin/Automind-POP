@@ -88,13 +88,17 @@ function parseSect(value) {
   return sect;
 }
 
-async function calculateBazi(args) {
+async function main() {
   const { buildBaziFromLunar, buildBaziFromSolar } = await import("cantian-tymext");
+  const args = parseArgs(process.argv.slice(2));
+  if (args.help || args.h) {
+    usage(0);
+  }
 
   const hasSolar = Boolean(args.solar);
   const hasLunar = Boolean(args.lunar);
   if (hasSolar === hasLunar) {
-    throw new Error('Choose exactly one of solar or lunar time.');
+    usage(1);
   }
 
   const gender = parseGender(args.gender);
@@ -139,15 +143,10 @@ async function calculateBazi(args) {
     ...result,
   };
 
-  return output;
+  console.log(JSON.stringify(output, null, 2));
 }
 
-module.exports = { calculateBazi };
-if (require.main === module) {
-  const args = parseArgs(process.argv.slice(2));
-  if (args.help || args.h) usage(0);
-  calculateBazi(args).then(output => console.log(JSON.stringify(output, null, 2))).catch(error => {
-    console.error(error && error.message ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+main().catch((error) => {
+  console.error(error && error.message ? error.message : String(error));
+  process.exit(1);
+});
