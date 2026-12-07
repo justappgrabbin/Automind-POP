@@ -1,0 +1,29 @@
+name: Unified Linux port
+on:
+  push:
+    branches: [integration/automind-unified-os]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose -f compose.unified.yaml build
+      - run: docker compose -f compose.unified.yaml up -d --wait --wait-timeout 180
+      - run: docker compose -f compose.unified.yaml exec -T automind python -m unified.smoke
+      - run: |
+          docker compose -f compose.unified.yaml restart
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:6969/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - if: always()
+        run: |
+          docker compose -f compose.unified.yaml logs --tail 100
+          docker compose -f compose.unified.yaml down
