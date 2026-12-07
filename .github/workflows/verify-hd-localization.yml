@@ -48,6 +48,7 @@ jobs:
           print(json.dumps(data,sort_keys=True,ensure_ascii=False))
           PY
           PYTHONPATH="$app" python /tmp/hd-localization-check.py > /tmp/hd-before.json
+          python translation-kit/batch.py status
           python translation-kit/apply.py .
           python - <<'PY'
           import ast,json,pathlib
