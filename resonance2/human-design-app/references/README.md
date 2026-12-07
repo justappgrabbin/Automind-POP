@@ -1,65 +1,65 @@
 # Reference Cards
 
-v0.6 开始把知识从 `human_design/knowledge.py` 拆到 `references/`。
+Starting with v0.6, knowledge was split from  `human_design/knowledge.py`  into  `references/`。
 
-当前约定：
+Current conventions:
 
-- `references/index.json` 是索引入口
-- `references/types/*.md` 存类型卡
-- `references/authorities/*.md` 存权威卡
-- `references/profiles/*.md` 存 人生角色卡
-- `references/centers/*.md` 存中心卡
-- `references/definitions/*.md` 存定义卡
-- `references/gates/*.md` 存 gate 卡
-- `references/channels/*.md` 存 channel 卡
+- `references/index.json`  is the index entry point
+- `references/types/*.md` Stores Type cards
+- `references/authorities/*.md` Stores Authority cards
+- `references/profiles/*.md` Stores Profile cards
+- `references/centers/*.md` Stores center cards
+- `references/definitions/*.md` Stores Definition cards
+- `references/gates/*.md` Stores gate cards
+- `references/channels/*.md` Stores channel cards
 
-Markdown 卡片格式：
+Markdown card format:
 
 ```md
 # 57 The Gentle
 
-## 核心主题
-一段 1-3 句总结。
+## Core theme
+A summary of one to three sentences.
 
-## 礼物
+## Gifts
 - ...
 - ...
 
-## 失衡表现
+## Signs of imbalance
 - ...
 - ...
 
 ## Career
-一段。
+One paragraph.
 
 ## Relationship
-一段。
+One paragraph.
 
 ## Decision
-一段。
+One paragraph.
 
 ## Growth
-一段。
+One paragraph.
 ```
 
-要求：
+Requirements:
 
-1. 不要加 YAML front matter。
-2. 标题与 section 名保持稳定，方便程序解析。
-3. 中文内容为主，英文名只做辅助识别。
+1. Do not add YAML front matter.
+2. Keep headings and section names stable to facilitate program parsing.
+3. The main content is in Chinese; English names are used only for supplementary identification.
 
-中心卡的特例结构：
+Special structure for center cards:
 
 ```md
-# G 中心
+# G Center
 
-## 核心主题
+## Core theme
 ...
 
-## 已定义
+## Defined
 ...
 
-## 开放
+## Open
 ...
 
 ## Career

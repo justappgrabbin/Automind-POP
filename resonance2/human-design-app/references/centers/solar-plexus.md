@@ -1,22 +1,22 @@
-# 情绪中心
+# Solar Plexus Center
 
-## 核心主题
-情绪中心 代表一种持续会影响你判断、行动和关系模式的能量主题。它是否定义，会直接改变你体验这个主题的方式。
+## Core theme
+The Solar Plexus Center represents an energy theme that continually affects your judgment, actions, and relationship patterns. Whether it is defined directly changes the way you experience this theme.
 
-## 已定义
+## Defined
 A defined Emotional Center means you periodically go through an emotional wave. Clarity comes from going through the wave, not from solving it immediately.
 
-## 开放
+## Open
 An open Emotional Center feels other people's emotions strongly. Your boundary practice is knowing which emotions are not yours.
 
 ## Career
-工作里，情绪中心 会影响你处理压力、表达、边界、方向感或稳定度的方式。理解它，能帮助你找到更对位的角色和节奏。
+At work, the Solar Plexus Center affects how you deal with pressure, expression, boundaries, direction, or stability. Understanding it helps you find a more aligned role and rhythm.
 
 ## Relationship
-关系里，情绪中心 常是你最容易稳定输出或最容易放大外界的地方。看清这一点，比试图表现完美更重要。
+In relationships, the Solar Plexus Center is often where you most readily produce consistent output or amplify external influences. Seeing this clearly is more important than trying to appear perfect.
 
 ## Decision
-做决定时，可以先观察 情绪中心 在当前情境里是给你稳定信号，还是在放大外界噪音。
+When making decisions, first observe whether the Solar Plexus Center is giving you a stable signal in the current situation or amplifying external noise.
 
 ## Growth
-成长重点不是把开放修成定义，也不是否认定义的存在，而是更清楚地使用这块中心的真实运作方式。
+The focus of growth is not to turn openness into definition, nor to deny the existence of definition, but to use this center's actual way of operating more clearly.

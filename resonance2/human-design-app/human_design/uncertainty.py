@@ -51,7 +51,7 @@ def analyze_birth_time_range(
     )
     charts = tuple(calculate_chart(sample) for sample in normalized_range.samples)
     if not charts:
-        raise ValueError("至少需要一个区间样本来分析人类图不确定性。")
+        raise ValueError("At least one interval sample is required to analyze Human Design uncertainty.")
 
     samples = tuple(_build_sample(chart) for chart in charts)
     return ChartUncertaintyResult(

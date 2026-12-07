@@ -19,15 +19,15 @@ def generate_timing_reading(timing: TimingAnalysisResult) -> TimingReading:
     type_label = display_type(natal.summary.type.code, natal.summary.type.label)
     headline = (
         f"{timing.timing_label} | {authority_label} "
-        f"{type_label} 当前时机解读"
+        f"{type_label} Current Timing Reading"
     )
     quick_facts = (
-        f"当前时点：{timing.transit_datetime_local}",
-        f"你的权威：{authority_label}",
-        f"锚定中心：{_format_center_codes(timing.anchored_defined_centers) or 'None'}",
-        f"被当前时机放大的开放中心：{_format_center_codes(timing.pressured_open_centers) or 'None'}",
-        f"当前新增通道：{_format_codes(timing.channels.transit_only) or 'None'}",
-        f"当前新增闸门：{_format_ints(timing.gates.transit_only[:6]) or 'None'}",
+        f"Current point in time: {timing.transit_datetime_local}",
+        f"Your Authority: {authority_label}",
+        f"Anchoring centers: {_format_center_codes(timing.anchored_defined_centers) or 'None'}",
+        f"Open centers amplified by current timing: {_format_center_codes(timing.pressured_open_centers) or 'None'}",
+        f"Current new channels: {_format_codes(timing.channels.transit_only) or 'None'}",
+        f"Current new gates: {_format_ints(timing.gates.transit_only[:6]) or 'None'}",
         *tuple(f"Input precision notes: {warning}" for warning in natal.input.warnings),
     )
     sections = (
@@ -37,9 +37,9 @@ def generate_timing_reading(timing: TimingAnalysisResult) -> TimingReading:
         _practice_section(timing),
     )
     suggested_questions = (
-        "这个阶段我最该顺着什么推进，而最不该因为焦虑去硬推什么？",
-        "如果我现在有一个现实决定，怎样区分当前时机压力和我自己的真实权威？",
-        "接下来 7 天最值得观察的一个重复信号是什么？",
+        "What should I most move forward with during this phase, and what should I most avoid forcing out of anxiety?",
+        "If I have a real-world decision to make now, how can I distinguish the pressure of current timing from my own genuine Authority?",
+        "What is one recurring signal most worth observing over the next 7 days?",
     )
     return TimingReading(
         generated_at_utc=datetime.now(UTC).isoformat(),
@@ -53,7 +53,7 @@ def generate_timing_reading(timing: TimingAnalysisResult) -> TimingReading:
 
 def render_timing_reading_markdown(reading: TimingReading) -> str:
     lines: list[str] = []
-    lines.append("# 人类图 Timing 解读")
+    lines.append("# Human Design Timing Reading")
     lines.append("")
     lines.append(reading.headline)
     lines.append("")
@@ -79,30 +79,30 @@ def render_timing_reading_markdown(reading: TimingReading) -> str:
 
 def _atmosphere_section(timing: TimingAnalysisResult) -> ReadingSection:
     summary = (
-        f"这个 `{timing.timing_label}` 时点更像一层短期天气，不会改变你的底层配置，"
-        "但会放大某些中心、通道和闸门，让某些议题在这段时间更有存在感。"
+        f"This  `{timing.timing_label}`  point in time is more like a layer of short-term weather. It will not change your underlying configuration,"
+        "but it will amplify certain centers, channels, and gates, giving certain issues a greater presence during this period."
     )
     bullets = (
         (
-            f"锚定中心：{_format_center_codes(timing.anchored_defined_centers)}。这些主题既是你的长期稳定区，也是当前仍然能站得住的地方。"
+            f"Anchoring centers: {_format_center_codes(timing.anchored_defined_centers)}. These themes are both your long-term areas of stability and places where you can still stand firm now."
             if timing.anchored_defined_centers
-            else "锚定中心：当前没有额外被重复强化的定义中心，所以这段时机更像变化型天气，而不是稳定放大型天气。"
+            else "Anchoring centers: there are currently no additionally reinforced defined centers, so this timing is more like changing weather than weather that amplifies stability."
         ),
         (
-            "当前新增通道："
+            "Current new channels: "
             + "；".join(_channel_bullet(code) for code in timing.channels.transit_only[:3])
             if timing.channels.transit_only
-            else "当前新增通道：没有特别突出的临时通道主题，这个时机更偏闸门级和中心级波动。"
+            else "Current new channels: there are no particularly prominent temporary channel themes; this timing is more characterized by fluctuations at the gate and center levels."
         ),
         (
-            f"当前新增闸门：{_format_ints(timing.gates.transit_only[:6])}。这些短期主题更容易成为最近几天的触发点。"
+            f"Current new gates: {_format_ints(timing.gates.transit_only[:6])}. These short-term themes are more likely to become triggers over the next few days."
             if timing.gates.transit_only
-            else "当前新增闸门：这段时间和你的本命主题重合度更高，短期噪音相对没那么强。"
+            else "Current new gates: this period overlaps more strongly with your natal themes, so short-term noise is relatively less pronounced."
         ),
     )
     return ReadingSection(
         key="current-atmosphere",
-        title="当前气候",
+        title="Current climate",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -117,26 +117,26 @@ def _atmosphere_section(timing: TimingAnalysisResult) -> ReadingSection:
 
 def _pressure_section(timing: TimingAnalysisResult) -> ReadingSection:
     summary = (
-        "真正需要留意的不是“今天适不适合做事”，而是哪些本来不是你稳定发力点的地方，"
-        "现在被外界时机短暂放大了。"
+        "What truly deserves attention is not “whether today is suitable for doing things,” but which areas that are not normally stable points of exertion for you"
+        " are currently being amplified temporarily by external timing."
     )
     bullets = (
         (
-            "被放大的开放中心："
+            "Amplified open centers: "
             + "；".join(_pressured_center_bullet(code) for code in timing.pressured_open_centers[:3])
             if timing.pressured_open_centers
-            else "被放大的开放中心：当前没有特别突出的外界中心压力，这个阶段更适合靠自己的稳定结构做推进。"
+            else "Amplified open centers: there is currently no particularly prominent external center pressure; this phase is more suited to moving forward through your own stable structure."
         ),
         (
-            f"Shared gates: {_format_ints(timing.gates.shared[:6])}。这些主题会让你觉得“最近这个议题特别熟”，因为它本来就在你的盘里。"
+            f"Shared gates: {_format_ints(timing.gates.shared[:6])}. These themes make you feel that “this issue has been particularly familiar lately,” because it is already in your chart."
             if timing.gates.shared
-            else "共享闸门：当前和你本命没有太多重合，所以更要区分什么是短期天气，什么是你的长期方向。"
+            else "Shared gates: there is currently not much overlap with your natal chart, so it is especially important to distinguish short-term weather from your long-term direction."
         ),
-        "当你突然想加速、证明、承诺或情绪反应变大时，先问一句：这真是我的长期节奏，还是当下天气在放大我？",
+        "When you suddenly want to speed up, prove yourself, commit, or have a stronger emotional reaction, first ask: is this really my long-term rhythm, or is the current weather amplifying me?",
     )
     return ReadingSection(
         key="pressure-points",
-        title="压力与放大点",
+        title="Pressure and points of amplification",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -157,27 +157,27 @@ def _decision_section(timing: TimingAnalysisResult) -> ReadingSection:
     authority_summary = (
         authority_card.summary
         if authority_card is not None
-        else "当前决策仍然要回到你的身体权威，而不是回到外界节奏。"
+        else "Current decisions must still return to your bodily Authority, not to external rhythms."
     )
     summary = (
-        "Timing 的价值不是替你下结论，而是提醒你：在这个阶段，什么会扰动你的判断，什么又能帮你回到自己的权威。"
+        "The value of timing is not to reach conclusions for you, but to remind you what may disturb your judgment in this phase and what may help you return to your own Authority."
     )
     bullets = (
-        f"你的主决策方式仍然是「{authority_label}」。{authority_summary}",
+        f"Your primary decision-making method is still “{authority_label}」。{authority_summary}",
         (
-            f"如果最近最强的是「{_format_center_codes(timing.pressured_open_centers[:1])}」压力，做重大决定时更要避免被一时情绪或场域节奏推着走。"
+            f"If the strongest recent pressure is “{_format_center_codes(timing.pressured_open_centers[:1])}”, take particular care when making major decisions not to be pushed along by momentary emotions or the rhythm of the environment."
             if timing.pressured_open_centers
-            else "当前外界中心压力不算特别重，反而更适合把注意力放回你自己原本的决策节奏。"
+            else "External center pressure is currently not particularly heavy, so it is more appropriate to return your attention to your own original decision-making rhythm."
         ),
         (
-            f"如果短期新增了通道 {timing.channels.transit_only[0]}，这几天更容易在这个主题上感到“事情非处理不可”。先辨别这是时机提醒，还是你真的要现在拍板。"
+            f"If the short term brings in a new channel  {timing.channels.transit_only[0]}, over the next few days you are more likely to feel that “this matter must be dealt with” on this theme. First distinguish whether this is a timing reminder or whether you genuinely need to decide now."
             if timing.channels.transit_only
-            else "如果没有明显的临时通道驱动，就不要为了制造确定感而强行定一个结果。"
+            else "If there is no obvious temporary channel drive, do not force a result merely to create a sense of certainty."
         ),
     )
     return ReadingSection(
         key="decision-window",
-        title="决策窗口",
+        title="Decision window",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(
@@ -192,24 +192,24 @@ def _decision_section(timing: TimingAnalysisResult) -> ReadingSection:
 
 def _practice_section(timing: TimingAnalysisResult) -> ReadingSection:
     summary = (
-        "这个阶段最有价值的不是“抓住所有机会”，而是做几条足够小、能验证时机感的实验。"
+        "What is most valuable in this phase is not “seizing every opportunity,” but conducting several experiments small enough to verify your sense of timing."
     )
     bullets = (
-        "把接下来 7 天最重要的决定都拆成两步：先记录第一反应，再等你的权威真正给出确认。",
+        "Break the most important decisions over the next 7 days into two steps: first record your initial reaction, then wait for your Authority to genuinely confirm.",
         (
-            f"如果「{_format_center_codes(timing.pressured_open_centers[:1])}」被放大，遇到强烈波动时先不要立刻解释、承诺或翻盘，先让波过去。"
+            f"If “{_format_center_codes(timing.pressured_open_centers[:1])}” is amplified, do not immediately explain, commit, or reverse course when you encounter strong fluctuations; first let the wave pass."
             if timing.pressured_open_centers
-            else "如果当前没有明显的外界中心放大，就更适合测试稳定推进而不是频繁改方向。"
+            else "If there is currently no obvious external amplification of centers, it is more appropriate to test steady advancement than to change direction frequently."
         ),
         (
-            f"把新增闸门 {timing.gates.transit_only[0]} 当成观察点：最近几天，相关主题会怎样在工作、关系或情绪里反复出现？"
+            f"Treat the new gate  {timing.gates.transit_only[0]}  as a point of observation: over the next few days, how will its related theme recur in work, relationships, or emotions?"
             if timing.gates.transit_only
-            else "把最近最重复出现的现实场景记下来，区分它是长期课题，还是短期天气。"
+            else "Record the most frequently recurring real-life situations lately, distinguishing whether they are a long-term issue or short-term weather."
         ),
     )
     return ReadingSection(
         key="timing-practice",
-        title="阶段练习",
+        title="Phase-specific practices",
         summary=summary,
         bullets=bullets,
         sources=_unique_sources(

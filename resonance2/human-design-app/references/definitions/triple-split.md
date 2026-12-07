@@ -1,24 +1,24 @@
 # triple-split Definition
 
-## 核心主题
-三重分裂定义说明你需要更多移动、更多人际流动和更多场域切换来帮助内部完成整合。
+## Core theme
+Triple Split Definition indicates that you need more movement, interpersonal flow, and changes of setting to help complete internal integration.
 
-## 礼物
-- 这类定义方式会决定你如何形成内部清晰，以及何时需要环境或关系来帮助整合。
-- 当你尊重自己的定义结构时，会更容易找到适合自己的节奏。
+## Gifts
+- This kind of Definition determines how you develop internal clarity and when you need the environment or relationships to help with integration.
+- When you respect your Definition structure, it is easier to find a rhythm that suits you.
 
-## 失衡表现
-- 用别人的整合方式要求自己，容易导致急躁、怀疑或过度社交。
-- 不理解自己的定义结构时，会误把正常节奏差异当成能力问题。
+## Signs of imbalance
+- Demanding that you integrate things in the way others do readily leads to impatience, doubt, or excessive socializing.
+- Without understanding your Definition structure, you may mistake normal differences in rhythm for problems with your abilities.
 
 ## Career
-工作里，这种定义方式会影响你处理复杂任务、协作以及信息整合的习惯。理解它，有助于减少无效消耗。
+At work, this kind of Definition affects your habits in handling complex tasks, collaboration, and information integration. Understanding it helps reduce ineffective expenditure of energy.
 
 ## Relationship
-关系里，这种定义也会决定你是更偏向内部消化，还是更需要互动来连通自己。
+In relationships, this Definition also determines whether you tend to digest things internally or need more interaction to connect yourself.
 
 ## Decision
-做决定时，要把自己的内部连线方式考虑进去，不要只照搬外界最流行的决策流程。
+When making decisions, take your own internal connectivity into account instead of simply copying the most popular external decision-making process.
 
 ## Growth
-成长重点是接受自己的整合节奏，并围绕这种结构去设计生活和合作，而不是持续自我对抗。
+The focus of growth is accepting your integration rhythm and designing life and collaboration around this structure, rather than continually fighting yourself.

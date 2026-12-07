@@ -804,38 +804,38 @@ def _wealth_channels_item(chart: HumanDesignChart, channels) -> InterpretationMa
     value_lines = []
     for channel in channels:
         projected = "project" in channel.channel_type.code.lower()
-        value_path = "适合用判断、引导和方法形成价值" if projected else "适合做成持续交付或可重复产出"
+        value_path = "Suited to creating value through judgment, guidance, and methods" if projected else "Suited to sustained delivery or repeatable output"
         value_lines.append(
-            f"{_channel_name(channel)}：{CHANNEL_LINES.get(channel.code, '这是一条可以反复调用的能力线路')}；{value_path}。"
+            f"{_channel_name(channel)}：{CHANNEL_LINES.get(channel.code, 'This is an ability pathway that can be drawn on repeatedly.')}；{value_path}。"
         )
     key = "wealth.02-14-main-track" if has_0214 else "wealth.channel-combination"
     if len(channels) == 1:
-        title = f"{names[0]}怎样形成价值"
+        title = f"{names[0]}How to create value"
         user = (
-            f"{names[0]}在财富上的价值，不是把通道名称拿去售卖，而是把这种能力用于一个结果清楚的问题："
+            f"{names[0]}Its value in wealth is not in selling the name of the channel, but in applying this ability to a problem with a clearly defined outcome:"
             f"{CHANNEL_LINES.get(channels[0].code, 'Connecting two kinds of resources into a stable ability')}。"
-            f"当{summary['profile']}让别人以合适方式认识你，并且 {summary['authority_professional']} 确认这份承诺值得投入，你才更容易把天然能力做成可定价的服务、职责或产品。"
+            f"When {summary['profile']} allows others to recognize you in an appropriate way, and  {summary['authority_professional']}  confirms that this commitment is worth investing in, it becomes easier for you to turn your natural ability into a service, responsibility, or product that can be priced."
         )
-        followup = f"结合我的现实工作，{names[0]}最适合形成哪一种产品、服务或职责？"
+        followup = f"Considering my actual work, {names[0]} is best suited to becoming what kind of product, service, or responsibility?"
     else:
-        title = "02-14 等能力怎样共同形成价值" if has_0214 else "你的能力组合怎样形成价值"
+        title = "How abilities such as 02-14 create value together" if has_0214 else "How your combination of abilities creates value"
         user = (
-            f"Your {'、'.join(names)}可以进入同一项交付，但商业价值不来自通道数量，而来自它们最终解决了什么问题。"
-            "先用真实案例排出过程：你最先看见什么、接着做了什么、最后替客户减少了什么代价或增加了什么结果；可重复的部分才有资格被定价。"
+            f"Your {'、'.join(names)} can enter into the same deliverable, but commercial value does not come from the number of channels; it comes from what problems they ultimately solve."
+            "First lay out the process using a real case: what did you see first, what did you do next, and what cost did you ultimately reduce or what result did you improve for the customer? Only the repeatable parts qualify for pricing."
         )
-        followup = "结合我的现实工作，这组能力最适合形成哪一种产品、服务或职责？"
+        followup = "Considering my actual work, what kind of product, service, or responsibility is this combination of abilities best suited to becoming?"
     return _item(
         key=key,
         title=title,
-        subtitle="把完整能力组合变成一项清楚、可重复、能定价的交付",
+        subtitle="Turn the complete combination of abilities into a clear, repeatable deliverable that can be priced.",
         basis=tuple(f"Defined channels: {name}" for name in names),
         user=user,
         scenes=tuple(value_lines),
-        embodied=("客户能说清你解决了什么问题，你也能用相似步骤再次交付，而不是每次靠临场救火。",),
-        blind=("天然能力常被免费用来帮忙；如果不记录过程和结果，别人只能觉得你人很好，却不知道该购买什么。",),
-        stuck=("事情做了很多，口碑也不差，但每次都从零开始，收入无法随着经验积累而提高。",),
-        causes=("盘面机制：稳定通道会重复出现，却不会自动变成产品；现实场景：只临时救场、不提炼共同问题，市场就看不见这套能力组合。",),
-        practices=("选一次最有效的帮助，写清客户原来的问题、你的三个关键动作和最后结果，再用同一结构验证第二次。",),
+        embodied=("Customers can clearly describe the problem you solved, and you can deliver again using similar steps, rather than relying on last-minute firefighting each time.",),
+        blind=("Natural abilities are often used to help others for free; if you do not record the process and results, people can only feel that you are a very nice person, without knowing what to purchase.",),
+        stuck=("You have done many things and have a decent reputation, but you start from zero every time, and income cannot rise as experience accumulates.",),
+        causes=("Chart mechanism: stable channels recur, but do not automatically become products; real-life scenario: if you only step in to rescue situations temporarily without extracting the common problems, the market cannot see this combination of abilities.",),
+        practices=("Choose the most effective instance of helping someone. Describe the customer’s original problem, your three key actions, and the final result, then verify it a second time using the same structure.",),
         followups=(followup,),
     )
 
@@ -847,40 +847,40 @@ def _wealth_boundary_item(chart: HumanDesignChart) -> InterpretationMapItem:
     risks = []
     practices = []
     if "heart" in open_codes:
-        risks.append("意志力中心开放：为了证明自己值钱，容易低价、多送、先承诺后计算成本。")
-        practices.append("报价前先写清交付范围、修改次数和不包含事项，不用多做证明价值。")
+        risks.append("Open Ego Center: to prove your worth, you are likely to price too low, give extra, or commit before calculating costs.")
+        practices.append("Before quoting, specify the scope of delivery, number of revisions, and exclusions; do not prove your value by doing extra work.")
     if "root" in open_codes:
-        risks.append("根部中心开放：客户一催就把对方的紧急程度当成自己的优先级。")
-        practices.append("所有“很急”的需求都换算成明确加急成本和新的交付时间。")
+        risks.append("Open Root Center: when a customer rushes you, you treat their urgency as your own priority.")
+        practices.append("Convert all “very urgent” requests into explicit rush costs and a new delivery time.")
     if "solar-plexus" in open_codes:
-        risks.append("情绪中心开放：为了避免对方失望，当场接受额外要求。")
-        practices.append("新增需求不当场答应，统一在离开对话后书面确认范围和价格。")
+        risks.append("Open Solar Plexus Center: to avoid disappointing the other person, you accept additional requests on the spot.")
+        practices.append("Do not agree to additional requests on the spot; confirm the scope and price in writing after leaving the conversation.")
     if "sacral" in open_codes:
-        risks.append("荐骨中心开放：容易把别人的持续工作能力当成自己的正常电量。")
-        practices.append("用可交付结果而不是在线时长定价，并给工作设置明确停止点。")
+        risks.append("Open Sacral Center: you are likely to treat other people’s capacity for sustained work as your own normal energy level.")
+        practices.append("Price according to deliverable results rather than hours online, and set a clear stopping point for work.")
     if not risks:
-        risks.append("你的中心较稳定，主要风险不是借到别人的压力，而是因为能扛就把所有责任都留在自己身上。")
-        practices.append("每个新承诺都先检查资源容量，不用“我能做”替代“这值得我做”。")
+        risks.append("Your centers are relatively stable; your main risk is not borrowing other people’s pressure but keeping every responsibility for yourself because you can bear it.")
+        practices.append("First check your resource capacity with every new commitment; do not substitute “I can do it” for “this is worth doing.”")
     basis = tuple(f"Open centers: {_center_name(center.code)}" for center in open_centers)
     if not basis:
         basis = ("All nine centers are defined", f"Authority：{summary['authority_professional']}")
     cause = (
-        "盘面机制：开放中心会放大证明、赶快和避免冲突的压力；现实场景：报价或合作谈判里，你可能先照顾对方感受，最后才计算自己的成本。"
+        "Chart mechanism: open centers amplify pressure to prove yourself, hurry, and avoid conflict; real-life scenario: in pricing or collaboration negotiations, you may attend to the other person’s feelings first and calculate your own costs last."
         if open_centers
-        else "盘面机制：九个中心都能稳定供能，但稳定不等于容量无限；现实场景：因为你确实能负责、能推进，合作方会持续把额外任务留给你。"
+        else "Chart mechanism: all nine centers can supply energy reliably, but stability does not mean unlimited capacity; real-life scenario: because you really can take responsibility and move things forward, collaborators continue leaving extra tasks to you."
     )
     return _item(
         key="wealth.promise-boundary",
-        title="什么最容易让你赚得多、剩得少",
-        subtitle="财富损耗常发生在承诺时，而不是花钱时",
+        title="What most easily causes you to earn a lot but retain little?",
+        subtitle="Wealth is often lost at the point of commitment, not at the point of spending.",
         basis=basis,
-        user="保财首先是保护时间、注意力、交付边界和议价权。真正危险的不是一次消费，而是一个会持续吞噬资源的错误承诺。",
+        user="Preserving wealth begins with protecting time, attention, delivery boundaries, and bargaining power. The real danger is not a single expenditure but a mistaken commitment that continually consumes resources.",
         scenes=tuple(risks),
-        blind=("把客户满意等同于无限配合，把负责等同于所有问题都自己兜底。",),
-        stuck=("收入看起来不低，但修改、沟通、救火和情绪劳动不断增加，实际时薪越来越低。",),
+        blind=("Equating customer satisfaction with unlimited accommodation and responsibility with personally covering every problem.",),
+        stuck=("Income appears substantial, but revisions, communication, firefighting, and emotional labor keep increasing, and your actual hourly earnings become lower and lower.",),
         causes=(cause,),
         practices=tuple(practices),
-        followups=("结合我现在的工作，帮我写一套更适合我的报价和承诺边界。",),
+        followups=("Considering my current work, help me write a set of pricing and commitment boundaries that suits me better.",),
     )
 
 
@@ -888,26 +888,26 @@ def _relationship_emotion_item(chart: HumanDesignChart) -> InterpretationMapItem
     emotional = next((center for center in chart.centers if center.code == "solar-plexus"), None)
     defined = bool(emotional and emotional.defined)
     if defined:
-        user = "你的情绪中心已定义，情绪有自己的波。关系中的清晰不是“现在感觉很强”，而是走过高点和低点之后，答案是否仍然存在。"
-        scenes = ("高点容易过度承诺，低点容易否定整段关系；两边都先不作最终决定。",)
-        practice = "争执或重大承诺后至少隔一晚，再用平稳状态下的答案继续谈。"
+        user = "Your Solar Plexus Center is defined, and your emotions have their own wave. Clarity in a relationship is not “the feeling is strong right now,” but whether the answer remains after passing through the highs and lows."
+        scenes = ("At a high point you are likely to overcommit, and at a low point you are likely to invalidate the entire relationship; make no final decision at either extreme.",)
+        practice = "After a disagreement or major commitment, wait at least overnight, then continue the discussion with the answer you have in a more even state."
     else:
-        user = "你的情绪中心开放，会放大对方和现场的情绪。你可能比对方更难受，于是急着安抚、道歉或答应，只为了让情绪赶快结束。"
-        scenes = ("对方失望时，你容易先怀疑是不是自己做错了；对方生气时，你容易跳过自己的需要去恢复和平。",)
-        practice = "冲突时先暂停，不急着解释和解决；离开现场后分辨哪些感受仍然属于你。"
+        user = "Your Solar Plexus Center is open and amplifies the emotions of others and the situation. You may feel worse than the other person, so you hurry to soothe, apologize, or agree simply to bring the emotion to an end."
+        scenes = ("When the other person is disappointed, you readily wonder whether you did something wrong; when they are angry, you readily bypass your own needs to restore peace.",)
+        practice = "Pause first during conflict; do not rush to explain or resolve it. After leaving the situation, distinguish which feelings still belong to you."
     return _item(
         key="relationship.emotional-boundary",
-        title="冲突中怎样不丢掉自己",
-        subtitle="情绪强度不能替你作决定",
-        basis=(f"情绪中心：{'Defined' if defined else 'Open'}",),
+        title="How not to lose yourself in conflict",
+        subtitle="Emotional intensity cannot decide for you.",
+        basis=(f"Solar Plexus Center: {'Defined' if defined else 'Open'}",),
         user=user,
         scenes=scenes,
-        embodied=("你可以感受到情绪，也可以不在情绪最高处决定关系的方向。",),
-        blind=("把立刻恢复和谐当成关系成熟，实际上真实问题可能只是被压了下去。",),
-        stuck=("当场答应、事后后悔；表面没冲突，身体却越来越不想靠近。",),
-        causes=("盘面机制：情绪波或情绪放大会暂时改变感受强度；现实场景：对方要求马上给答案时，你容易用结束不舒服来代替真正清晰。",),
+        embodied=("You can feel emotions without deciding the direction of your relationship at the height of those emotions.",),
+        blind=("Treating the immediate restoration of harmony as relationship maturity, when the real problem may simply have been suppressed.",),
+        stuck=("Agreeing on the spot and regretting it later; there is no conflict on the surface, but your body increasingly does not want to come close.",),
+        causes=("Chart mechanism: the emotional wave or emotional amplification temporarily changes the intensity of feelings; real-life scenario: when someone demands an immediate answer, you may substitute ending discomfort for genuine clarity.",),
         practices=(practice,),
-        followups=("拿我最近一次冲突，帮我分辨当时哪些感受可能被放大了。",),
+        followups=("Using my most recent conflict, help me distinguish which feelings may have been amplified at the time.",),
     )
 
 
@@ -915,65 +915,65 @@ def _mission_channels_item(chart: HumanDesignChart, channels) -> InterpretationM
     summary = _summary(chart)
     names = tuple(_channel_name(channel) for channel in channels)
     expressions = tuple(
-        f"{_channel_name(channel)}：{CHANNEL_LINES.get(channel.code, '这条能力线路会反复参与到你的长期贡献中')}。"
+        f"{_channel_name(channel)}：{CHANNEL_LINES.get(channel.code, 'This ability pathway will repeatedly participate in your long-term contribution.')}。"
         for channel in channels
     )
     if len(channels) == 1:
         user = (
-            f"{names[0]}不是你的使命本身，而是让「{summary['cross']}」落进现实的一条稳定能力线路。"
-            f"它具体会带来：{CHANNEL_LINES.get(channels[0].code, '这条能力线路会反复参与到你的长期贡献中')}。"
-            f"这项能力要通过{summary['profile']}的人生路径成熟，并由 {summary['authority_professional']} 判断眼前的人和事情是否值得投入。"
+            f"{names[0]} is not your mission itself, but a stable ability pathway that brings “{summary['cross']}” into reality."
+            f"It specifically brings: {CHANNEL_LINES.get(channels[0].code, 'This ability pathway will repeatedly participate in your long-term contribution.')}。"
+            f"This ability needs to mature through {summary['profile']}’s life path, and  {summary['authority_professional']}  determines whether the people and matters before you are worth investing in."
         )
-        embodied = "当这条能力长期服务同一类真实问题时，使命会从抽象感觉变成别人能感受到的贡献。"
-        blind = "把最强的一条能力直接等同于使命，结果不分对象地重复使用，主线反而只剩惯性。"
-        practice = "从过去有效的项目里选一个真实问题，让这条能力连续服务 90 天；每两周记录一次具体结果和自己的生命力。"
+        embodied = "When this ability serves the same kind of real problem over the long term, your mission changes from an abstract feeling into a contribution others can experience."
+        blind = "Equating your strongest ability directly with your mission and consequently using it repeatedly without regard for whom it serves, leaving only inertia in your main direction."
+        practice = "Choose one real problem from a past effective project and let this ability serve it for 90 consecutive days; every two weeks record concrete results and your own vitality."
     else:
         user = (
-            f"Your {'、'.join(names)} is “{summary['cross']}」落地时可以反复使用的能力。"
-            "这些能力不必各自发展成一份身份；先看它们在同一项贡献里实际承担了哪些步骤，再用结果判断哪条组合值得长期积累。"
+            f"Your {'、'.join(names)} is “{summary['cross']}” are abilities that can be used repeatedly when bringing it into practice."
+            "These abilities need not each develop into a separate identity; first see what steps they actually undertake within the same contribution, then use the results to judge which combination is worth accumulating over the long term."
         )
-        embodied = "当这些能力长期服务同一类人和问题时，使命会从抽象感觉变成别人能感受到的真实贡献。"
-        blind = "只追求使命主题听起来正确，却没有让能力持续服务现实；或者每项能力都另开一个方向，主线始终无法积累。"
-        practice = "从过去有效的项目里选一个真实问题，让这些能力连续服务 90 天，不先扩大身份，只记录结果。"
+        embodied = "When these abilities serve the same kinds of people and problems over the long term, your mission changes from an abstract feeling into a real contribution others can experience."
+        blind = "Only pursuing a mission theme that sounds right without having your abilities serve reality consistently; or opening a separate direction for each ability so your main direction never accumulates."
+        practice = "Choose one real problem from a past effective project and let these abilities serve it for 90 consecutive days. Do not expand your identity first; simply record results."
     return _item(
         key="mission.channel-combination",
-        title="使命靠哪些真实能力落地",
-        subtitle="使命不是意义感，而是能力长期服务于同一类真实问题",
+        title="Through which real abilities does your mission take shape?",
+        subtitle="A mission is not a feeling of meaning, but abilities serving the same kind of real problem over the long term.",
         basis=tuple(f"Defined channels: {name}" for name in names),
         user=user,
         scenes=expressions,
         embodied=(embodied,),
         blind=(blind,),
-        stuck=("总在寻找更准确的身份说明，却很少把一项已经有效的贡献连续做完一个周期。",),
+        stuck=("Always searching for a more accurate description of your identity, yet rarely completing a full cycle of a contribution that is already effective.",),
         practices=(practice,),
     )
 
 
 def _relationship_open_center_line(code: str) -> str:
     lines = {
-        "head": "头顶中心开放：容易被对方的问题占满头脑，把替对方想明白当成亲密。",
-        "ajna": "阿姬娜中心开放：容易为了关系稳定而认同对方的观点，害怕自己显得不确定。",
-        "throat": "喉咙中心开放：容易为了被看见而多说，或在不合适的时机解释自己。",
-        "g": "G中心开放：容易被有方向感的人吸引，再把对方的路当成自己的路。",
-        "heart": "意志力中心开放：容易用付出、承诺和比较证明自己值得被爱。",
-        "spleen": "脾中心开放：容易留在熟悉但不健康的关系里，因为离开让身体不安。",
-        "solar-plexus": "情绪中心开放：容易替对方承担情绪，只求冲突赶快结束。",
-        "sacral": "荐骨中心开放：容易跟着对方的工作和生活节奏一直撑，不知道什么时候该停。",
-        "root": "根部中心开放：容易在对方催促时赶快承诺，把紧迫感误认成关系需要。",
+        "head": "Open Head Center: your mind is easily filled with the other person’s questions, and you mistake figuring things out for them for intimacy.",
+        "ajna": "Open Ajna Center: you readily agree with the other person’s views for the sake of relationship stability, fearing that you will appear uncertain.",
+        "throat": "Open Throat Center: you readily speak more to be seen, or explain yourself at an inappropriate time.",
+        "g": "Open G Center: you are readily attracted to people with a sense of direction and then treat their path as your own.",
+        "heart": "Open Ego Center: you readily use giving, commitment, and comparison to prove that you are worthy of love.",
+        "spleen": "Open Spleen Center: you readily remain in familiar but unhealthy relationships because leaving makes your body uneasy.",
+        "solar-plexus": "Open Solar Plexus Center: you readily take on the other person’s emotions, wanting only for conflict to end quickly.",
+        "sacral": "Open Sacral Center: you readily keep pushing yourself along with the other person’s work and life rhythm, without knowing when to stop.",
+        "root": "Open Root Center: when the other person rushes you, you readily hurry to commit and mistake urgency for a relationship need.",
     }
-    return lines.get(code, f"{_center_name(code)}开放：关系现场会放大这里的感受，需要离开现场再判断。")
+    return lines.get(code, f"{_center_name(code)}Open: relationship situations amplify feelings here; leave the situation before making a judgment.")
 
 
 def _relationship_profile_guide(code: str) -> str:
     if code == "2-4":
-        return "你既需要不被打扰的独处，也需要从信任网络中自然进入关系；越被催着社交或立刻靠近，越难分辨真实意愿。"
+        return "You need both undisturbed solitude and to enter relationships naturally through your network of trust; the more you are pushed to socialize or get close immediately, the harder it is to distinguish your genuine willingness."
     lines = [int(value) for value in code.split("-") if value.isdigit()]
     if len(lines) == 2:
         return (
-            f"你以{lines[0]}爻的学习方式进入亲密，也会在关系中呈现{lines[1]}爻的社会角色。"
-            "适合你的关系需要允许这两种节奏同时存在。"
+            f"You enter intimacy through the learning style of Line {lines[0]}, and in relationships you also present the social role of Line {lines[1]}."
+            "A relationship suited to you needs to allow both of these rhythms to exist simultaneously."
         )
-    return "你需要按自己的人生角色节奏建立连接，而不是复制别人靠近和承诺的速度。"
+    return "You need to establish connections according to your own Profile’s rhythm rather than copying the speed at which others approach and commit."
 
 
 def _activation(chart: HumanDesignChart, imprint: str, planet: str):
@@ -983,16 +983,16 @@ def _activation(chart: HumanDesignChart, imprint: str, planet: str):
 
 def _activation_sentence(label: str, activation) -> str:
     theme = display_gate_theme(activation.gate, activation.gate_theme)
-    return f"{label}：{activation.gate}.{activation.line}「{theme}」。观察这个主题怎样在你重要选择和长期贡献中反复出现。"
+    return f"{label}：{activation.gate}.{activation.line}「{theme}”. Observe how this theme recurs in your important choices and long-term contributions."
 
 
 def _authority_guide(code: str) -> str:
-    guide = AUTHORITY_GUIDES.get(code, "决定要回到你自己的内在信号，而不是只看利弊表。")
+    guide = AUTHORITY_GUIDES.get(code, "Decisions must return to your own inner signals, rather than relying only on a list of pros and cons.")
     replacements = {
         "Sacral Authority": "Sacral Authority",
         "Emotional Authority": "Emotional Authority",
         "Splenic Authority": "Splenic Authority",
-        "意志权威": "Ego Authority",
+        "Ego Authority": "Ego Authority",
         "Self-Projected Authority": "Self-Projected Authority",
         "Outer Authority": "Environmental Authority",
         "Lunar Authority": "Lunar Authority",

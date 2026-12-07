@@ -2,11 +2,11 @@
   {
     "atom_id": "type.generator.response",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "生产者策略",
+    "topic": "Generator Strategy",
     "map_types": ["body", "wealth", "talent", "mission"],
     "chart_keys": ["type:pure-generator", "type:manifesting-generator", "strategy:respond"],
-    "summary": "生产者的核心不是主动从头脑发起，而是通过身体回应把生命力投向正确对象。",
-    "user_translation": "你不是越主动越对，而是越能听见身体的“有反应/没反应”，越容易把力气用在真正能做深的事情上。"
+    "summary": "The essence of a Generator is not to initiate actively from the mind, but to direct vitality toward the right things through bodily response.",
+    "user_translation": "Being more proactive does not mean being more correct; the more clearly you hear your body’s response or lack of response, the more readily you can use your strength for things you can truly develop in depth."
   },
   {
     "atom_id": "authority.sacral.body-signal",
@@ -14,223 +14,223 @@
     "topic": "Sacral Authority",
     "map_types": ["body", "wealth", "relationship", "mission"],
     "chart_keys": ["authority:sacral", "center:sacral:defined"],
-    "summary": "荐骨权威依赖即时身体回应，适合用具体问题和现实刺激来确认方向。",
-    "user_translation": "重大选择不要只靠想明白，先把问题变成身体能回答的具体选项：要不要、想不想、靠近还是退开。"
+    "summary": "Sacral Authority relies on immediate bodily response and is suited to confirming direction through concrete questions and real-world stimuli.",
+    "user_translation": "For major choices, do not rely only on figuring them out mentally. First turn the question into concrete options your body can answer: yes or no, want or do not want, approach or withdraw."
   },
   {
     "atom_id": "profile.2-4.natural-talent-network",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book", "chetan-parkyn-human-design"],
-    "topic": "2/4 人生角色",
+    "topic": "2/4 Profile",
     "map_types": ["talent", "wealth", "relationship", "mission"],
     "chart_keys": ["profile:2-4"],
-    "summary": "2线有天然才华和独处熟成，4线通过熟人网络、信任关系和被召唤展开机会。",
-    "user_translation": "你很多能力不是靠用力表演出来的，而是在独处里养熟，再通过真正认识你的人把你叫出来。"
+    "summary": "Line 2 has natural talents and matures in solitude; Line 4 unfolds opportunities through networks of acquaintances, relationships of trust, and being called out.",
+    "user_translation": "Many of your abilities do not emerge through strenuous performance, but mature in solitude before people who genuinely know you call you out."
   },
   {
     "atom_id": "definition.single.internal-continuity",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "单一定义",
+    "topic": "Single Definition",
     "map_types": ["body", "talent", "relationship", "mission"],
     "chart_keys": ["definition:single"],
-    "summary": "单一定义代表内部能量链路较连贯，很多整合可以在自己内部完成。",
-    "user_translation": "你不一定需要很多人来帮你“接通自己”，更需要一个安静、连续、少打断的环境，让内部线索自己串起来。"
+    "summary": "Single Definition means the internal energy pathways are relatively interconnected, and much integration can be completed internally.",
+    "user_translation": "You do not necessarily need many people to help you “connect yourself”; you need a quiet, continuous environment with few interruptions, allowing internal threads to link together on their own."
   },
   {
     "atom_id": "channel.02-14.direction-resources",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "02-14 通道",
+    "topic": "Channel 02-14",
     "map_types": ["body", "wealth", "talent", "mission"],
     "chart_keys": ["channel:02-14", "gate:2", "gate:14", "center:g:defined", "center:sacral:defined"],
-    "summary": "02-14 连接 G 中心与荐骨中心，强调方向感与资源/生命力投放的结合。",
-    "user_translation": "你的力气不是平均分配型，真正值钱的是把资源、时间、体力集中投向一条有方向感的主航道。"
+    "summary": "02-14 connects the G Center with the Sacral Center, emphasizing the combination of direction and the allocation of resources and vitality.",
+    "user_translation": "Your strength is not meant to be distributed evenly. What is truly valuable is concentrating resources, time, and physical strength along a main path with a sense of direction."
   },
   {
     "atom_id": "gate.14.resource-power",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "14号闸门",
+    "topic": "Gate 14",
     "map_types": ["wealth", "talent", "mission"],
     "chart_keys": ["gate:14"],
-    "summary": "14号闸门与资源、技能、工作能量和物质支持有关。",
-    "user_translation": "你不是只靠聪明赚钱，而是要把能持续生产的资源能力变成资产：方法、产品、团队、内容、系统、客户信任。"
+    "summary": "Gate 14 relates to resources, skills, work energy, and material support.",
+    "user_translation": "You do not earn money merely by being clever; you need to turn sustainably productive resource capacity into assets: methods, products, teams, content, systems, and customer trust."
   },
   {
     "atom_id": "gate.2.direction-receptivity",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "2号闸门",
+    "topic": "Gate 2",
     "map_types": ["talent", "wealth", "mission"],
     "chart_keys": ["gate:2"],
-    "summary": "2号闸门与方向、接收和被引导有关。",
-    "user_translation": "你的方向感不是靠强行规划出来的，常常是身体回应之后，内在会知道“这条路对”。"
+    "summary": "Gate 2 relates to direction, receptivity, and being guided.",
+    "user_translation": "Your sense of direction does not come from forcing a plan. Often, after the body responds, you know inwardly that this path is right."
   },
   {
     "atom_id": "cross.consciousness.suspicion-to-clarity",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "右角度交叉之意识",
+    "topic": "Right Angle Cross of Consciousness",
     "map_types": ["talent", "mission"],
     "chart_keys": ["cross:Right Angle Cross of Consciousness", "gate:63", "gate:64", "gate:5", "gate:35"],
-    "summary": "意识交叉常围绕怀疑、混乱、节律和经验推进，关键在于把问题变成可验证的清晰。",
-    "user_translation": "你会反复追问“这到底是不是对的”，这不是毛病；成熟以后，它会变成帮自己和别人穿过混乱、找到清晰的能力。"
+    "summary": "The Cross of Consciousness often revolves around doubt, confusion, rhythm, and the advancement of experience; the key is turning questions into verifiable clarity.",
+    "user_translation": "You repeatedly ask, “Is this actually right?” This is not a flaw; once mature, it becomes the ability to help yourself and others move through confusion and find clarity."
   },
   {
     "atom_id": "gate.63.doubt-inquiry",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "63号闸门",
+    "topic": "Gate 63",
     "map_types": ["talent", "mission"],
     "chart_keys": ["gate:63"],
-    "summary": "63号闸门带来怀疑、提问和对模式可靠性的检验。",
-    "user_translation": "你不是天生负面，而是天生会问关键问题；如果问题有出口，它会成为判断力，如果没出口，就会变成内耗。"
+    "summary": "Gate 63 brings doubt, questioning, and testing the reliability of patterns.",
+    "user_translation": "You are not naturally negative, but naturally ask key questions. If questions have an outlet, they become judgment; if they do not, they become internal depletion."
   },
   {
     "atom_id": "gate.64.confusion-before-form",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "64号闸门",
+    "topic": "Gate 64",
     "map_types": ["talent", "mission"],
     "chart_keys": ["gate:64"],
-    "summary": "64号闸门把过去碎片和混乱影像推向理解需求。",
-    "user_translation": "你脑子里会有很多碎片、画面和未完成的线索，别急着立刻解释；先收集，再等它们自然成形。"
+    "summary": "Gate 64 pushes fragments of the past and confused images toward the need for understanding.",
+    "user_translation": "Your mind may contain many fragments, images, and unfinished threads. Do not rush to explain them immediately; collect them first, then wait for them to take shape naturally."
   },
   {
     "atom_id": "gate.5.rhythm",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "5号闸门",
+    "topic": "Gate 5",
     "map_types": ["body", "wealth", "mission"],
     "chart_keys": ["gate:5"],
-    "summary": "5号闸门强调固定节律和生活秩序。",
-    "user_translation": "你不是适合天天随机爆发的人，稳定节律会保护你的生命力，也会保护你的长期财富能力。"
+    "summary": "Gate 5 emphasizes fixed rhythms and order in life.",
+    "user_translation": "You are not suited to bursting into action randomly every day. Stable rhythms protect your vitality and your long-term capacity for wealth."
   },
   {
     "atom_id": "gate.35.experience-progress",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "35号闸门",
+    "topic": "Gate 35",
     "map_types": ["talent", "mission"],
     "chart_keys": ["gate:35"],
-    "summary": "35号闸门与经验、变化和从经历中推进有关。",
-    "user_translation": "你会需要经历新阶段，但不是为了乱试；重点是把经历转成故事、判断、方法和对别人的提醒。"
+    "summary": "Gate 35 relates to experience, change, and moving forward through experience.",
+    "user_translation": "You need to experience new phases, but not for the sake of trying things at random; the point is to turn experience into stories, judgments, methods, and reminders for others."
   },
   {
     "atom_id": "open.throat.expression-pressure",
     "source_ids": ["jovian-dictionary", "karen-curry-understanding"],
-    "topic": "开放喉咙中心",
+    "topic": "Open Throat Center",
     "map_types": ["body", "wealth", "relationship"],
     "chart_keys": ["center:throat:open"],
-    "summary": "开放喉咙中心容易放大被看见、被听见、急着表达的压力。",
-    "user_translation": "你越急着证明自己有声音，表达越容易散；更好的方式是让作品、案例和真实回应把你带到该说话的位置。"
+    "summary": "An open Throat Center readily amplifies pressure to be seen, heard, and to express yourself quickly.",
+    "user_translation": "The more urgently you try to prove you have a voice, the more scattered your expression becomes. A better approach is to let your work, cases, and genuine responses bring you to the position where you should speak."
   },
   {
     "atom_id": "open.heart.prove-worth",
     "source_ids": ["jovian-dictionary", "karen-curry-understanding"],
-    "topic": "开放意志中心",
+    "topic": "Open Ego Center",
     "map_types": ["wealth", "relationship", "body"],
     "chart_keys": ["center:heart:open"],
-    "summary": "开放意志中心容易把承诺、价值感和证明自己绑在一起。",
-    "user_translation": "你最容易在钱和关系里用“我可以、我能扛、我值得”证明自己，结果接下超过身体容量的承诺。"
+    "summary": "An open Ego Center readily binds commitments, a sense of worth, and proving yourself together.",
+    "user_translation": "In money and relationships, you are most likely to use “I can do it, I can bear it, I am worthy” to prove yourself, resulting in commitments that exceed your bodily capacity."
   },
   {
     "atom_id": "open.solar-plexus.emotional-amplification",
     "source_ids": ["jovian-dictionary", "karen-curry-understanding"],
-    "topic": "开放情绪中心",
+    "topic": "Open Solar Plexus Center",
     "map_types": ["body", "relationship"],
     "chart_keys": ["center:solar-plexus:open"],
-    "summary": "开放情绪中心容易放大他人的情绪并避免冲突。",
-    "user_translation": "关系里你可能很快感到对方的情绪，但那不一定是你的答案；先退一步，等身体恢复安静。"
+    "summary": "An open Solar Plexus Center readily amplifies others’ emotions and avoids conflict.",
+    "user_translation": "In relationships, you may quickly feel the other person’s emotions, but that is not necessarily your answer; first withdraw a step and wait for your body to regain quiet."
   },
   {
     "atom_id": "open.root.rush-pressure",
     "source_ids": ["jovian-dictionary", "karen-curry-understanding"],
-    "topic": "开放根部中心",
+    "topic": "Open Root Center",
     "map_types": ["body", "wealth"],
     "chart_keys": ["center:root:open"],
-    "summary": "开放根部中心容易放大时间压力和赶快完成的冲动。",
-    "user_translation": "你的能量卡点常不是事情真的紧急，而是身体替别人的压力买单；越急越要先分清压力来源。"
+    "summary": "An open Root Center readily amplifies time pressure and the impulse to finish quickly.",
+    "user_translation": "Your energy blockage is often not that things are genuinely urgent, but that your body pays for others’ pressure. The more urgent you feel, the more you need to distinguish the source of that pressure first."
   },
   {
     "atom_id": "open.ajna.flexible-mind",
     "source_ids": ["jovian-dictionary", "joyce-human-design-intro"],
-    "topic": "开放阿姬娜中心",
+    "topic": "Open Ajna Center",
     "map_types": ["body", "talent", "relationship"],
     "chart_keys": ["center:ajna:open"],
-    "summary": "开放阿姬娜中心带来认知弹性，也容易执着于必须确定。",
-    "user_translation": "你可以容纳很多角度，但不要为了显得专业而过早定论；你的优势是灵活，不是永远正确。"
+    "summary": "An open Ajna Center brings cognitive flexibility, but also readily becomes attached to the need for certainty.",
+    "user_translation": "You can accommodate many perspectives, but do not reach conclusions prematurely to appear professional; your strength is flexibility, not always being right."
   },
   {
     "atom_id": "open.head.borrowed-questions",
     "source_ids": ["jovian-dictionary", "joyce-human-design-intro"],
-    "topic": "开放头顶中心",
+    "topic": "Open Head Center",
     "map_types": ["body", "talent"],
     "chart_keys": ["center:head:open"],
-    "summary": "开放头顶中心容易接收外界问题和灵感压力。",
-    "user_translation": "不是所有问题都值得你回答。你需要辨别：这是我的真实好奇，还是我捡到了别人的焦虑。"
+    "summary": "An open Head Center readily receives external questions and the pressure of inspiration.",
+    "user_translation": "Not every question deserves an answer from you. You need to distinguish whether this is your genuine curiosity or whether you have picked up someone else’s anxiety."
   },
   {
     "atom_id": "open.spleen.old-attachments",
     "source_ids": ["jovian-dictionary", "karen-curry-understanding"],
-    "topic": "开放脾中心",
+    "topic": "Open Spleen Center",
     "map_types": ["body", "relationship"],
     "chart_keys": ["center:spleen:open"],
-    "summary": "开放脾中心容易依恋熟悉的人事物，即使它们已经不健康。",
-    "user_translation": "你要留意自己是不是因为熟悉而留下，而不是因为真的滋养。安全感不能只靠旧东西提供。"
+    "summary": "An open Spleen Center readily becomes attached to familiar people, things, and situations, even when they are no longer healthy.",
+    "user_translation": "Pay attention to whether you are staying because something is familiar, rather than because it genuinely nourishes you. A sense of safety cannot come only from old things."
   },
   {
     "atom_id": "defined.g.identity-direction",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "定义 G 中心",
+    "topic": "Defined G Center",
     "map_types": ["body", "talent", "mission", "relationship"],
     "chart_keys": ["center:g:defined"],
-    "summary": "定义 G 中心带来较稳定的身份感、方向感和爱之流动。",
-    "user_translation": "你不是完全靠外界给方向的人；真正对的关系和事业会尊重你内在已有的方向，而不是把你改造成别人想要的样子。"
+    "summary": "A defined G Center brings a relatively stable sense of identity, direction, and flow of love.",
+    "user_translation": "You are not someone who relies entirely on the outside world for direction. Relationships and careers that are truly right respect the direction already within you rather than turning you into what others want."
   },
   {
     "atom_id": "defined.sacral.sustainable-workforce",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "定义荐骨中心",
+    "topic": "Defined Sacral Center",
     "map_types": ["body", "wealth", "talent"],
     "chart_keys": ["center:sacral:defined"],
-    "summary": "定义荐骨中心代表稳定生命力和可持续工作能量。",
-    "user_translation": "你有持续力，但持续力不是无限义务；身体有回应时会越做越有劲，没回应时再努力也会变成挫败。"
+    "summary": "A defined Sacral Center represents stable vitality and sustainable work energy.",
+    "user_translation": "You have staying power, but staying power is not unlimited obligation. When your body responds, you become more energized as you work; when it does not respond, even greater effort becomes frustration."
   },
   {
     "atom_id": "gate.29.commitment-risk",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "29号闸门",
+    "topic": "Gate 29",
     "map_types": ["wealth", "relationship", "body"],
     "chart_keys": ["gate:29"],
-    "summary": "29号闸门与承诺、投入和坚持经验有关。",
-    "user_translation": "你一旦答应就容易走到底，所以真正要练的不是更努力，而是答应之前让荐骨先确认。"
+    "summary": "Gate 29 relates to commitment, investment, and persevering through experience.",
+    "user_translation": "Once you agree, you readily go all the way. What you truly need to practice is not trying harder, but letting your Sacral confirm before you agree."
   },
   {
     "atom_id": "gate.13.listener-memory",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "13号闸门",
+    "topic": "Gate 13",
     "map_types": ["talent", "relationship"],
     "chart_keys": ["gate:13"],
-    "summary": "13号闸门与倾听、故事、记忆和秘密承载有关。",
-    "user_translation": "你可能容易听见别人真正想说的话，也适合把人的经历整理成有方向的理解。"
+    "summary": "Gate 13 relates to listening, stories, memory, and holding secrets.",
+    "user_translation": "You may readily hear what others truly want to say, and you are suited to organizing people’s experiences into understanding with a sense of direction."
   },
   {
     "atom_id": "gate.17.opinion-structure",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "17号闸门",
+    "topic": "Gate 17",
     "map_types": ["talent", "wealth"],
     "chart_keys": ["gate:17"],
-    "summary": "17号闸门与观点、逻辑结构和模式判断有关。",
-    "user_translation": "你的观点能力值钱，但前提是它被组织成清晰结构，而不是在脑子里来回转。"
+    "summary": "Gate 17 relates to opinions, logical structure, and judging patterns.",
+    "user_translation": "Your ability to form opinions is valuable, provided it is organized into clear structures rather than repeatedly circling in your mind."
   },
   {
     "atom_id": "gate.34.raw-power",
     "source_ids": ["jovian-dictionary", "ihds-definitive-book"],
-    "topic": "34号闸门",
+    "topic": "Gate 34",
     "map_types": ["body", "talent", "wealth"],
     "chart_keys": ["gate:34"],
-    "summary": "34号闸门带来强烈生命力和独立行动动力。",
-    "user_translation": "你有一股很强的原始动力，但它必须被正确回应牵引，否则会变成硬冲、硬扛、硬消耗。"
+    "summary": "Gate 34 brings strong vitality and the drive to act independently.",
+    "user_translation": "You have a very strong primal drive, but it must be guided by the correct response; otherwise it turns into forcing your way forward, bearing too much, and forcing yourself into depletion."
   },
   {
     "atom_id": "chart.fact-first",
     "source_ids": ["jovian-chart-kb", "jovian-dictionary"],
-    "topic": "图表事实优先",
+    "topic": "Chart facts first",
     "map_types": ["professional", "body", "wealth", "talent", "relationship", "mission"],
     "chart_keys": ["chart"],
-    "summary": "用户产品必须先基于出生资料生成图表事实，再从类型、策略、权威、中心、通道、闸门和行星激活展开解释。",
-    "user_translation": "一段解读必须能说清楚依据来自哪里；如果说不出是哪条通道、哪个中心或哪个闸门，就不能当成你的专属结论。"
+    "summary": "A user-facing product must first generate chart facts from birth information, then interpret them through Type, Strategy, Authority, centers, channels, gates, and planetary activations.",
+    "user_translation": "A reading must clearly state where its basis comes from. If it cannot identify a channel, center, or gate, it cannot be treated as a conclusion specific to you."
   }
 ]

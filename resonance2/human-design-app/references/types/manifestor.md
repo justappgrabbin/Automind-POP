@@ -1,24 +1,24 @@
 # manifestor Manifestor
 
-## 核心主题
+## Core theme
 Your energy is better suited to initiating actively and opening things up, rather than waiting for the outside to give permission first.
 
-## 礼物
-- 擅长率先点火，把事情从静止推到开始。
-- 当方向清晰时，执行会带有很强的穿透力和独立性。
+## Gifts
+- Good at lighting the first spark and moving things from rest into a beginning.
+- When direction is clear, execution has strong penetrating power and independence.
 
-## 失衡表现
-- 没有先告知关键相关人时，容易引发阻力或误解。
-- 过度独自推进时，别人会感到被排除在外。
+## Signs of imbalance
+- Failing to inform key people involved first readily creates resistance or misunderstanding.
+- Advancing too much on your own makes others feel excluded.
 
 ## Career
-在工作里，Manifestor 更适合按自己的能量运作方式来选节奏、角色和合作关系。真正对位时，你的效率来自正确机制，而不是硬撑。
+At work, the Manifestor is better suited to choosing rhythm, roles, and collaborative relationships according to its own way of operating energetically. When genuinely aligned, your efficiency comes from the correct mechanism rather than forcing yourself through things.
 
 ## Relationship
-在关系里，Manifestor 的关键不是迎合别人，而是让彼此都能在合适的方式中互动。越尊重自己的能量机制，关系越不容易失真。
+In relationships, the key for the Manifestor is not accommodating others, but letting both people interact in suitable ways. The more you respect your own energetic mechanism, the less readily relationships become distorted.
 
 ## Decision
-做决定时，不要跳过自己的基础机制。先回到类型本身的运作逻辑，再谈速度、结果和外界评价。
+When deciding, do not bypass your basic mechanism. First return to the operating logic of your Type itself, then discuss speed, results, and outside evaluation.
 
 ## Growth
-成长重点不是把自己修成别人，而是把这类能量活得更稳定、更有边界、更可持续。
+The focus of growth is not reshaping yourself into someone else, but living this kind of energy more stably, with greater boundaries and sustainability.

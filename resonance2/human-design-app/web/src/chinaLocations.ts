@@ -11,23 +11,23 @@ export type ProvinceGroup = {
 
 export const provinceGroups: ProvinceGroup[] = [
   {
-    group: "常用",
+    group: "Frequently used",
     provinces: [
-      { region: "北京", label: "北京市", cities: ["北京"] },
-      { region: "上海", label: "上海市", cities: ["上海"] },
-      { region: "广东", label: "广东省", cities: ["广州", "深圳", "珠海", "汕头", "佛山", "韶关", "湛江", "肇庆", "江门", "茂名", "惠州", "梅州", "汕尾", "河源", "阳江", "清远", "东莞", "中山", "潮州", "揭阳", "云浮"] },
-      { region: "浙江", label: "浙江省", cities: ["杭州", "宁波", "温州", "嘉兴", "湖州", "绍兴", "金华", "衢州", "舟山", "台州", "丽水"] },
-      { region: "江苏", label: "江苏省", cities: ["南京", "无锡", "徐州", "常州", "苏州", "南通", "连云港", "淮安", "盐城", "扬州", "镇江", "泰州", "宿迁"] },
-      { region: "四川", label: "四川省", cities: ["成都", "自贡", "攀枝花", "泸州", "德阳", "绵阳", "广元", "遂宁", "内江", "乐山", "南充", "眉山", "宜宾", "广安", "达州", "雅安", "巴中", "资阳", "阿坝", "甘孜", "凉山"] }
+      { region: "Beijing", label: "Beijing Municipality", cities: ["Beijing"] },
+      { region: "Shanghai", label: "Shanghai Municipality", cities: ["Shanghai"] },
+      { region: "Guangdong", label: "Guangdong Province", cities: ["Guangzhou", "Shenzhen", "Zhuhai", "Shantou", "Foshan", "Shaoguan", "Zhanjiang", "Zhaoqing", "Jiangmen", "Maoming", "Huizhou", "Meizhou", "Shanwei", "Heyuan", "Yangjiang", "Qingyuan", "Dongguan", "Zhongshan", "Chaozhou", "Jieyang", "Yunfu"] },
+      { region: "Zhejiang", label: "Zhejiang Province", cities: ["Hangzhou", "Ningbo", "Wenzhou", "Jiaxing", "Huzhou", "Shaoxing", "Jinhua", "Quzhou", "Zhoushan", "Taizhou", "Lishui"] },
+      { region: "Jiangsu", label: "Jiangsu Province", cities: ["Nanjing", "Wuxi", "Xuzhou", "Changzhou", "Suzhou", "Nantong", "Lianyungang", "Huai’an", "Yancheng", "Yangzhou", "Zhenjiang", "Taizhou", "Suqian"] },
+      { region: "Sichuan", label: "Sichuan Province", cities: ["Chengdu", "Zigong", "Panzhihua", "Luzhou", "Deyang", "Mianyang", "Guangyuan", "Suining", "Neijiang", "Leshan", "Nanchong", "Meishan", "Yibin", "Guang’an", "Dazhou", "Ya’an", "Bazhong", "Ziyang", "Aba", "Garze", "Liangshan"] }
     ]
   },
   {
-    group: "华北",
+    group: "North China",
     provinces: [
-      { region: "天津", label: "天津市", cities: ["天津"] },
-      { region: "河北", label: "河北省", cities: ["石家庄", "唐山", "秦皇岛", "邯郸", "邢台", "保定", "张家口", "承德", "沧州", "廊坊", "衡水"] },
-      { region: "山西", label: "山西省", cities: ["太原", "大同", "阳泉", "长治", "晋城", "朔州", "晋中", "运城", "忻州", "临汾", "吕梁"] },
-      { region: "内蒙古", label: "内蒙古自治区", cities: ["呼和浩特", "包头", "乌海", "赤峰", "通辽", "鄂尔多斯", "呼伦贝尔", "巴彦淖尔", "Ulanqab", "Hinggan League", "Xilingol League", "Alxa League"] }
+      { region: "Tianjin", label: "Tianjin Municipality", cities: ["Tianjin"] },
+      { region: "Hebei", label: "Hebei Province", cities: ["Shijiazhuang", "Tangshan", "Qinhuangdao", "Handan", "Xingtai", "Baoding", "Zhangjiakou", "Chengde", "Cangzhou", "Langfang", "Hengshui"] },
+      { region: "Shanxi", label: "Shanxi Province", cities: ["Taiyuan", "Datong", "Yangquan", "Changzhi", "Jincheng", "Shuozhou", "Jinzhong", "Yuncheng", "Xinzhou", "Linfen", "Lüliang"] },
+      { region: "Inner Mongolia", label: "Inner Mongolia Autonomous Region", cities: ["Hohhot", "Baotou", "Wuhai", "Chifeng", "Tongliao", "Ordos", "Hulunbuir", "Bayannur", "Ulanqab", "Hinggan League", "Xilingol League", "Alxa League"] }
     ]
   },
   {

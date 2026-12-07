@@ -1,24 +1,24 @@
 # manifesting-generator Manifesting Generator
 
-## 核心主题
+## Core theme
 You have both responsive life force and the ability to move things forward quickly, but the precondition is still having the right response first.
 
-## 礼物
-- 适合并行推进、快速迭代、边做边校准。
-- 能把复杂任务压缩成更高效率的执行路径。
+## Gifts
+- Suited to parallel advancement, rapid iteration, and calibrating while doing.
+- Can compress complex tasks into a more efficient execution path.
 
-## 失衡表现
-- 跳步骤太快时，容易返工或让别人跟不上。
-- 若没有先确认身体回应，速度会变成消耗。
+## Signs of imbalance
+- Skipping steps too quickly readily causes rework or leaves others unable to keep up.
+- Without first confirming bodily response, speed becomes depletion.
 
 ## Career
-在工作里，Manifesting Generator 更适合按自己的能量运作方式来选节奏、角色和合作关系。真正对位时，你的效率来自正确机制，而不是硬撑。
+At work, the Manifesting Generator is better suited to choosing rhythm, roles, and collaborative relationships according to its own way of operating energetically. When genuinely aligned, your efficiency comes from the correct mechanism rather than forcing yourself through things.
 
 ## Relationship
-在关系里，Manifesting Generator 的关键不是迎合别人，而是让彼此都能在合适的方式中互动。越尊重自己的能量机制，关系越不容易失真。
+In relationships, the key for the Manifesting Generator is not accommodating others, but letting both people interact in suitable ways. The more you respect your own energetic mechanism, the less readily relationships become distorted.
 
 ## Decision
-做决定时，不要跳过自己的基础机制。先回到类型本身的运作逻辑，再谈速度、结果和外界评价。
+When deciding, do not bypass your basic mechanism. First return to the operating logic of your Type itself, then discuss speed, results, and outside evaluation.
 
 ## Growth
-成长重点不是把自己修成别人，而是把这类能量活得更稳定、更有边界、更可持续。
+The focus of growth is not reshaping yourself into someone else, but living this kind of energy more stably, with greater boundaries and sustainability.

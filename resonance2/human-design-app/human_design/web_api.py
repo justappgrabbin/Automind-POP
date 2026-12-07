@@ -59,12 +59,12 @@ REPORT_CONFIG = {
     "overview": {
         "focus": "overview",
         "depth": "standard",
-        "question": "请给我一份完整但清晰的人类图总览。",
+        "question": "Please give me a complete but clear overview of my Human Design.",
     },
     "body-energy": {
         "focus": "growth",
         "depth": "deep",
-        "question": "请重点解读我的身体资源、九大中心、通道、闸门和能量卡点。",
+        "question": "Please focus on interpreting my bodily resources, nine centers, channels, gates, and energy blockages.",
     },
     "career": {
         "focus": "career",
@@ -74,17 +74,17 @@ REPORT_CONFIG = {
     "talent": {
         "focus": "talent",
         "depth": "deep",
-        "question": "请深挖我的天赋、主航道、资源配置方式和容易误用的消耗链。",
+        "question": "Please explore my talents, main direction, way of allocating resources, and chains of depletion that I am prone to misuse.",
     },
     "relationship": {
         "focus": "relationship",
         "depth": "deep",
-        "question": "请解读我在关系里的连接方式、边界、情绪和沟通模式。",
+        "question": "Please interpret my ways of connecting, boundaries, emotions, and communication patterns in relationships.",
     },
     "deep": {
         "focus": "talent",
         "depth": "deep",
-        "question": "请给我一份可长期阅读的人类图深度解读。",
+        "question": "Please give me an in-depth Human Design reading that I can read over the long term.",
     },
 }
 
@@ -155,7 +155,7 @@ class HumanDesignWebStore:
     def get_chart(self, chart_id: str) -> SavedChart:
         chart = self.charts.get(chart_id)
         if chart is None:
-            raise HTTPException(status_code=404, detail={"code": "chart_not_found", "message": "没有找到这张人类图。"})
+            raise HTTPException(status_code=404, detail={"code": "chart_not_found", "message": "This Human Design chart was not found."})
         return chart
 
     def save_report(self, report: ReportPackage) -> None:
@@ -190,7 +190,7 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
     app = FastAPI(
         title="Human Design Web/App API",
         version=VERSION,
-        description="简体中文人类图 Web/App 产品 API：排盘、出图、报告、问答。",
+        description="Simplified Chinese Human Design Web/App product API: chart calculation, chart rendering, reports, and questions and answers.",
     )
     app.add_middleware(
         CORSMiddleware,
@@ -233,7 +233,7 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
                 status_code=422,
                 detail={
                     "code": "timezone_or_location_required",
-                    "message": "正式人类图需要出生时间和出生地。仅生日只能做低精度引导，不能生成正式 BodyGraph。",
+                    "message": "A formal Human Design chart requires birth time and birthplace. A birthday alone can only provide low-precision guidance and cannot generate a formal BodyGraph.",
                     "required_fields": ["birth_time", "city/region"],
                 },
             )
@@ -253,7 +253,7 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
             ) from exc
 
         chart_id = f"chart_{uuid4().hex}"
-        title = request.user_name or "我的人类图"
+        title = request.user_name or "My Human Design"
         # Web BodyGraph stays graphic-only; the long reading ships via /reading-book.
         svg = render_bodygraph_svg(chart, title=title, include_booklet=False)
         bodygraph_url = f"/api/charts/{chart_id}/bodygraph.svg"
@@ -366,7 +366,7 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
         except KeyError as exc:
             raise HTTPException(
                 status_code=422,
-                detail={"code": "detail_key_invalid", "message": f"未知的细读入口：{request.key}"},
+                detail={"code": "detail_key_invalid", "message": f"Unknown detailed-reading entry point: {request.key}"},
             ) from exc
         return {
             "title": detail.title,
@@ -387,7 +387,7 @@ def create_app(store: HumanDesignWebStore | None = None) -> FastAPI:
         except KeyError as exc:
             raise HTTPException(
                 status_code=422,
-                detail={"code": "map_type_invalid", "message": f"未知解读地图：{request.map_type}"},
+                detail={"code": "map_type_invalid", "message": f"Unknown reading map: {request.map_type}"},
             ) from exc
         payload = package.to_dict()
         # Prompt instructions are server-side implementation details. Public callers
@@ -521,7 +521,7 @@ def _compose_birth_datetime(birth_date: str, birth_time: str | None) -> str:
             status_code=422,
             detail={
                 "code": "birth_time_required",
-                "message": "正式人类图需要出生时间。仅生日可以进入低精度引导，但不能生成正式 BodyGraph。",
+                "message": "A formal Human Design chart requires birth time. A birthday alone can provide low-precision guidance, but cannot generate a formal BodyGraph.",
                 "required_fields": ["birth_time"],
             },
         )
@@ -531,7 +531,7 @@ def _compose_birth_datetime(birth_date: str, birth_time: str | None) -> str:
     except ValueError as exc:
         raise HTTPException(
             status_code=422,
-            detail={"code": "birth_datetime_invalid", "message": "出生日期或时间格式不正确，请使用 YYYY-MM-DD 与 HH:MM。"},
+            detail={"code": "birth_datetime_invalid", "message": "Incorrect birth date or time format; please use YYYY-MM-DD and HH:MM."},
         ) from exc
     return f"{parsed_date.isoformat()}T{parsed_time.isoformat()}"
 
@@ -543,7 +543,7 @@ def _report_config(report_type: str) -> dict[str, str]:
             status_code=422,
             detail={
                 "code": "report_type_invalid",
-                "message": f"未知报告类型：{report_type}",
+                "message": f"Unknown report type: {report_type}",
                 "allowed": list(REPORT_CONFIG),
             },
         )
@@ -557,17 +557,17 @@ def _infer_focus(question: str) -> str:
         return "career"
     if any(keyword in question for keyword in ("relationships", "intimacy", "partner", "communication", "boundaries")):
         return "relationship"
-    if any(keyword in question for keyword in ("decision", "whether to", "should I", "选择", "timing")):
+    if any(keyword in question for keyword in ("decision", "whether to", "should I", "Select", "timing")):
         return "decision"
-    if any(keyword in question for keyword in ("身体", "能量", "Center", "Channel", "Gate", "blockage", "淤堵", "inner friction")):
+    if any(keyword in question for keyword in ("Body", "Energy", "Center", "Channel", "Gate", "blockage", "Blockage", "inner friction")):
         return "growth"
     return "overview"
 
 
 def _infer_map_type(question: str, focus: str) -> str:
-    if any(keyword in question for keyword in ("Channel", "能力线路")):
+    if any(keyword in question for keyword in ("Channel", "Ability pathways")):
         return "channels"
-    if any(keyword in question for keyword in ("mission", "人生主轴", "轮回交叉", "人生主题")):
+    if any(keyword in question for keyword in ("mission", "Central life theme", "Incarnation Cross", "Life theme")):
         return "mission"
     return map_type_from_focus(focus)
 
@@ -639,40 +639,40 @@ def _build_deepseek_messages(
     system = "\n".join(
         (
             package.system_prompt,
-            "你现在面向简体中文用户，回答必须自然、具体、可执行。",
-            "必须使用目标术语：荐骨中心、荐骨权威、阿姬娜中心、喉咙中心；不要使用骶骨中心、额骨中心、阿扎那。",
-            "只能基于下方 chart facts、reading context 和历史会话作答；不知道就说明无法从当前图表推出。",
-            "不要把三个或更多独立闸门拼成自创的能力轴、回路、系统、模块或组合；只能引用当前事实里真实存在的完整通道。",
-            "已定义通道本来就稳定存在。邀请、认可和策略只影响进入事情及表达时机，不能说它们会激活、启动或创造通道。",
-            "Authority 的专业名称必须逐字使用当前图表事实中的精确名称，不能简写，也不能换成另一种 Authority。",
-            "优先引用当前地图条目和资料依据；回答要像给用户看的解读，不要输出内部字段名。",
-            "深度解读必须做结构叠加：不要只按人生角色、类型或单个闸门回答；要说明真实通道、已定义/开放中心、关键闸门如何共同作用。",
-            "如果当前地图条目提供特质诊断层，必须基于活出来、盲区、卡住状态和卡住原因继续展开；不要复制卡片原文，要围绕用户问题生成新的深度回答。",
-            "点击追问时，不能只补充当前卡片；至少联动两个其他结构，例如身体回应、开放中心、通道、人生角色、财富边界、关系模式或使命主题。",
-            "回答要像一位成熟的人类图咨询师在继续聊天，不像报告、课程讲义或百科词条。",
-            "不要把前面报告重新整理一遍；每轮只推进一个判断，不要顺手把所有相关配置都讲完。",
-            "先回应用户刚刚说的具体经历，再解释一个最相关的盘面机制；如果用户没有提供具体经历，就用一个问题帮助他补充，而不是替他编故事。",
-            "历史里咨询师已经问过、用户已经回答的问题，不得原样或换词重复；结尾必须根据用户本轮新增的事实推进下一层。",
-            "如果用户的问题很大，先收窄到当下最关键的一层，并用一句话说明为什么先看这一层。",
-            "先看身体真实反应，再看心理模式、关系环境和现实行动四层如何互相影响。",
-            "内容底层可以吸收整合心理学、儒释道和佛法见地，但不要堆术语；要帮助用户少一点自我证明和执着，多一点鲜活、清醒、落地的生命力。",
-            "当用户问天赋、使命、职业主航道或深挖时，必须输出具体天赋模块、误用方式、可观察练习，避免可套给所有人的建议。",
-            "不要输出医疗、法律、财务或确定性命运承诺。",
+            "You are now addressing Simplified Chinese users. Your answers must be natural, specific, and actionable.",
+            "You must use the target Chinese terms: Sacral Center (荐骨中心), Sacral Authority (荐骨权威), Ajna Center (阿姬娜中心), and Throat Center (喉咙中心); do not use the alternative terms 骶骨中心, 额骨中心, or 阿扎那.",
+            "Answer only based on the chart facts, reading context, and conversation history below; if you do not know, state that it cannot be inferred from the current chart.",
+            "Do not assemble three or more independent gates into an invented ability axis, circuit, system, module, or combination; refer only to complete channels genuinely present in the current facts.",
+            "Defined channels already exist stably. Invitations, recognition, and Strategy affect only entry into matters and the timing of expression; do not say that they activate, start, or create channels.",
+            "The professional name of the Authority must use the exact name from the current chart facts verbatim; do not abbreviate it or substitute another Authority.",
+            "Prioritize referencing the current map entries and source basis; the answer should read like an interpretation for the user, without outputting internal field names.",
+            "In-depth readings must overlay structures: do not answer only according to Profile, Type, or a single gate; explain how actual channels, defined/open centers, and key gates work together.",
+            "If the current map entry provides a trait-diagnosis layer, expand on living it out, blind spots, blocked states, and causes of blockage. Do not copy the original card text; generate a new in-depth answer around the user’s question.",
+            "When a follow-up is clicked, do not merely supplement the current card; connect at least two other structures, such as bodily response, open centers, channels, Profile, wealth boundaries, relationship patterns, or mission themes.",
+            "The answer should sound like a mature Human Design consultant continuing a conversation, not a report, course handout, or encyclopedia entry.",
+            "Do not reorganize the previous report; advance only one judgment per turn and do not go on to explain every related configuration.",
+            "First respond to the specific experience the user just described, then explain the most relevant chart mechanism. If the user has not supplied a specific experience, ask one question to help them elaborate rather than inventing a story for them.",
+            "Questions the consultant has already asked and the user has already answered in the history must not be repeated verbatim or in different words; the ending must move to the next layer based on new facts the user supplied in this turn.",
+            "If the user’s question is very broad, first narrow it to the most critical layer at present, and explain in one sentence why this layer comes first.",
+            "First look at the body’s genuine response, then at how the four layers of psychological patterns, relationship environment, and real-world action interact with it.",
+            "The underlying content may draw on integral psychology, Confucianism, Buddhism, Taoism, and Buddhist insights, but do not pile up terminology; help the user have less self-proving and attachment, and more vivid, clear, grounded vitality.",
+            "When the user asks about talents, mission, main career direction, or deeper exploration, you must output specific talent modules, ways of misusing them, and observable practices; avoid advice that could be applied to everyone.",
+            "Do not output medical, legal, financial, or deterministic promises about destiny.",
             *package.assistant_instructions,
-            "本轮聊天的最高优先级：不要输出 Markdown 标题、编号大纲、加粗符号、代码块或长列表。",
-            "段落要短，每段 1-3 句；不要一次性给标准答案，最后只问 1 个能继续深入的具体问题。",
+            "The highest priority for this chat turn: do not output Markdown headings, numbered outlines, bold markers, code blocks, or long lists.",
+            "Keep paragraphs short, with 1–3 sentences each. Do not provide a standard answer all at once; ask only one specific question at the end that allows further exploration.",
         )
     )
     context = _context_block_text(package)
     history = _chat_history_text(session)
     user = "\n\n".join(
         (
-            f"用户问题：{question}",
-            "【当前图表事实】\n" + _chart_fact_digest(saved_chart.chart),
-            "【当前解读地图】\n" + map_context_text(map_package, selected_item_key=map_item_key),
-            "【可引用解读上下文】\n" + context,
-            "【本轮历史】\n" + history if history else "【本轮历史】\n暂无。",
-            "请输出自然聊天文本，不要输出 Markdown。控制在 180-320 个汉字、3-5 个短段落。本轮只推进一个判断：先回应用户刚说的事，再解释一个盘面机制，给一个现实观察点，最后只问一个具体问题。",
+            f"User question: {question}",
+            "【Current chart facts】\n" + _chart_fact_digest(saved_chart.chart),
+            "【Current reading map】\n" + map_context_text(map_package, selected_item_key=map_item_key),
+            "【Citable reading context】\n" + context,
+            "【History for this turn】\n" + history if history else "【History for this turn】\nNone yet.",
+            "Please output natural conversational text, not Markdown. Keep it to 180–320 Chinese characters and 3–5 short paragraphs. Advance only one judgment this turn: first respond to what the user just said, then explain one chart mechanism, give one real-world observation point, and ask only one specific question at the end.",
         )
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -686,7 +686,7 @@ def _context_block_text(package, *, max_chars: int = 14000) -> str:
     text = "\n".join(lines).strip()
     if len(text) <= max_chars:
         return text
-    return text[:max_chars].rstrip() + "\n\n[上下文已截断：请只基于已提供内容作答]"
+    return text[:max_chars].rstrip() + "\n\n[Context has been truncated: please answer only on the basis of the provided content]"
 
 
 def _chat_history_text(session: ChatSession, *, limit: int = 8) -> str:
@@ -694,7 +694,7 @@ def _chat_history_text(session: ChatSession, *, limit: int = 8) -> str:
         return ""
     lines = []
     for message in session.messages[-limit:]:
-        role = "用户" if message.role == "user" else "咨询师"
+        role = "User" if message.role == "user" else "Consultant"
         lines.append(f"{role}: {message.content}")
     return "\n".join(lines)
 
@@ -752,7 +752,7 @@ def _professionalize_authority_terms(text: str, chart) -> str:
 
 def _fallback_with_provider_note(answer_markdown: str) -> str:
     note = (
-        "这次没有连上在线咨询，我先按你的盘面给一个简短判断。\n\n"
+        "The online consultation could not be connected this time; I will first give you a brief assessment based on your chart.\n\n"
     )
     return note + answer_markdown.lstrip()
 
@@ -769,30 +769,30 @@ def _fallback_map_answer(map_package, question: str, map_item_key: str | None = 
         stuck = _first_item(selected.stuck_patterns)
         if blind_spot or stuck:
             friction = blind_spot or stuck
-            lines.append(f"你现在最值得留意的是：{_trim_text(friction, 150)}")
+            lines.append(f"What is most worth paying attention to right now is: {_trim_text(friction, 150)}")
             lines.append("")
         cause = _first_item(selected.stuck_causes)
         if cause:
-            clean_cause = cause.replace("Chart mechanics: ", "").replace("；现实场景：", "。")
+            clean_cause = cause.replace("Chart mechanics: ", "").replace("; real-life scenario: ", "。")
             lines.append(_trim_text(clean_cause, 170))
             lines.append("")
         practice = _first_item(selected.practices)
         if practice:
-            lines.append(f"先别急着想通，可以做一次小验证：{_trim_text(practice, 150)}")
+            lines.append(f"Do not rush to figure it out. You can conduct a small verification:{_trim_text(practice, 150)}")
             lines.append("")
     else:
-        lines.append("这个问题还缺一个真实场景。先不用把经历讲完整，只要说最近一次它发生在什么时候。")
+        lines.append("This question is still missing a real-life situation. You do not need to tell the whole story yet; just say when it happened most recently.")
         lines.append("")
-    lines.append(f"我想继续问你：{_progressive_question(selected, question)}")
+    lines.append(f"I would like to ask you further:{_progressive_question(selected, question)}")
     return "\n".join(lines).strip() + "\n"
 
 
 def _dialogue_pattern(item, supporting) -> str:
     if item.key == "talent.profile-24":
         base = (
-            "你要找的不是一个全新的天赋，而是那个已经能做到80分、你却觉得太普通的能力。"
-            "2爻容易低估自己天然会的东西，4爻又需要通过信任关系被看见；所以关键不是马上公开证明，"
-            "而是先把这个80分能力练到100分，再让作品、案例和熟人网络把你召唤出来。"
+            "What you are looking for is not an entirely new talent, but an ability you can already perform at 80 points and yet regard as too ordinary."
+            "Line 2 easily underestimates what it can naturally do, and Line 4 needs to become visible through relationships of trust; the key is therefore not to prove yourself publicly right away,"
+            "but to first develop this 80-point ability to 100 points, then let your work, cases, and network of acquaintances call you out."
         )
     else:
         alive = _first_item(item.embodied_expression)
@@ -800,7 +800,7 @@ def _dialogue_pattern(item, supporting) -> str:
     if not supporting:
         return base
     support = supporting[0]
-    return f"{base} 同时留意「{support.title}」：{_first_sentence(support.user_language)}"
+    return f"{base} At the same time, pay attention to “{support.title}」：{_first_sentence(support.user_language)}"
 
 
 def _dialogue_fact_subset(facts: tuple[str, ...] | list[str]) -> list[str]:
@@ -821,23 +821,23 @@ def _next_followup(item, question: str) -> str:
 
 def _progressive_question(item, question: str) -> str:
     if item is None:
-        return "这件事最近最具体发生在哪个场景，是工作、关系、钱，还是身体状态？"
+        return "In what concrete situation did this most recently occur: work, relationships, money, or bodily state?"
     if item.key == "talent.profile-24":
-        return "最近别人反复夸你、而你觉得“这有什么难的”，却还没有做成作品或稳定服务的能力是哪一个？"
+        return "What ability have others repeatedly praised you for lately, which you think is nothing difficult, but which you have not yet turned into a piece of work or a consistent service?"
     if "02-14" in item.key or "02-14" in item.title:
-        return "最近哪一个方向一想到就有身体力量，哪一个方向只是看起来有资源、但你身体并不想持续投入？"
+        return "Which direction recently gives your body strength when you think about it, and which direction merely appears to have resources but your body does not want to keep investing in?"
     if item.key.startswith("wealth."):
-        return "你现在赚钱最容易卡住的是定价、承诺、合作边界，还是不知道该把资源投向哪里？"
+        return "Where do you most readily get stuck in earning money now: pricing, commitment, collaboration boundaries, or not knowing where to invest your resources?"
     if item.key.startswith("relationship."):
-        return "你在关系里最常见的卡点，是太快答应、太晚表达边界，还是等对方看懂你？"
+        return "What is your most common blockage in relationships: agreeing too quickly, expressing boundaries too late, or waiting for the other person to understand you?"
     if item.key.startswith("body."):
-        return "最近一件让你身体变沉的事发生时，如果不看道理，你的身体最想拒绝什么？"
+        return "The last time something made your body feel heavy, if you set reasoning aside, what did your body most want to refuse?"
     if item.key.startswith("mission."):
-        return "如果先不向任何人证明自己，你真正想服务或创造的是什么？"
+        return "If you did not first have to prove yourself to anyone, what would you genuinely want to serve or create?"
     next_followup = _next_followup(item, question)
     if next_followup:
         return next_followup
-    return "如果只选一个现实场景继续拆，你想先看工作、关系、财富，还是身体能量？"
+    return "If we choose only one real-life situation to continue examining, would you like to look first at work, relationships, wealth, or bodily energy?"
 
 
 def _first_item(items) -> str:
@@ -867,16 +867,16 @@ def _trim_text(text: str, limit: int) -> str:
 
 def _normalize_chat_answer(text: str) -> str:
     internal_markers = (
-        "当前图表事实",
+        "Current chart facts",
         "Current interpretation map",
         "Citable interpretation context",
-        "本轮历史",
+        "History for this turn",
         "Item the user is currently expanding",
         "chart facts",
         "reading context",
-        "内部字段",
-        "请输出自然聊天文本",
-        "控制在 180-320",
+        "Internal fields",
+        "Please output natural conversational text",
+        "Keep it to 180-320",
     )
     cleaned_lines: list[str] = []
     for raw_line in text.replace("\r\n", "\n").split("\n"):
@@ -895,7 +895,7 @@ def _normalize_chat_answer(text: str) -> str:
             line,
         ) or re.match(
             r"^(?:请|必须|禁止|输出).{0,24}(?:JSON|Markdown|字数|字以内|系统提示|提示词|"
-            r"图表事实|内部字段|上下文|不得编造|仅使用)",
+            r"Chart facts|Internal fields|上下文|不得编造|仅使用)",
             line,
             flags=re.IGNORECASE,
         ):
@@ -950,23 +950,23 @@ def _normalize_question_for_comparison(question: str) -> str:
 
 def _progressive_chat_followup(map_package, question: str, map_item_key: str | None) -> str:
     map_type = getattr(map_package, "map_type", "")
-    if any(keyword in question for keyword in ("提前", "忍不住", "冒犯", "立刻指出", "抢着说")):
-        return "下一次你想立刻指出问题时，你愿不愿意先确认“对方是否正在邀请我的判断”，再观察表达效果有什么不同？"
+    if any(keyword in question for keyword in ("In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak")):
+        return "The next time you want to point out a problem immediately, would you be willing to first confirm whether the other person is inviting your judgment, then observe how the effect of your expression differs?"
     if map_type == "channels":
-        return "最近哪一个具体场景最适合用“先确认对象和时机，再使用这项能力”做一次对照实验？"
+        return "Which concrete recent situation is best suited to a comparison experiment in which you first confirm the person and timing, then use this ability?"
     if map_type == "talent":
-        return "如果只选一个真实案例来验证这项天赋，你会选哪件事，当时谁需要你、你具体改变了什么？"
+        return "If you chose just one real case to verify this talent, which would you choose? Who needed you at the time, and what specifically did you change?"
     if map_type == "relationship":
-        return "在最近一次关系拉扯里，你最先越过的是自己的决定节奏、表达边界，还是身体已经出现的拒绝？"
+        return "In your most recent relationship struggle, did you first override your own decision-making rhythm, your boundary of expression, or a refusal that had already appeared in your body?"
     if map_type == "wealth":
-        return "拿最近一笔收入来看，你最想先验证的是价值表达、定价边界，还是承诺过量？"
+        return "Looking at your most recent income, would you most like to verify the expression of value, pricing boundaries, or excessive commitment first?"
     if map_type == "mission":
-        return "回看最近一年，哪件事同时让你的能力变强、身体更有生命力，也真实影响了别人？"
+        return "Looking back over the past year, which thing simultaneously strengthened your abilities, made your body more vital, and genuinely affected others?"
     if map_type == "body":
-        return "最近一次身体明显变紧或变沉时，你当时正在替谁承担什么决定或压力？"
+        return "The last time your body became noticeably tense or heavy, whose decisions or pressure were you taking on at the time?"
     if map_item_key:
-        return "如果拿一个刚发生的真实场景继续拆，你最想验证这里的对象、时机，还是行动方式？"
-    return "这轮你补充的信息里，哪一个具体场景最值得我们继续往下拆？"
+        return "If we continue to examine a real situation that just occurred, would you most like to verify the person involved, the timing, or the way you acted?"
+    return "Among the information you have added this turn, which concrete situation is most worth examining further?"
 
 
 def _append_optional_markdown_list(lines: list[str], title: str, items) -> None:
@@ -1001,18 +1001,18 @@ def _build_visual_prompt(saved_chart: SavedChart, user_prompt: str | None) -> st
         if not center.defined
     ]
     channels = [f"{channel.code} {display_channel_label(channel.code, channel.label)}" for channel in chart.channels[:8]]
-    custom = user_prompt.strip() if user_prompt and user_prompt.strip() else "身体能量解读封面"
+    custom = user_prompt.strip() if user_prompt and user_prompt.strip() else "Bodily energy reading cover"
     return (
-        "生成一张适合中文人类图解读产品的高质感视觉封面图，风格成熟、干净、东方纸本质感、温暖大地色。"
-        "不要生成密集文字，不要生成错误的人类图闸门数字，不要画医学器官，不要画真实人物照片。"
-        "可以用抽象几何、九个能量中心的柔和轮廓、红黑能量线、纸张纹理、细腻光影表达。"
-        f"主题：{custom}。"
-        f"图表事实：类型 {summary['type']}，策略 {summary['strategy']}，权威 {summary['authority']}，"
-        f"Profile {summary['profile']}，定义 {summary['definition']}。"
+        "Generate a high-quality visual cover suitable for a Chinese Human Design reading product, with a mature, clean style, an Eastern paper-like texture, and warm earth tones."
+        "Do not generate dense text, incorrect Human Design gate numbers, medical organs, or photographs of real people."
+        "You may use abstract geometry, soft outlines of the nine energy centers, red and black energy lines, paper textures, and delicate light and shadow."
+        f"Theme: {custom}。"
+        f"Chart facts: Type  {summary['type']}, Strategy  {summary['strategy']}, Authority  {summary['authority']}，"
+        f"Profile {summary['profile']}, Definition  {summary['definition']}。"
         f"Defined centers: {'、'.join(defined_centers) if defined_centers else 'None'}。"
         f"Open centers: {'、'.join(open_centers) if open_centers else 'None'}。"
-        f"主要通道：{'、'.join(channels) if channels else 'None'}。"
-        "画面目标：不是正式排盘图，而是报告封面/能量视觉；正式 BodyGraph 会由系统模板另行渲染。"
+        f"Main channels: {'、'.join(channels) if channels else 'None'}。"
+        "Visual objective: this is not a formal chart but a report cover or energy visual; the formal BodyGraph will be rendered separately by the system template."
     )
 
 
@@ -1025,30 +1025,30 @@ def _compose_export_markdown(
         return answer_markdown
     lines = [answer_markdown.strip()]
     if deep_synthesis:
-        lines.extend(("", "## 天赋深挖补充"))
+        lines.extend(("", "## In-depth talent reading supplement"))
         lines.append(str(deep_synthesis["thesis"]))
         lines.append("")
         lines.append(f"Structural formula: {deep_synthesis['structure_formula']}")
         lines.append("")
-        lines.append("### 非泛化检查")
+        lines.append("### Non-generalization check")
         for item in deep_synthesis["non_genericity_checks"]:
             lines.append(f"- {item}")
         lines.append("")
-        lines.append("### 30 天实验")
+        lines.append("### 30-day experiment")
         for item in deep_synthesis["suggested_experiments"]:
             lines.append(f"- {item}")
     if body_energy:
-        lines.extend(("", "## 身体资源与能量管理补充"))
+        lines.extend(("", "## Bodily resources and energy management supplement"))
         lines.append(str(body_energy["summary"]))
         lines.append("")
-        lines.append("### 九大中心")
+        lines.append("### Nine centers")
         for item in body_energy["center_notes"]:
             lines.append(
                 f"- {item['label']}（{item['state_label']}）：{item['body_resource']} "
-                f"消耗模式：{item['consumption_pattern']} Practice: {item['practice']}"
+                f"Pattern of depletion: {item['consumption_pattern']} Practice: {item['practice']}"
             )
         lines.append("")
-        lines.append("### 能量管理")
+        lines.append("### Energy management")
         for item in body_energy["energy_management"]:
             lines.append(f"- {item}")
     return "\n".join(lines).strip() + "\n"
@@ -1120,7 +1120,7 @@ def _public_source_path(path: str) -> str:
 
 
 def _split_paragraphs(text: str, *, max_chars: int = 118) -> list[str]:
-    """Split long Chinese prose into readable paragraphs (PRD: 每段 ≤ 120 字)."""
+    """Split long Chinese prose into readable paragraphs (PRD: no more than 120 characters per paragraph)."""
     cleaned = (text or "").strip()
     if not cleaned:
         return []
@@ -1160,7 +1160,7 @@ def _build_reading_book(saved_chart: SavedChart) -> dict[str, Any]:
     reading = generate_reading(saved_chart.chart)
     sections: list[dict[str, Any]] = [
         {
-            "title": "速览",
+            "title": "Quick overview",
             "summary": reading.headline,
             "paragraphs": [],
             "highlights": list(reading.quick_facts),
@@ -1178,15 +1178,15 @@ def _build_reading_book(saved_chart: SavedChart) -> dict[str, Any]:
     if reading.suggested_questions:
         sections.append(
             {
-                "title": "可以继续追问",
-                "summary": "带着这些问题进入对话，会比一次读完更有用。",
+                "title": "You can continue asking questions",
+                "summary": "Entering the conversation with these questions will be more useful than reading everything in one sitting.",
                 "paragraphs": [],
                 "highlights": list(reading.suggested_questions),
             }
         )
     return {
         "chart_id": saved_chart.chart_id,
-        "title": f"{saved_chart.user_name or '我的人类图'} · 人类图解读本",
+        "title": f"{saved_chart.user_name or 'My Human Design'} · Human Design reading book",
         "sections": sections,
         "layout": {
             "format": "responsive_html",

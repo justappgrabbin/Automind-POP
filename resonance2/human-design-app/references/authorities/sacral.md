@@ -1,24 +1,24 @@
-# sacral 荐骨权威
+# sacral Sacral Authority
 
-## 核心主题
+## Core theme
 Sacral authority uses the body's immediate response to judge: uh-huh/un-unh, expanding/contracting, wanting to approach/wanting to leave. The closer to the body, the closer to right.
 
-## 礼物
-- 尊重这种权威时，你更容易做出贴身、稳定而可持续的决定。
-- 这会把你从头脑控制拉回身体、情绪或真实经验。
+## Gifts
+- When respecting this Authority, you are more likely to make decisions that fit you, are stable, and can be sustained.
+- This brings you back from mental control to your body, emotions, or real experience.
 
-## 失衡表现
-- 忽略这种权威时，容易为了尽快确定而做出不对位的选择。
-- 把别人的节奏当成自己的节奏，会让你的判断越来越失真。
+## Signs of imbalance
+- Ignoring this Authority makes it easy to make misaligned choices in order to reach certainty quickly.
+- Treating others' rhythms as your own increasingly distorts your judgment.
 
 ## Career
-职业选择、合作承诺和资源投入上，要让 荐骨这种判断方式真正参与进来，不要只看表面机会和短期效率。
+In career choices, collaboration commitments, and resource investment, let the Sacral genuinely participate as a way of making judgments; do not only look at superficial opportunities and short-term efficiency.
 
 ## Relationship
-关系里最重要的不是快，而是对。越尊重这种权威，越不容易在亲密与合作中委屈自己。
+In relationships, what matters most is not speed but correctness. The more you respect this Authority, the less likely you are to wrong yourself in intimacy and cooperation.
 
 ## Decision
-面对重大决定时，把这套权威当成主判断系统，而不是事后才拿来验证头脑已经做出的决定。
+When facing major decisions, treat this Authority as your primary judgment system rather than using it afterward to verify a decision your mind has already made.
 
 ## Growth
-成长重点是反复练习：在真实生活里一次次把决定权交还给这种权威，直到它变成身体记忆。
+The focus of growth is repeated practice: in real life, return decision-making power to this Authority again and again until it becomes bodily memory.

@@ -1,24 +1,24 @@
 # classic-projector Classic Projector
 
-## 核心主题
+## Core theme
 Your strengths are recognizing patterns, understanding others and giving directed guidance. Your value often comes from insight, not from total hours worked.
 
-## 礼物
-- 适合做策略、诊断、咨询、陪跑和结构设计。
-- 能在复杂关系里看见真正需要被调整的点。
+## Gifts
+- Suited to strategy, diagnosis, consultation, accompanying execution, and structural design.
+- Can see the points that genuinely need adjustment in complex relationships.
 
-## 失衡表现
-- 未经邀请直接指导，容易不被接住。
-- 为了证明价值而长期过载，会快速耗损。
+## Signs of imbalance
+- Giving direct guidance without invitation readily results in it not being received.
+- Remaining overloaded for a long time to prove your value rapidly depletes you.
 
 ## Career
-在工作里，Classic Projector 更适合按自己的能量运作方式来选节奏、角色和合作关系。真正对位时，你的效率来自正确机制，而不是硬撑。
+At work, the Classic Projector is better suited to choosing rhythm, roles, and collaborative relationships according to its own way of operating energetically. When genuinely aligned, your efficiency comes from the correct mechanism rather than forcing yourself through things.
 
 ## Relationship
-在关系里，Classic Projector 的关键不是迎合别人，而是让彼此都能在合适的方式中互动。越尊重自己的能量机制，关系越不容易失真。
+In relationships, the key for the Classic Projector is not accommodating others, but letting both people interact in suitable ways. The more you respect your own energetic mechanism, the less readily relationships become distorted.
 
 ## Decision
-做决定时，不要跳过自己的基础机制。先回到类型本身的运作逻辑，再谈速度、结果和外界评价。
+When deciding, do not bypass your basic mechanism. First return to the operating logic of your Type itself, then discuss speed, results, and outside evaluation.
 
 ## Growth
-成长重点不是把自己修成别人，而是把这类能量活得更稳定、更有边界、更可持续。
+The focus of growth is not reshaping yourself into someone else, but living this kind of energy more stably, with greater boundaries and sustainability.

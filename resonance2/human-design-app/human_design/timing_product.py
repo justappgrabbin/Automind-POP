@@ -31,40 +31,40 @@ FOCUS_SECTIONS = {
 }
 
 FOCUS_GUIDANCE = {
-    "overview": "解释当前时机的整体天气：哪些主题被放大、哪些结构能让你站稳。",
-    "decision": "重点帮助用户在当前阶段做现实决策，不把短期天气误当长期命运。",
-    "timing": "重点解释现在是什么阶段、什么主题正在浮上来，以及近期窗口感在哪里。",
-    "energy": "重点看当前能量起伏、被放大的开放中心和节奏管理。",
-    "growth": "重点把当前天气翻译成最近 7 到 14 天最值得做的观察与练习。",
+    "overview": "Explain the overall weather of the current timing: which themes are amplified and which structures enable you to remain steady.",
+    "decision": "Focus on helping the user make real-world decisions in the current phase, without mistaking short-term weather for long-term destiny.",
+    "timing": "Focus on explaining what phase this is, what themes are surfacing, and where the sense of an opening lies in the near future.",
+    "energy": "Focus on current energy fluctuations, amplified open centers, and rhythm management.",
+    "growth": "Focus on translating current weather into observations and practices most worthwhile over the next 7 to 14 days.",
 }
 
 FOCUS_FOLLOWUPS = {
     "overview": (
-        "这段时间我最该顺着哪个主题推进？",
-        "哪些反应更像短期天气，而不是我的长期方向？",
+        "Which theme should I most follow and move forward with during this time?",
+        "Which reactions resemble short-term weather rather than my long-term direction?",
     ),
     "decision": (
-        "如果我现在必须做决定，怎样避免被当下气候推着走？",
-        "哪些信号说明这不是时候，而不是我不行？",
+        "If I must make a decision now, how can I avoid being pushed along by the current climate?",
+        "What signals show that this is not the right time, rather than that I am incapable?",
     ),
     "timing": (
-        "这个阶段最重要的窗口在哪里？",
-        "最近几天什么主题最值得持续观察？",
+        "Where is the most important window in this phase?",
+        "What theme is most worth observing continuously over the next few days?",
     ),
     "energy": (
-        "我最近最容易在哪种压力里失真？",
-        "现在更适合扩张，还是适合稳住节奏？",
+        "Under what kind of pressure am I most likely to become distorted lately?",
+        "Is it more appropriate now to expand, or to stabilize my rhythm?",
     ),
     "growth": (
-        "接下来 7 天最值得做的一个小实验是什么？",
-        "当前时机最想让我看到的重复模式是什么？",
+        "What is one small experiment most worth doing in the next 7 days?",
+        "What recurring pattern does the current timing most want me to see?",
     ),
 }
 
 QUESTION_PATTERNS = {
     "decision": ("whether to", "should I", "whether", "decision", "now", "timing"),
-    "energy": ("state", "累", "能量", "节奏", "pressure", "inner friction"),
-    "growth": ("Growth", "life lesson", "practice", "最近", "blockage"),
+    "energy": ("state", "Tired", "Energy", "Rhythm", "pressure", "inner friction"),
+    "growth": ("Growth", "life lesson", "practice", "Recently", "blockage"),
 }
 
 SYSTEM_PROMPT = """You are `human-design-timing-llm`, a Human Design timing interpretation layer.
@@ -79,10 +79,10 @@ Operating rules:
 """
 
 ASSISTANT_INSTRUCTIONS = (
-    "先说当前天气的高密度结论，再说决策和练习，不要一开始就堆技术术语。",
-    "必须清楚区分：什么是你的长期结构，什么只是当前阶段被放大的主题。",
-    "不要把 timing 说成宿命论，只能说趋势、放大点和更适合的动作。",
-    "结尾给 2 个继续追问的问题。",
+    "First state the concentrated conclusion of the current weather, then discuss decisions and practices; do not pile on technical terms at the outset.",
+    "Clearly distinguish what is your long-term structure from what is merely a theme amplified during the current phase.",
+    "Do not present timing as fatalism; speak only of trends, points of amplification, and more appropriate actions.",
+    "End with two follow-up questions.",
 )
 
 
@@ -221,7 +221,7 @@ def _render_answer(
 ) -> str:
     citation_map = {citation.key: citation for citation in answer_citations}
     lines: list[str] = []
-    lines.append("# 人类图时机解读")
+    lines.append("# Human Design Timing Reading")
     lines.append("")
     lines.append(headline)
     lines.append("")
@@ -266,11 +266,11 @@ def _build_question_lens(focus: str, question: str | None) -> str | None:
     if not question:
         return None
     if focus == "decision" or any(token in question for token in QUESTION_PATTERNS["decision"]):
-        return "这个问题带有明确的现实决策压力。回答时要优先区分：什么是当前天气在催，什么是你自己的权威真的清晰。"
+        return "This question carries clear pressure to make a real-world decision. When answering, first distinguish what the current weather is rushing you toward from what your own Authority is genuinely clear about."
     if focus == "energy" or any(token in question for token in QUESTION_PATTERNS["energy"]):
-        return "这个问题更像能量与压力场景。回答时要优先看哪些开放中心正在被外界放大，以及你该如何稳住节奏。"
+        return "This question is more like an energy and pressure scenario. When answering, first examine which open centers are being amplified by external influences and how you should stabilize your rhythm."
     if focus == "growth" or any(token in question for token in QUESTION_PATTERNS["growth"]):
-        return "这个问题更像阶段成长场景。回答时要优先指出最近反复出现的主题，以及最值得做的短期实验。"
+        return "This question is more like a growth-phase scenario. When answering, first identify the themes that have recently recurred and the short-term experiment most worth doing."
     return None
 
 
@@ -313,7 +313,7 @@ def _authority_highlights(timing: TimingAnalysisResult, focus: str) -> list[Timi
         timing.natal_chart.summary.authority.label,
     )
     text = (
-        f"无论当前天气如何变化，你的最终决策仍然要回到「{authority_label}」。"
+        f"No matter how the current weather changes, your final decision must still return to “{authority_label}」。"
     )
     return [
         TimingHighlight(
@@ -335,8 +335,8 @@ def _center_highlights(timing: TimingAnalysisResult, focus: str) -> list[TimingH
         highlights.append(
             TimingHighlight(
                 key=f"pressure-center:{code}",
-                label=f"被放大的开放中心 {normalize_center_title(card.title)}",
-                text=f"这个中心当前被短期天气点亮，更容易出现放大、着急或过度解释的反应。",
+                label=f"Amplified open centers {normalize_center_title(card.title)}",
+                text=f"This center is currently activated by short-term weather, making reactions of amplification, urgency, or overexplaining more likely.",
                 priority=96 - rank if focus in {"decision", "energy"} else 84 - rank,
                 source=to_source_reference("center", card),
             )
@@ -348,8 +348,8 @@ def _center_highlights(timing: TimingAnalysisResult, focus: str) -> list[TimingH
         highlights.append(
             TimingHighlight(
                 key=f"anchor-center:{code}",
-                label=f"锚定中心 {normalize_center_title(card.title)}",
-                text="这个中心是你当前最适合回去站稳的位置，天气再变，这里仍然更能给你稳定感。",
+                label=f"Anchoring centers {normalize_center_title(card.title)}",
+                text="This center is currently the most suitable place for you to return to and stand firm. Even when the weather changes, it can still provide you with greater stability.",
                 priority=82 - rank,
                 source=to_source_reference("center", card),
             )
@@ -363,11 +363,11 @@ def _channel_highlights(timing: TimingAnalysisResult, focus: str) -> list[Timing
         card = get_channel_card(code)
         if card is None:
             continue
-        text = card.summary or f"{code} 这条通道是当前时机新带进来的临时主题。"
+        text = card.summary or f"{code} This channel is a temporary theme newly brought in by the current timing."
         highlights.append(
             TimingHighlight(
                 key=f"channel:{code}",
-                label=f"当前新增通道 {code}",
+                label=f"Current new channels {code}",
                 text=text,
                 priority=90 - rank if focus in {"timing", "energy"} else 76 - rank,
                 source=to_source_reference("channel", card),
@@ -385,8 +385,8 @@ def _gate_highlights(timing: TimingAnalysisResult, focus: str) -> list[TimingHig
         highlights.append(
             TimingHighlight(
                 key=f"gate:{code}",
-                label=f"当前新增闸门 {code}",
-                text=f"{card.summary or normalize_center_title(card.title)} 这个主题最近更容易被触发，但它是阶段性天气，不一定是长期答案。",
+                label=f"Current new gates {code}",
+                text=f"{card.summary or normalize_center_title(card.title)} This theme is more readily triggered lately, but it is phase-specific weather and not necessarily a long-term answer.",
                 priority=74 - rank,
                 source=to_source_reference("gate", card),
             )
@@ -439,7 +439,7 @@ def _section_to_text(section: ReadingSection) -> str:
 def _precision_note(timing: TimingAnalysisResult) -> str | None:
     notes = list(timing.natal_chart.input.warnings)
     notes.extend(
-        f"当前时点：{warning}" for warning in timing.transit_chart.input.warnings
+        f"Current point in time: {warning}" for warning in timing.transit_chart.input.warnings
     )
     return "；".join(notes) if notes else None
 

@@ -381,7 +381,7 @@ async function getJson<T>(path: string): Promise<T> {
         ? detail.message
         : typeof detail === "string"
           ? detail
-          : "请求失败，请检查输入后重试。";
+          : "Request failed. Please check your input and try again.";
     throw new Error(message);
   }
   return payload as T;
@@ -401,7 +401,7 @@ async function postJson<T>(path: string, body: unknown): Promise<T> {
         ? detail.message
         : typeof detail === "string"
           ? detail
-          : "请求失败，请检查输入后重试。";
+          : "Request failed. Please check your input and try again.";
     throw new Error(message);
   }
   return payload as T;

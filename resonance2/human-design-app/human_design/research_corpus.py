@@ -9,23 +9,23 @@ from .schema import InterpretationRule, KnowledgeAtom, PromptPack, SourceCard
 CORPUS_ROOT = Path(__file__).resolve().parent / "assets" / "research-corpus" / "v0.3"
 
 MAP_RETRIEVAL_TOPICS = {
-    "body": ("荐骨回应", "身体资源", "开放中心压力", "能量卡点"),
-    "channels": ("已定义通道", "能力线路", "通道组合", "天赋成熟"),
-    "wealth": ("财富来源", "Allocating resources", "承诺边界", "main course"),
-    "talent": ("2/4", "02-14", "意识交叉", "Key gates"),
-    "relationship": ("关系边界", "情绪放大", "信任网络", "方向感"),
-    "mission": ("人生使命", "回应", "长期主线", "意识交叉"),
-    "professional": ("图表事实", "专业依据", "Center", "Channel", "Gate"),
+    "body": ("Sacral response", "Bodily resources", "Open-center pressure", "Energy blockages"),
+    "channels": ("Defined channels", "Ability pathways", "Channel combination", "Talent maturation"),
+    "wealth": ("Sources of wealth", "Allocating resources", "Commitment boundaries", "main course"),
+    "talent": ("2/4", "02-14", "Consciousness cross", "Key gates"),
+    "relationship": ("Relationship boundaries", "Emotional amplification", "Network of trust", "Sense of direction"),
+    "mission": ("Life mission", "Response", "Long-term main direction", "Consciousness cross"),
+    "professional": ("Chart facts", "Professional basis", "Center", "Channel", "Gate"),
 }
 
 MAP_SYSTEM_PROMPTS = {
-    "body": "你是人类图身体资源解读器。只基于 chart facts 和知识原子，把中心、通道、权威翻译成身体可观察的节奏、压力和练习。",
-    "channels": "你是人类图通道综合解读器。只解释当前盘面真实存在的通道，并把多条通道联动成现实能力、误用模式和成熟路径。",
-    "wealth": "你是人类图财富地图解读器。只基于 chart facts 和知识原子，解释财富来源、赚钱方式、承诺风险和资源配置。",
-    "talent": "你是人类图天赋地图解读器。只基于 chart facts 和知识原子，解释爻位、通道、闸门与天赋误用。",
-    "relationship": "你是人类图关系地图解读器。只基于 chart facts 和知识原子，解释连接方式、边界、情绪和适配关系。",
-    "mission": "你是人类图使命地图解读器。只基于 chart facts 和知识原子，解释人生主线、策略权威和轮回交叉。",
-    "professional": "你是人类图专业信息解释器。输出必须可追溯到类型、策略、权威、中心、通道、闸门和行星激活。",
+    "body": "You are a Human Design bodily-resource interpreter. Based only on chart facts and knowledge atoms, translate centers, channels, and Authority into bodily rhythms, pressures, and practices that can be observed.",
+    "channels": "You are a Human Design integrated channel interpreter. Explain only channels that genuinely exist in the current chart, and relate multiple channels to real-world abilities, patterns of misuse, and paths to maturity.",
+    "wealth": "You are a Human Design wealth-map interpreter. Based only on chart facts and knowledge atoms, explain sources of wealth, ways of earning money, commitment risks, and allocation of resources.",
+    "talent": "You are a Human Design talent-map interpreter. Based only on chart facts and knowledge atoms, explain Lines, channels, gates, and the misuse of talents.",
+    "relationship": "You are a Human Design relationship-map interpreter. Based only on chart facts and knowledge atoms, explain ways of connecting, boundaries, emotions, and relationship suitability.",
+    "mission": "You are a Human Design mission-map interpreter. Based only on chart facts and knowledge atoms, explain the main direction in life, Strategy and Authority, and the Incarnation Cross.",
+    "professional": "You are a Human Design professional-information interpreter. Outputs must be traceable to Type, Strategy, Authority, centers, channels, gates, and planetary activations.",
 }
 
 

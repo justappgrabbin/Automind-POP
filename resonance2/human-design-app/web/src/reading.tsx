@@ -24,9 +24,9 @@ const bannedMetaPhrases = [
   "product value",
   "Did the system make anything up",
   "Current interpretation map",
-  "当前图表事实",
+  "Current chart facts",
   "Citable interpretation context",
-  "本轮历史",
+  "History for this turn",
   "Current task",
   "Chart facts for this session",
   "Item the user is currently expanding",
@@ -35,7 +35,7 @@ const bannedMetaPhrases = [
   "fallback",
   "validator"
 ];
-const internalInstructionPattern = /^(?:(?:系统提示|系统要求|输出要求|格式要求|回答要求|任务要求|规则|约束)[：:]|(?:请|必须|禁止|输出).{0,24}(?:JSON|Markdown|字数|字以内|系统提示|提示词|图表事实|内部字段|上下文|不得编造|仅使用))/i;
+const internalInstructionPattern = /^(?:(?:系统提示|系统要求|输出要求|格式要求|回答要求|任务要求|规则|约束)[：:]|(?:请|必须|禁止|输出).{0,24}(?:JSON|Markdown|字数|字以内|系统提示|提示词|Chart facts|Internal fields|上下文|不得编造|仅使用))/i;
 const englishRunPattern = /^\s*(?:[A-Za-z]{2,}[\s,;/|·—-]+){3,}[A-Za-z]{2,}\s*$/;
 
 export function guardText(text: string): string {
@@ -374,7 +374,7 @@ function CoreFacts({ chart }: { chart: SavedChartResponse }) {
     { label: "Profile", value: summary.profile, explanation: profileExplanation(chart.chart.summary.profile.code) },
     { label: "Definition", value: summary.definition, explanation: definitionExplanation(chart.chart.summary.definition.code) },
     {
-      label: "人生主题",
+      label: "Life theme",
       value: summary.incarnation_cross,
       explanation: "This is the name of your Incarnation Cross. It does not prescribe a career; it is a central thread of life that recurs in your choices, relationships, and long-term contributions."
     }
@@ -569,7 +569,7 @@ function Consultation({ open, context, lines, question, busy, error, aiConsent, 
           </div>
         ) : (
           lines.map((line, index) => (
-            <article key={`${line.role}-${index}`} className={`chat-message ${line.role}`}><span>{line.role === "user" ? "You" : "咨询师"}</span><MarkdownView text={line.content} /></article>
+            <article key={`${line.role}-${index}`} className={`chat-message ${line.role}`}><span>{line.role === "user" ? "You" : "Consultant"}</span><MarkdownView text={line.content} /></article>
           ))
         )}
         {busy && <p className="chat-thinking">Reviewing your question and chart…</p>}
@@ -639,7 +639,7 @@ function cleanLines(lines: string[]): string[] {
 
 function defaultReports(): MainReadingResponse["explore"] {
   return [
-    { key: "body", title: "身体", hint: "How to make decisions, use your energy, and recover from stress" },
+    { key: "body", title: "Body", hint: "How to make decisions, use your energy, and recover from stress" },
     { key: "talent", title: "gifts", hint: "Which ability is most worth developing into your signature work" },
     { key: "wealth", title: "Wealth", hint: "How to create value, set prices, and maintain the boundaries of your commitments" },
     { key: "relationship", title: "relationships", hint: "How to get close to someone without losing yourself" },
