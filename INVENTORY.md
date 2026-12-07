@@ -18,7 +18,7 @@ Last updated: 2026-12-06 (branch `integration/automind-unified-os`).
 | Self-cultivation (practice engine) | `resonance2/automind/resonance/cultivation.py` | Resonance > Practice | Wired (cycle tested) |
 | Daily check-ins, pods | `resonance2/` (from Knowledge app) | Resonance > Daily | Wired |
 | MyLife profile, endeavors | `resonance2/sources/mylife-vault` | Resonance > MyLife | Wired |
-| Indiverse (Pathways to Purpose) | `resonance2/indiverse/` | `/indiverse/`, Resonance menu | Wired (journey tested on phone size) |
+| Indiverse (Pathways to Purpose) | `resonance2/indiverse/` | Agentic Reality button in the bar (`/indiverse/`), also Resonance menu | Wired (journey tested on phone size) |
 | Human Design LLM — Resonance's chart view | `resonance2/sources/human-design-llm` | Resonance > Human Design | Partial: chart, BodyGraph, gate/channel lists are real; reading text is stand-in English, the app's own readings are discarded |
 | Human Design LLM — full app | `resonance2/human-design-app/` | `/human-design-app/` (backend `/hd-api`) | Wired, still Chinese: 1,590 of 4,050 passages translated; kit in `translation-kit/` |
 | Jyotish (sidereal) | `resonance2/automind/resonance/jyotish.py` | Resonance > Jyotish | Wired, but the builder's own version (see Jyotish Nadi Template below) |
@@ -46,7 +46,7 @@ Last updated: 2026-12-06 (branch `integration/automind-unified-os`).
 | bazi-profile, here-evidence-memory, sage-coach latest (joyozhang333-lgtm) | GitHub | Not checked against the copies in `resonance2/sources` |
 | knowledgegpt 0.0.3b0 | `_not-in-app/sources/` | Not wired (Resonance uses a stand-in document search) |
 | SynthAi (C# I Ching / HD / Gene Keys) | Endeavors-resonance repo | Left out on request |
-| Agentic Reality | — | Not built |
+| Agentic Reality | bar button opens Indiverse | Indiverse is its first piece; the rest not built |
 | Phone APK (PRoot + Linux) | — | Not built; debug only when it is |
 
 ## Kept outside the app (not downloaded to phones)

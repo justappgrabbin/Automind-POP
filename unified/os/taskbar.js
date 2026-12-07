@@ -9,13 +9,13 @@
     gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
   const svg = i => `<svg viewBox="0 0 24 24">${I[i]}</svg>`;
   const here = location.pathname + location.hash;
-  const items = [['Home','home','/os/'],['Network','nodes','/#network'],['Reality','swarm',null],['Grove','tree','/os/grove.html'],['Settings','gear','/#settings']];
+  const items = [['Home','home','/os/'],['Network','nodes','/#network'],['Reality','swarm','/indiverse/'],['Grove','tree','/os/grove.html'],['Settings','gear','/#settings']];
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/os/taskbar.css'; document.head.append(css);
   const bar = document.createElement('nav'); bar.id = 'am-bar'; bar.className = 'am-bar'; bar.setAttribute('aria-label', 'AutoMind');
   for (const [name, icon, href] of items) {
     const el = document.createElement(href ? 'a' : 'span');
     el.innerHTML = svg(icon) + name;
-    if (href) { el.href = href; if (here === href || (href === '/os/' && location.pathname.startsWith('/grove/swarm/'))) el.setAttribute('aria-current', 'page'); }
+    if (href) { el.href = href; if (here === href || (href === '/indiverse/' && location.pathname.startsWith('/indiverse')) || (href === '/os/' && location.pathname.startsWith('/grove/swarm/'))) el.setAttribute('aria-current', 'page'); }
     else el.title = 'Agentic Reality is not built yet';
     bar.append(el);
   }
