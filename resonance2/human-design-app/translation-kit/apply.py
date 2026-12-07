@@ -21,7 +21,7 @@ english = {}
 for folder in ("translations", "returned"):
     for f in sorted((HERE / folder).glob("*.json")):
         for k, v in json.loads(f.read_text(encoding="utf-8")).items():
-            if isinstance(v, str) and v.strip():
+            if isinstance(v, str) and v != "":
                 english[int(k)] = v
 
 # group the work by file and line
@@ -41,6 +41,8 @@ for path, lines in edits.items():
         row = src[no - 1]
         # longest passages first so a short passage never cuts into a longer one
         for zh, en in sorted(pairs, key=lambda x: -len(x[0])):
+            if zh == en:
+                continue
             if p.suffix in (".py", ".ts", ".tsx", ".json", ".html", ".svg"):
                 # never break the code or data around it: typographic quotes, escaped backslashes
                 en = en.replace("'", "\u2019").replace('"', "\u201d").replace("\\", "\\\\")
