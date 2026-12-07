@@ -950,7 +950,7 @@ def _normalize_question_for_comparison(question: str) -> str:
 
 def _progressive_chat_followup(map_package, question: str, map_item_key: str | None) -> str:
     map_type = getattr(map_package, "map_type", "")
-    if any(keyword.casefold() in question.casefold() for keyword in ("In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak", "提前", "忍不住", "冒犯", "立刻指出", "抢着说")):
+    if any(keyword.casefold() in question.casefold() for keyword in ("In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak", "In advance", "Cannot help it", "Offend", "Point out immediately", "Rush to speak")):
         return "The next time you want to point out a problem immediately, would you be willing to first confirm whether the other person is inviting your judgment, then observe how the effect of your expression differs?"
     if map_type == "channels":
         return "Which concrete recent situation is best suited to a comparison experiment in which you first confirm the person and timing, then use this ability?"
