@@ -27,10 +27,10 @@ const bannedMetaPhrases = [
   "当前图表事实",
   "Citable interpretation context",
   "本轮历史",
-  "本次任务",
+  "Current task",
   "Chart facts for this session",
   "Item the user is currently expanding",
-  "白名单之外",
+  "Outside the allowlist",
   "prompt",
   "fallback",
   "validator"
@@ -41,14 +41,14 @@ const englishRunPattern = /^\s*(?:[A-Za-z]{2,}[\s,;/|·—-]+){3,}[A-Za-z]{2,}\s
 export function guardText(text: string): string {
   const cleaned = (text ?? "")
     .replace(planetSymbolPattern, "")
-    .replace(/荐骨权威/g, "Sacral Authority（荐骨决策方式）")
-    .replace(/情绪权威/g, "Emotional Authority（情绪清晰后决定）")
-    .replace(/脾权威/g, "Splenic Authority（当下直觉）")
-    .replace(/意志力权威/g, "Ego Authority（意志与承诺）")
-    .replace(/自我投射权威/g, "Self-Projected Authority（听见自己的声音）")
-    .replace(/环境权威/g, "Environmental Authority（环境与对话）")
-    .replace(/月亮权威/g, "Lunar Authority（月亮周期）")
-    .replace(/Strategy[：:]/g, "行动方式：")
+    .replace(/荐骨权威/g, "Sacral Authority (Sacral decision-making)")
+    .replace(/情绪权威/g, "Emotional Authority (decide after gaining emotional clarity)")
+    .replace(/脾权威/g, "Splenic Authority (intuition in the moment)")
+    .replace(/意志力权威/g, "Ego Authority (will and commitment)")
+    .replace(/自我投射权威/g, "Self-Projected Authority (hear your own voice)")
+    .replace(/环境权威/g, "Environmental Authority (environment and conversation)")
+    .replace(/月亮权威/g, "Lunar Authority (lunar cycle)")
+    .replace(/Strategy[：:]/g, "Way of taking action:")
     .replace(/盘面机制[：:]\s*/g, "")
     .replace(/[；;]\s*现实场景[：:]\s*/g, "。")
     .replace(/^现实场景[：:]\s*/gm, "");
@@ -99,8 +99,8 @@ function useExactAuthorityName(text: string, chart: SavedChartResponse): string 
   const exact = chart.display_summary.authority_professional;
   const normalized = source ? text.replaceAll(source, exact) : text;
   return normalized
-    .replaceAll("你的权威", exact)
-    .replaceAll("内在权威", exact)
+    .replaceAll("Your Authority", exact)
+    .replaceAll("Inner Authority", exact)
     .replace(/[ \t]{2,}/g, " ")
     .trim();
 }
@@ -108,11 +108,11 @@ function useExactAuthorityName(text: string, chart: SavedChartResponse): string 
 export function buildLocalMainReading(chart: SavedChartResponse): MainReadingResponse {
   const summary = chart.display_summary;
   return {
-    l1: `你是${summary.type}。先按「${summary.strategy}」进入事情，再用 ${summary.authority_professional} to confirm whether to continue.`,
+    l1: `You are ${summary.type}. First enter into things according to “${summary.strategy}”, then use ${summary.authority_professional} to confirm whether to continue.`,
     l2: [
-      `你是${summary.type}，人生角色是${summary.profile}。真正值得观察的，不是标签本身，而是什么事情会让你越做越有力，什么事情会让你越做越拧。`,
-      `遇到机会时，先按「${summary.strategy}」进入现实，再用 ${summary.authority_professional} 确认要不要继续。进入机会和作出决定，是两件不同的事。`,
-      `你的人生主题是「${summary.incarnation_cross}」。它不是指定职业，而是一条会在经历、关系和长期贡献中反复出现的主线。`
+      `You are ${summary.type}, and your Profile is ${summary.profile}. What is really worth observing is not the labels themselves, but which things give you more strength as you do them and which things make you feel increasingly at odds with yourself.`,
+      `When an opportunity arises, first enter the situation according to “${summary.strategy}”, then use ${summary.authority_professional}  to confirm whether to continue. Entering into an opportunity and making a decision are two different things.`,
+      `Your life theme is “${summary.incarnation_cross}”. It does not prescribe a career; it is a central thread that recurs throughout your experiences, relationships, and long-term contributions.`
     ].join("\n\n"),
     signature: guardText(summary.signature),
     not_self: guardText(summary.not_self_theme),
@@ -201,7 +201,7 @@ export function ReadingFlow({ chart, reading, onReset }: ReadingFlowProps) {
       if (requestId === reportRequestId.current) setReport(payload);
     } catch (error) {
       if (requestId === reportRequestId.current) {
-        setReportError(error instanceof Error ? error.message : "这份报告暂时打不开，请稍后再试。");
+        setReportError(error instanceof Error ? error.message : "This report cannot be opened right now. Please try again later.");
       }
     } finally {
       if (requestId === reportRequestId.current) setReportLoading(false);
@@ -269,7 +269,7 @@ export function ReadingFlow({ chart, reading, onReset }: ReadingFlowProps) {
         const last = current.at(-1);
         return last?.role === "user" && last.content === nextQuestion ? current.slice(0, -1) : current;
       });
-      setChatError(error instanceof Error ? error.message : "这条消息没有发出去，请再试一次。");
+      setChatError(error instanceof Error ? error.message : "This message was not sent. Please try again.");
       setQuestion(nextQuestion);
     } finally {
       setChatBusy(false);
@@ -298,8 +298,8 @@ export function ReadingFlow({ chart, reading, onReset }: ReadingFlowProps) {
       <header className="reading-topbar">
         <button type="button" className="brand-button" onClick={returnToChart}>Human Design <span>{PUBLIC_VERSION}</span></button>
         <div className="topbar-actions">
-          <button type="button" className="chat-nav-button" onClick={() => openConsultation()}>和咨询师聊聊</button>
-          <button type="button" className="text-button" onClick={onReset}>重新排盘</button>
+          <button type="button" className="chat-nav-button" onClick={() => openConsultation()}>Talk to a consultant</button>
+          <button type="button" className="text-button" onClick={onReset}>Recalculate chart</button>
         </div>
       </header>
 
@@ -316,7 +316,7 @@ export function ReadingFlow({ chart, reading, onReset }: ReadingFlowProps) {
             </main>
           ) : (
             <main className="reading-flow report-view page-enter">
-              <button type="button" className="back-button" onClick={closeReport}>回到我的人类图</button>
+              <button type="button" className="back-button" onClick={closeReport}>Return to my Human Design chart</button>
               {reportLoading && <ReportLoading />}
               {reportError && <p className="error-text">{reportError}</p>}
               {report && (
@@ -358,7 +358,7 @@ function BodyGraph({ chart }: { chart: SavedChartResponse }) {
   return (
     <section className="bodygraph-section" aria-labelledby="bodygraph-title">
       <header className="section-heading compact">
-        <h1 id="bodygraph-title">{chart.user_name ? `${chart.user_name}的人类图` : "我的人类图"}</h1>
+        <h1 id="bodygraph-title">{chart.user_name ? `${chart.user_name}’s Human Design chart` : "我’s Human Design chart"}</h1>
       </header>
       <div className="bodygraph-canvas" dangerouslySetInnerHTML={{ __html: chart.bodygraph_svg }} />
     </section>
@@ -369,20 +369,20 @@ function CoreFacts({ chart }: { chart: SavedChartResponse }) {
   const summary = chart.display_summary;
   const facts = [
     { label: "Type", value: summary.type, explanation: typeExplanation(chart.chart.summary.type.code) },
-    { label: "行动方式", value: summary.strategy, explanation: strategyExplanation(chart.chart.summary.strategy.code) },
+    { label: "Way of taking action", value: summary.strategy, explanation: strategyExplanation(chart.chart.summary.strategy.code) },
     { label: "Authority", value: summary.authority_professional, explanation: authorityExplanation(chart.chart.summary.authority.code) },
     { label: "Profile", value: summary.profile, explanation: profileExplanation(chart.chart.summary.profile.code) },
     { label: "Definition", value: summary.definition, explanation: definitionExplanation(chart.chart.summary.definition.code) },
     {
       label: "人生主题",
       value: summary.incarnation_cross,
-      explanation: "这是你的轮回交叉名称。它不是指定职业，而是一条会在选择、关系和长期贡献里反复出现的生命主线。"
+      explanation: "This is the name of your Incarnation Cross. It does not prescribe a career; it is a central thread of life that recurs in your choices, relationships, and long-term contributions."
     }
   ];
 
   return (
     <section className="facts-section" aria-labelledby="facts-title">
-      <header className="section-heading"><h2 id="facts-title">你的基本信息</h2></header>
+      <header className="section-heading"><h2 id="facts-title">Your basic information</h2></header>
       <dl className="facts-list">
         {facts.map((fact) => (
           <div key={fact.label} className="fact-row">
@@ -399,7 +399,7 @@ function WholeChartSummary({ paragraphs }: { paragraphs: string[] }) {
   if (paragraphs.length === 0) return null;
   return (
     <section className="summary-section" aria-labelledby="summary-title">
-      <header className="section-heading"><h2 id="summary-title">先认识这三件事</h2></header>
+      <header className="section-heading"><h2 id="summary-title">Get to know these three things first</h2></header>
       <div className="summary-list">
         {paragraphs.map((paragraph, index) => (
           <article key={`${index}-${paragraph.slice(0, 16)}`}><span>{index + 1}</span><p>{paragraph}</p></article>
@@ -414,8 +414,8 @@ function ChannelsSection({ chart, onOpenReport }: { chart: SavedChartResponse; o
   return (
     <section className="channels-section" aria-labelledby="channels-title">
       <header className="section-heading split-heading">
-        <div><h2 id="channels-title">你的通道</h2><p>通道说明两部分能量怎样长期连在一起，形成你可以反复使用的能力。</p></div>
-        {channels.length > 0 && <b>{channels.length} 条</b>}
+        <div><h2 id="channels-title">Your Channels</h2><p>Channels describe how two parts of your energy remain connected over time, forming an ability you can use repeatedly.</p></div>
+        {channels.length > 0 && <b>{channels.length}  Channels</b>}
       </header>
       {channels.length > 0 ? (
         <div className="channel-list">
@@ -425,14 +425,14 @@ function ChannelsSection({ chart, onOpenReport }: { chart: SavedChartResponse; o
               <div>
                 <p>{guardText(channel.expression)}</p>
                 <p>{guardText(channel.body_flow)}</p>
-                <p className="channel-practice"><span>试着观察</span>{guardText(channel.practice)}</p>
+                <p className="channel-practice"><span>Try observing</span>{guardText(channel.practice)}</p>
               </div>
             </details>
           ))}
-          <button type="button" className="inline-report-link" onClick={onOpenReport}>读完整通道报告 <span aria-hidden="true">→</span></button>
+          <button type="button" className="inline-report-link" onClick={onOpenReport}>Read the full Channel report <span aria-hidden="true">→</span></button>
         </div>
       ) : (
-        <p className="empty-channel-copy">你的图里没有固定接通的完整通道。能力会更明显地受到人与环境影响，选对场域比强迫自己一直保持同一种输出更重要。</p>
+        <p className="empty-channel-copy">Your chart has no permanently connected complete Channels. Your abilities are more noticeably influenced by people and environments. Choosing the right setting matters more than forcing yourself to maintain the same kind of output all the time.</p>
       )}
     </section>
   );
@@ -441,7 +441,7 @@ function ChannelsSection({ chart, onOpenReport }: { chart: SavedChartResponse; o
 function ReportDirectory({ entries, onOpen }: { entries: MainReadingResponse["explore"]; onOpen: (key: string) => void }) {
   return (
     <section className="report-directory" aria-labelledby="reports-title">
-      <header className="section-heading"><h2 id="reports-title">继续了解自己</h2><p>选一个你现在最关心的主题。</p></header>
+      <header className="section-heading"><h2 id="reports-title">Continue getting to know yourself</h2><p>Choose the topic that matters most to you right now.</p></header>
       <div className="report-links">
         {entries.map((entry) => (
           <button key={entry.key} type="button" onClick={() => onOpen(entry.key)}>
@@ -456,8 +456,8 @@ function ReportDirectory({ entries, onOpen }: { entries: MainReadingResponse["ex
 function ConversationInvitation({ onOpen }: { onOpen: () => void }) {
   return (
     <section className="conversation-invitation" aria-labelledby="conversation-title">
-      <div><h2 id="conversation-title">有一件具体的事想聊？</h2><p>把正在发生的工作、关系或选择说出来，咨询会结合整张图继续往下看。</p></div>
-      <button type="button" onClick={onOpen}>开始聊聊</button>
+      <div><h2 id="conversation-title">Is there something specific you want to talk about?</h2><p>Describe the work situation, relationship, or choice you are facing, and the consultation will explore it further using your entire chart.</p></div>
+      <button type="button" onClick={onOpen}>Start chatting</button>
     </section>
   );
 }
@@ -474,7 +474,7 @@ function ReportReader({ report, onFollowup }: { report: InterpretationMapRespons
         <section className="report-lead">{splitParagraphs(report.overview).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>
       )}
       {sections.length > 1 && (
-        <nav className="report-toc" aria-label="报告目录">
+        <nav className="report-toc" aria-label="Report contents">
           {sections.map((section) => <button key={section.key} type="button" onClick={() => jumpToSection(section.key)}>{guardText(section.title)}</button>)}
         </nav>
       )}
@@ -490,7 +490,7 @@ function ReportReader({ report, onFollowup }: { report: InterpretationMapRespons
       </div>
       {report.suggested_questions.length > 0 && (
         <section className="report-questions">
-          <h2>还想继续看哪一点？</h2>
+          <h2>What else would you like to explore?</h2>
           <div>{report.suggested_questions.slice(0, 3).map((item) => (
             <button key={item} type="button" onClick={() => onFollowup(item, undefined, guardText(report.title))}>{guardText(item)}<span aria-hidden="true">→</span></button>
           ))}</div>
@@ -514,16 +514,16 @@ function ReportArticle({ item, onFollowup }: { item: InterpretationMapItem; onFo
       <div className="report-prose">{splitParagraphs(lead).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       {item.diagnosis_depth !== "trace" && (
         <div className="insight-groups">
-          <InsightGroup title="顺的时候" lines={lived} />
-          <InsightGroup title="容易卡住的地方" lines={friction} />
-          <InsightGroup title="为什么会这样" lines={causes} />
-          <InsightGroup title="可以怎么做" lines={practices} />
+          <InsightGroup title="When things flow smoothly" lines={lived} />
+          <InsightGroup title="Where you may get stuck" lines={friction} />
+          <InsightGroup title="Why this happens" lines={causes} />
+          <InsightGroup title="What you can do" lines={practices} />
         </div>
       )}
       {item.chart_basis.length > 0 && (
-        <details className="evidence-disclosure"><summary>这段话依据什么</summary><ul>{item.chart_basis.map((line) => <li key={line}>{guardText(line)}</li>)}</ul></details>
+        <details className="evidence-disclosure"><summary>What this passage is based on</summary><ul>{item.chart_basis.map((line) => <li key={line}>{guardText(line)}</li>)}</ul></details>
       )}
-      {followup && <button type="button" className="article-followup" onClick={() => onFollowup(followup)}>就这一点继续聊 <span aria-hidden="true">→</span></button>}
+      {followup && <button type="button" className="article-followup" onClick={() => onFollowup(followup)}>Continue discussing this point <span aria-hidden="true">→</span></button>}
     </article>
   );
 }
@@ -551,44 +551,44 @@ type ConsultationProps = {
 };
 
 function Consultation({ open, context, lines, question, busy, error, aiConsent, endRef, onQuestionChange, onConsentChange, onSubmit, onClose, onClearContext, onPrompt }: ConsultationProps) {
-  const prompts = ["我总在什么情况下做错决定？", "怎样判断一个机会值不值得投入？", "我的天赋怎样练成稳定能力？"];
+  const prompts = ["In what situations do I tend to make the wrong decisions?", "How can I tell whether an opportunity is worth investing in?", "How can I develop my talents into dependable abilities?"];
   return (
-    <aside className={open ? "consultation open" : "consultation"} aria-label="人类图咨询" aria-hidden={!open}>
+    <aside className={open ? "consultation open" : "consultation"} aria-label="Human Design consultation" aria-hidden={!open}>
       <header className="consultation-header">
-        <div><h2>和咨询师聊聊</h2><p>从一件真实发生的事开始。</p></div>
-        <button type="button" onClick={onClose}>返回</button>
+        <div><h2>Talk to a consultant</h2><p>Start with something that actually happened.</p></div>
+        <button type="button" onClick={onClose}>Back</button>
       </header>
       {context && (
-        <div className="conversation-context"><div><span>正在聊</span><strong>{context.title}</strong></div><button type="button" onClick={onClearContext} aria-label="清除当前话题">×</button></div>
+        <div className="conversation-context"><div><span>Chatting</span><strong>{context.title}</strong></div><button type="button" onClick={onClearContext} aria-label="Clear current topic">×</button></div>
       )}
       <div className="chat-history" aria-live="polite">
         {lines.length === 0 ? (
           <div className="chat-start">
-            <p>你不需要把问题说得很完整。先讲一个最近反复出现的选择、关系或身体感受。</p>
+            <p>You do not need to formulate your question completely. Start by describing a choice, relationship, or bodily sensation that has been recurring recently.</p>
             <div>{prompts.map((prompt) => <button key={prompt} type="button" onClick={() => onPrompt(prompt)}>{prompt}</button>)}</div>
           </div>
         ) : (
           lines.map((line, index) => (
-            <article key={`${line.role}-${index}`} className={`chat-message ${line.role}`}><span>{line.role === "user" ? "你" : "咨询师"}</span><MarkdownView text={line.content} /></article>
+            <article key={`${line.role}-${index}`} className={`chat-message ${line.role}`}><span>{line.role === "user" ? "You" : "咨询师"}</span><MarkdownView text={line.content} /></article>
           ))
         )}
-        {busy && <p className="chat-thinking">正在看你的问题和盘面…</p>}
+        {busy && <p className="chat-thinking">Reviewing your question and chart…</p>}
         {error && <p className="error-text">{error}</p>}
         <div ref={endRef} />
       </div>
       <form className="consultation-form" onSubmit={onSubmit}>
-        <textarea disabled={busy} rows={2} value={question} placeholder="说说正在发生的事…" onChange={(event) => onQuestionChange(event.target.value)} />
+        <textarea disabled={busy} rows={2} value={question} placeholder="Tell me what is happening…" onChange={(event) => onQuestionChange(event.target.value)} />
         {!aiConsent ? (
-          <label className="ai-consent"><input type="checkbox" checked={aiConsent} onChange={(event) => onConsentChange(event.currentTarget.checked)} /><span>使用 AI 深聊。只会发送你的问题、当前对话和脱敏盘面，不发送昵称与出生信息。</span></label>
-        ) : <p className="privacy-state">已使用脱敏盘面，不发送昵称与出生信息。</p>}
-        <button type="submit" disabled={busy || !question.trim() || !aiConsent}>{busy ? "正在回应" : "发送"}</button>
+          <label className="ai-consent"><input type="checkbox" checked={aiConsent} onChange={(event) => onConsentChange(event.currentTarget.checked)} /><span>Use AI for an in-depth conversation. Only your question, current conversation, and de-identified chart will be sent, not your nickname or birth information.</span></label>
+        ) : <p className="privacy-state">A de-identified chart was used. Your nickname and birth information are not sent.</p>}
+        <button type="submit" disabled={busy || !question.trim() || !aiConsent}>{busy ? "Responding" : "Send"}</button>
       </form>
     </aside>
   );
 }
 
 function ReportLoading() {
-  return <div className="report-loading" role="status"><span /><p>正在打开报告</p></div>;
+  return <div className="report-loading" role="status"><span /><p>Opening report</p></div>;
 }
 
 export function MarkdownView({ text }: { text: string }) {
@@ -639,11 +639,11 @@ function cleanLines(lines: string[]): string[] {
 
 function defaultReports(): MainReadingResponse["explore"] {
   return [
-    { key: "body", title: "身体", hint: "怎样做决定、使用能量、从压力里回来" },
-    { key: "talent", title: "gifts", hint: "什么能力最值得练成你的代表作" },
-    { key: "wealth", title: "财富", hint: "怎样创造价值、定价并守住承诺边界" },
-    { key: "relationship", title: "relationships", hint: "你怎样靠近一个人，又不丢掉自己" },
-    { key: "mission", title: "人生方向", hint: "你的生命主线怎样落到日常选择里" }
+    { key: "body", title: "身体", hint: "How to make decisions, use your energy, and recover from stress" },
+    { key: "talent", title: "gifts", hint: "Which ability is most worth developing into your signature work" },
+    { key: "wealth", title: "Wealth", hint: "How to create value, set prices, and maintain the boundaries of your commitments" },
+    { key: "relationship", title: "relationships", hint: "How to get close to someone without losing yourself" },
+    { key: "mission", title: "Life direction", hint: "How your central life theme translates into everyday choices" }
   ];
 }
 
@@ -655,62 +655,62 @@ function normalizeReports(entries: MainReadingResponse["explore"]): MainReadingR
 
 function typeExplanation(code: string): string {
   return {
-    manifestor: "你的作用是发起和打开局面。行动前先告知会受影响的人，阻力通常会少很多。",
-    generator: "你的生命力在回应到正确的人和事之后持续展开，不需要靠头脑制造所有机会。",
-    "pure-generator": "你的生命力在回应到正确的人和事之后持续展开，不需要靠头脑制造所有机会。",
-    "manifesting-generator": "你先回应，再快速试做和修正。速度是优势，但不要跳过身体确认。",
-    "pure-manifesting-generator": "你先回应，再快速试做和修正。速度是优势，但不要跳过身体确认。",
-    projector: "你擅长看懂人和系统怎样运作。被真正看见和邀请时，洞见更容易被接住。",
-    "energy-projector": "你擅长看懂人和系统怎样运作。被真正看见和邀请时，洞见更容易被接住。",
-    "classic-projector": "你擅长看懂人和系统怎样运作。被真正看见和邀请时，洞见更容易被接住。",
-    "mental-projector": "你通过合适环境和高质量对话听清方向，不适合独自在头脑里逼出答案。",
-    reflector: "你对环境与群体状态非常敏感。重大决定需要足够时间观察，不被某一天的状态定案。"
-  }[code] ?? "类型描述你怎样进入事情、和外界交换能量。";
+    manifestor: "Your role is to initiate and open up situations. Inform the people who will be affected before acting, and you will usually encounter much less resistance.",
+    generator: "Your life force continues to unfold once you respond to the right people and things. You do not need to use your mind to manufacture every opportunity.",
+    "pure-generator": "Your life force continues to unfold once you respond to the right people and things. You do not need to use your mind to manufacture every opportunity.",
+    "manifesting-generator": "You respond first, then quickly try things out and make adjustments. Speed is an advantage, but do not skip bodily confirmation.",
+    "pure-manifesting-generator": "You respond first, then quickly try things out and make adjustments. Speed is an advantage, but do not skip bodily confirmation.",
+    projector: "You are skilled at seeing how people and systems operate. When you are genuinely recognized and invited, your insights are more likely to be received.",
+    "energy-projector": "You are skilled at seeing how people and systems operate. When you are genuinely recognized and invited, your insights are more likely to be received.",
+    "classic-projector": "You are skilled at seeing how people and systems operate. When you are genuinely recognized and invited, your insights are more likely to be received.",
+    "mental-projector": "You hear your direction clearly through suitable environments and high-quality conversations. Forcing an answer out of your mind alone is not suited to you.",
+    reflector: "You are highly sensitive to the state of your environment and groups. Major decisions require enough time for observation rather than being settled by the state of a single day."
+  }[code] ?? "Type describes how you enter into things and exchange energy with the outside world.";
 }
 
 function strategyExplanation(code: string): string {
   return {
-    respond: "不是被动等待，而是让现实先出现具体的人、事或选项，再观察身体是否想靠近。",
-    "to-respond": "不是被动等待，而是让现实先出现具体的人、事或选项，再观察身体是否想靠近。",
-    invitation: "重要关系、合作和位置，先等真正的看见与邀请；不是任何邀请都要接受。",
-    "wait-invite": "重要关系、合作和位置，先等真正的看见与邀请；不是任何邀请都要接受。",
-    "wait-for-the-invitation": "重要关系、合作和位置，先等真正的看见与邀请；不是任何邀请都要接受。",
-    inform: "决定发起后，先让会受影响的人知道你要做什么。告知不是请求批准。",
-    "respond-inform": "先确认身体有回应，再告知相关的人，然后行动。",
-    "lunar-cycle": "给重大决定一个完整月亮周期，让不同日子里的你都参与判断。",
-    "wait-lunar-cycle": "给重大决定一个完整观察周期，让不同日子里的你都参与判断。"
-  }[code] ?? "行动方式说明你怎样进入一件事，能少一点阻力。";
+    respond: "This is not passive waiting. Let specific people, situations, or options appear in reality first, then observe whether your body wants to move toward them.",
+    "to-respond": "This is not passive waiting. Let specific people, situations, or options appear in reality first, then observe whether your body wants to move toward them.",
+    invitation: "For important relationships, collaborations, and positions, wait for genuine recognition and invitation first; not every invitation needs to be accepted.",
+    "wait-invite": "For important relationships, collaborations, and positions, wait for genuine recognition and invitation first; not every invitation needs to be accepted.",
+    "wait-for-the-invitation": "For important relationships, collaborations, and positions, wait for genuine recognition and invitation first; not every invitation needs to be accepted.",
+    inform: "Once you decide to initiate, tell the people who will be affected what you intend to do. Informing is not asking for approval.",
+    "respond-inform": "First confirm that your body has responded, then inform the people involved, and then act.",
+    "lunar-cycle": "Give major decisions a full lunar cycle, allowing yourself on different days to participate in the judgment.",
+    "wait-lunar-cycle": "Give major decisions a full observation cycle, allowing yourself on different days to participate in the judgment."
+  }[code] ?? "Your way of taking action describes how to enter into something with a little less resistance.";
 }
 
 function authorityExplanation(code: string): string {
   return {
-    sacral: "用身体当下的有劲、没劲、想靠近或想退开来确认选择，不靠反复分析说服自己。",
-    "solar-plexus": "重要决定不在情绪高点或低点拍板，等情绪走过一轮再看什么仍然清晰。",
-    emotional: "重要决定不在情绪高点或低点拍板，等情绪走过一轮再看什么仍然清晰。",
-    splenic: "留意第一秒安静而短促的直觉信号，它通常不会反复提醒。",
-    ego: "先确认自己真想不想要、愿不愿意投入承诺，而不是证明自己值得。",
-    "ego-manifested": "先确认自己真想不想要、愿不愿意投入承诺，而不是证明自己值得。",
-    "ego-projected": "在被正确看见的关系里说出愿望，听见自己究竟想承诺什么。",
-    "self-projected": "把问题说出来，听自己的声音在哪个方向上更像真正的自己。",
-    mental: "到适合的环境里和可信任的人谈几轮，借环境和声音的回响听清自己。",
-    "outer-authority": "到适合的环境里和可信任的人谈几轮，借环境和声音的回响听清自己。",
-    lunar: "重大选择要经过足够长的周期观察，不必满足别人要求你立即回答的节奏。"
-  }[code] ?? "Authority 说明你进入机会之后，怎样确认它是否真正适合自己。";
+    sacral: "Confirm a choice through the body’s immediate sense of energy or lack of it, wanting to approach or withdraw, rather than persuading yourself through repeated analysis.",
+    "solar-plexus": "Do not finalize major decisions at an emotional high or low. Wait for the emotional wave to pass through a cycle and see what remains clear.",
+    emotional: "Do not finalize major decisions at an emotional high or low. Wait for the emotional wave to pass through a cycle and see what remains clear.",
+    splenic: "Notice the quiet, brief intuitive signal in the first second. It usually will not remind you repeatedly.",
+    ego: "First confirm whether you truly want it and are willing to commit, rather than trying to prove your worth.",
+    "ego-manifested": "First confirm whether you truly want it and are willing to commit, rather than trying to prove your worth.",
+    "ego-projected": "Express your wishes in relationships where you are correctly recognized, and hear what you actually want to commit to.",
+    "self-projected": "Say the question aloud and listen for the direction in which your voice sounds most like your authentic self.",
+    mental: "Go to a suitable environment and have several rounds of conversation with people you trust. Use the resonance of the environment and voices to hear yourself clearly.",
+    "outer-authority": "Go to a suitable environment and have several rounds of conversation with people you trust. Use the resonance of the environment and voices to hear yourself clearly.",
+    lunar: "Major choices require observation over a sufficiently long cycle. You do not need to match the pace of others demanding an immediate answer."
+  }[code] ?? "Authority explains how you confirm whether an opportunity is truly right for you after entering into it.";
 }
 
 function profileExplanation(code: string): string {
-  if (code === "2-4") return "天赋先在独处中养熟，再通过信任关系被看见。别人反复说你做得很自然的能力，尤其值得认真打磨。";
-  return "人生角色说明天赋怎样成熟、怎样与人连接，以及别人通常从什么位置看见你。";
+  if (code === "2-4") return "Allow your talents to mature in solitude first, then let them be recognized through trusting relationships. Abilities that others repeatedly tell you come naturally to you are especially worth refining carefully.";
+  return "Profile explains how your talents mature, how you connect with people, and the position from which others usually recognize you.";
 }
 
 function definitionExplanation(code: string): string {
   return {
-    single: "一分人的内部线路连成一体，通常能独立消化和推进，也要给不同节奏的人接上的时间。",
-    "simple-split": "二分人的稳定能量分成两块，某些人和环境会带来被接通的感觉，但接通感不等于必须依赖。",
-    split: "二分人的稳定能量分成两块，某些人和环境会带来被接通的感觉，但接通感不等于必须依赖。",
-    "wide-split": "二分人的两块稳定能量距离较远，关系与环境会明显影响连通感；不要把补全感误认成命定。",
-    "triple-split": "三分人需要不同的人和流动场域帮助内部信息流转，长期困在单一环境里容易卡住。",
-    "quadruple-split": "四分人的内部结构需要丰富场域慢慢接通，给自己更多时间与空间，不必催促整合。",
-    no: "无定义不代表没有自己，而是对环境极其敏感；选择什么地方和人，会深刻影响你的状态。"
-  }[code] ?? "定义说明你在独处和关系中处理信息、形成完整感的方式。";
+    single: "With Single Definition, internal circuitry is connected into one whole. You can usually process and move forward independently, but also need to allow people with different rhythms time to catch up.",
+    "simple-split": "With Split Definition, stable energy is divided into two parts. Certain people and environments can bring a sense of connection, but feeling connected does not mean you must depend on them.",
+    split: "With Split Definition, stable energy is divided into two parts. Certain people and environments can bring a sense of connection, but feeling connected does not mean you must depend on them.",
+    "wide-split": "With a wide Split Definition, the two parts of stable energy are farther apart. Relationships and environments noticeably influence the sense of connection; do not mistake feeling completed for destiny.",
+    "triple-split": "With Triple Split Definition, different people and changing environments help internal information circulate. Staying confined to a single environment for a long time can easily leave you stuck.",
+    "quadruple-split": "With Quadruple Split Definition, the internal structure needs varied environments to connect gradually. Give yourself more time and space; there is no need to rush integration.",
+    no: "No Definition does not mean having no self; it means being extremely sensitive to the environment. Your choice of places and people profoundly influences your state."
+  }[code] ?? "Definition explains how you process information and develop a sense of wholeness in solitude and relationships.";
 }

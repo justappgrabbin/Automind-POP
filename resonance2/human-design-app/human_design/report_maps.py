@@ -364,7 +364,7 @@ def _body_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, ...
             basis=tuple(f"{_center_name(center.code)}: Open" for center in open_centers),
             user=(
                 f"Your open centers are {'、'.join(_center_name(center.code) for center in open_centers)}。"
-                "压力通常不是一下子把你压垮，而是先在其中一个位置出现，再带着你加速、证明、安抚或硬撑。"
+                "Pressure usually does not crush you all at once. It first appears at one of these points, then draws you into speeding up, proving yourself, soothing others, or pushing through."
             ),
             scenes=tuple(
                 f"{_center_name(center.code)}：{CENTER_ENERGY_GUIDES[center.code]['open_body']}"
@@ -372,47 +372,47 @@ def _body_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, ...
             ),
             blind=tuple(CENTER_ENERGY_GUIDES[center.code]["consumption"] for center in open_centers),
             stuck=tuple(
-                f"{_center_name(center.code)}被带走时：{CENTER_ENERGY_GUIDES[center.code]['consumption']}"
+                f"{_center_name(center.code)}When you are swept along:{CENTER_ENERGY_GUIDES[center.code]['consumption']}"
                 for center in open_centers
             ),
-            causes=("盘面机制：开放中心会放大现场信号；现实场景：催促、冲突或比较一出现，你会暂时把别人的状态当成自己的任务。",),
+            causes=("Chart mechanism: open centers amplify signals in the immediate environment; real-life scenario: as soon as urgency, conflict, or comparison appears, you temporarily treat someone else’s state as your own task.",),
             practices=tuple(CENTER_ENERGY_GUIDES[center.code]["practice"] for center in open_centers[:3]),
-            followups=("按我最常见的生活场景，判断压力链通常从哪个中心开始。",),
+            followups=("Based on the situations I encounter most often in life, determine which center the chain of pressure usually begins in.",),
         )
     else:
         pressure = _item(
             key="body.open-pressure-chain",
-            title="当所有中心都稳定，压力会怎样出现",
-            subtitle="重点不是被别人放大，而是把稳定资源一直开到最大",
-            basis=("九个中心均已定义",),
+            title="How does pressure arise when every center is stable?",
+            subtitle="The issue is not being amplified by others, but keeping your stable resources running at maximum capacity.",
+            basis=("All nine centers are defined",),
             user=(
-                "你的九个中心都有定义，外界不容易从某个开放中心把你整个人带跑。你的主要风险反而是过度依赖自己的稳定："
-                "一直思考、一直表达、一直负责、一直工作，直到身体只能用疲惫或冲突逼你停下来。"
+                "All nine of your centers are defined, so external influences are less likely to sweep your entire self along through an open center. Your main risk is instead relying too much on your own stability:"
+                "Continuously thinking, expressing, taking responsibility, and working, until your body can only force you to stop through exhaustion or conflict."
             ),
-            scenes=("事情越多时，你越容易觉得自己每一部分都能顶上，于是同时承担判断、推进、安抚、交付和收尾。",),
-            embodied=("成熟时，你能使用全部稳定资源，也能主动关掉暂时不需要的部分，不把全天候有能力等同于全天候有责任。",),
-            blind=("别人确实很难替代你，于是你也越来越难授权、求助或承认今天不想做。",),
-            stuck=("表面仍能运转，内在却持续烦躁、紧绷，对任何新增需求都带着被侵犯的感觉。",),
-            causes=("盘面机制：九个中心持续提供相对稳定的资源；现实场景：团队习惯把复杂问题都交给你时，能做会逐渐变成必须做。",),
-            practices=("把本周任务分成必须由我完成、可以授权、可以停止三栏，至少真实移出一项。",),
-            followups=("我没有开放中心，最需要防止哪一种稳定能力被用过头？",),
+            scenes=("The more things there are to do, the more likely you are to feel that every part of you can step up, so you take on judgment, advancement, soothing, delivery, and wrap-up all at once.",),
+            embodied=("When mature, you can use all your stable resources and actively switch off the parts you do not need for now, without equating round-the-clock capability with round-the-clock responsibility.",),
+            blind=("Others really do find it difficult to replace you, so you also find it increasingly difficult to delegate, ask for help, or admit that you do not want to do something today.",),
+            stuck=("You are still functioning on the surface, but internally you remain irritated and tense, feeling intruded upon by every new demand.",),
+            causes=("Chart mechanism: all nine centers continuously provide relatively stable resources; real-life scenario: when your team gets used to handing you every complex problem, being able to do something gradually becomes having to do it.",),
+            practices=("Divide this week’s tasks into three columns: must be done by me, can be delegated, and can be stopped. Actually remove at least one item.",),
+            followups=("I have no open centers. Which stable ability do I most need to prevent myself from overusing?",),
         )
     recovery = _item(
         key="body.recovery-order",
-        title="能量乱掉以后，按什么顺序回来",
-        subtitle="先离开让你越来越乱的现场，再想下一步",
-        basis=(f"Strategy：{summary['strategy']}", f"Authority：{summary['authority_professional']}", f"开放中心数量：{len(open_centers)}"),
-        user="能量乱掉时，恢复不是再逼自己做一套正确方法，而是先停止继续接收现场压力。等身体重新听得见自己，再决定下一步，不要在还被现场情绪和压力裹住时寻找答案。",
-        scenes=("第一步离开高压现场；第二步把问题缩小；第三步按自己的决定方式确认；第四步只处理下一件事。",),
-        embodied=("恢复之后，你会重新知道什么值得做、什么可以晚一点、什么根本不是你的责任。",),
-        stuck=("如果休息时还在反复想怎样让所有人满意，身体虽然停了，压力链并没有停。",),
-        practices=("今天只做一次：感到急时离开现场十分钟，不解决问题，只记录身体哪里紧、哪里松。",),
+        title="In what order do you return to balance after your energy becomes disordered?",
+        subtitle="First leave the situation that is making you increasingly disordered, then think about the next step.",
+        basis=(f"Strategy：{summary['strategy']}", f"Authority：{summary['authority_professional']}", f"Number of open centers: {len(open_centers)}"),
+        user="When your energy becomes disordered, recovery is not about forcing yourself to follow another correct method, but first stopping the intake of pressure from the situation. Wait until your body can hear itself again before deciding what comes next. Do not look for answers while still enveloped in the emotions and pressure of the situation.",
+        scenes=("First, leave the high-pressure situation; second, narrow down the problem; third, confirm it through your own way of making decisions; fourth, deal only with the next thing.",),
+        embodied=("After recovering, you will know again what is worth doing, what can wait, and what is not your responsibility at all.",),
+        stuck=("If you keep thinking about how to satisfy everyone while resting, your body may have stopped, but the chain of pressure has not.",),
+        practices=("Do this just once today: when you feel rushed, leave the situation for ten minutes. Do not solve the problem; simply record where your body feels tense and where it relaxes.",),
     )
     return (
-        _section("body-decision", "你怎样做决定", "身体会先给信号，头脑再负责安排。", decision),
-        _section("body-resources", "你能稳定使用的力量", "强项可以反复使用，也可能因为用得太多变成负担。", stable),
-        _section("body-pressure", "你最容易在哪里被带着走", "压力往往不是突然出现，而是从一个熟悉的入口慢慢累积。", pressure),
-        _section("body-recovery", "乱掉以后，先做什么", "先让身体重新安静下来，再处理问题。", recovery),
+        _section("body-decision", "How you make decisions", "Your body signals first; your mind then takes care of the arrangements.", decision),
+        _section("body-resources", "The strengths you can use reliably", "Strengths can be used repeatedly, but can also become burdens when overused.", stable),
+        _section("body-pressure", "Where you are most easily swept along", "Pressure often accumulates gradually through a familiar entry point rather than appearing suddenly.", pressure),
+        _section("body-recovery", "What to do first when things become disordered", "First let your body become quiet again, then deal with the problem.", recovery),
     )
 
 
@@ -421,50 +421,50 @@ def _wealth_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, .
     channels = tuple(chart.channels)
     route = _item(
         key="wealth.income-route",
-        title="钱更可能从哪里来",
-        subtitle="先选对事情，再把能力做成别人愿意付费的结果",
+        title="Where money is more likely to come from",
+        subtitle="First choose the right things, then turn your abilities into results that others are willing to pay for.",
         basis=_core_basis(chart) + tuple(f"Channels: {_channel_name(channel)}" for channel in channels),
         user=(
-            f"你的财富入口要先服从「{summary['strategy']}」，不是看到市场热点就把全部资源压上去。"
-            f"{summary['profile']}决定别人怎样认识和选择你；"
-            f"{'已定义通道决定你能反复交付什么。' if channels else '你的能力更容易在对的人和环境中被点亮，合作场域比固定职业标签更重要。'}"
+            f"Your entry point into wealth must first follow “{summary['strategy']}”, rather than committing all your resources whenever you see a market trend."
+            f"{summary['profile']} determines how others come to know and choose you;"
+            f"{'Defined channels determine what you can deliver repeatedly.' if channels else 'Your abilities are more readily activated among the right people and environments; the setting for collaboration matters more than a fixed occupational label.'}"
         ),
-        scenes=("判断一个收入机会时，同时看三件事：身体是否愿意、能力能否重复、做完能否留下案例或资产。",),
-        embodied=("顺的时候，收入增长和能力积累发生在同一条线上；你不是只换到现金，也在变得更不可替代。",),
-        blind=("只看单次价格，会忽略项目是否切碎注意力、破坏口碑或占掉真正主线的资源。",),
-        stuck=("很忙、项目不少、回款也有，但每个项目都从零开始，半年后仍说不清自己积累了什么。",),
-        practices=("把现有收入逐项标记为现金流、案例、方法、关系、可复用资产；只有现金流的一项必须重新评估。",),
+        scenes=("When evaluating an income opportunity, consider three things at once: whether your body is willing, whether the ability can be used repeatedly, and whether completing the work can leave you with a case study or an asset.",),
+        embodied=("When things flow well, income growth and the accumulation of abilities happen along the same path; you are not just exchanging work for cash, but also becoming increasingly irreplaceable.",),
+        blind=("Looking only at the price of a single engagement ignores whether the project fragments your attention, damages your reputation, or consumes resources belonging to your real main direction.",),
+        stuck=("You are very busy, have plenty of projects, and receive payments, but every project starts from zero, and after six months you still cannot clearly say what you have accumulated.",),
+        practices=("Label each existing income source as cash flow, case studies, methods, relationships, or reusable assets; any item that provides only cash flow must be reassessed.",),
     )
     channel_items = (_wealth_channels_item(chart, channels),) if channels else (
         _item(
             key="wealth.environmental-value",
-            title="你的价值更依赖场域被接通",
-            subtitle="没有固定通道不等于没有天赋",
+            title="Your value depends more on being connected through the environment.",
+            subtitle="Having no fixed channels does not mean having no talents.",
             basis=("Defined channels: none",),
-            user="你的能力组合更流动。同一个人在不同团队、客户和搭档身边，能被点亮的部分会不同。因此财富策略不是逼自己永远稳定，而是筛选能让你自然发挥的场域。",
-            scenes=("先做小范围合作测试，比一开始签长期绑定更适合你。",),
-            blind=("为了证明自己稳定而长期留在错误环境，反而会让能力越来越钝。",),
-            practices=("记录三类让你明显变聪明、变有力的合作对象，提炼共同条件。",),
+            user="Your combination of abilities is more fluid. Different parts of the same person can be activated around different teams, clients, and partners. Your wealth strategy is therefore not to force yourself to remain stable forever, but to select environments in which you can function naturally.",
+            scenes=("Testing a collaboration on a small scale first suits you better than signing up for a long-term commitment at the outset.",),
+            blind=("Staying in the wrong environment for a long time to prove your own stability will instead make your abilities increasingly dull.",),
+            practices=("Record three kinds of collaborators who noticeably make you more capable and clear-thinking, and identify their shared conditions.",),
         ),
     )
     promise = _wealth_boundary_item(chart)
     plan = _item(
         key="wealth.asset-plan",
-        title="把收入变成长期资产",
-        subtitle="先用 30 天看这条方向有没有真实积累",
+        title="Turn income into long-term assets.",
+        subtitle="First spend 30 days seeing whether this direction produces real accumulation.",
         basis=(f"Profile: {summary['profile']}", f"Definition: {summary['definition']}", *tuple(f"Channels: {_channel_name(channel)}" for channel in channels)),
-        user="财富稳定的关键不是同时开发更多方向，而是选一条身体愿意投入、能力可以重复、市场已经给出反馈的路径，连续做够一个周期。",
-        scenes=("把一次服务变成流程，把一个案例变成公开证据，把重复问题变成产品，把信任关系变成稳定转介绍。",),
-        embodied=("你会逐渐减少临时救火型收入，增加能复用、能提价、能被转介绍的收入。",),
-        stuck=("每周都在尝试新方向，短期兴奋很多，却没有任何一项走到可以定价和复购。",),
-        practices=("选一个已有真实反馈的能力，连续四周只优化同一种交付；每周记录需求、结果、客户原话和可复用步骤。",),
-        followups=("结合我的真实工作，帮我选一条最值得做 30 天验证的财富主线。",),
+        user="The key to financial stability is not developing more directions simultaneously, but choosing a path your body is willing to invest in, that draws on repeatable abilities, and for which the market has already provided feedback, then continuing for an entire cycle.",
+        scenes=("Turn a one-time service into a process, a case study into public evidence, repeated problems into a product, and relationships of trust into steady referrals.",),
+        embodied=("You will gradually reduce income from temporary firefighting and increase income that is reusable, can command higher prices, and can be referred by others.",),
+        stuck=("You try new directions every week, with plenty of short-term excitement, yet none has reached the stage where it can be priced and purchased again.",),
+        practices=("Choose one ability that has already received real feedback. For four consecutive weeks, optimize only the same kind of delivery; each week record the need, result, the customer’s exact words, and reusable steps.",),
+        followups=("Based on my actual work, help me select the main direction for wealth that is most worth testing for 30 days.",),
     )
     return (
-        _section("wealth-route", "钱更可能从哪里来", "先看你能持续创造什么价值，再看适合什么行业。", route),
-        _section("wealth-assets", "哪些能力可以形成收入", "真正能变现的能力，需要能解决清楚的问题。", *channel_items),
-        _section("wealth-boundaries", "怎样定价，怎样不过度承诺", "很多损耗不是不会赚钱，而是答应得太多。", promise),
-        _section("wealth-plan", "怎样形成长期积累", "把一次交付留下的经验，慢慢变成案例、方法和资产。", plan),
+        _section("wealth-route", "Where money is more likely to come from", "First look at what value you can create sustainably, then at which industry suits you.", route),
+        _section("wealth-assets", "Which abilities can generate income?", "An ability that can genuinely be monetized must solve a clearly defined problem.", *channel_items),
+        _section("wealth-boundaries", "How to set prices without overpromising", "Much of the loss comes not from an inability to make money, but from promising too much.", promise),
+        _section("wealth-plan", "How to build long-term accumulation", "Gradually turn the experience left by a single delivery into case studies, methods, and assets.", plan),
     )
 
 
@@ -476,13 +476,13 @@ def _talent_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, .
     channel_items = tuple(_talent_channel_item(chart, channel) for channel in channels) if channels else (
         _item(
             key="talent.environmental-combination",
-            title="你的天赋在关系和环境里组合",
-            subtitle="流动不是缺点，而是高环境敏感度",
+            title="Your talents come together through relationships and environments.",
+            subtitle="Fluidity is not a weakness, but high sensitivity to the environment.",
             basis=("Defined channels: none",),
-            user="你没有一条永远固定接通的能力线路，因此不要用“我为什么不能一直稳定输出”否定自己。你更像组合型人才：遇到不同的人和场，能调用不同部分。",
-            scenes=("短项目、跨团队、顾问式合作或多样场域，常比长期锁死在单一角色里更容易看见你的能力。",),
-            blind=("把某个环境里被点亮的能力，当成离开那个环境后也必须一直维持。",),
-            practices=("比较三个你发挥特别好的场景，先找环境共同点，再找能力共同点。",),
+            user="You do not have a permanently connected ability pathway, so do not invalidate yourself by asking, “Why can’t I always produce consistently?” You are more of a combinational talent: different people and settings allow you to draw on different parts.",
+            scenes=("Short projects, cross-team work, consultative collaborations, or diverse environments often reveal your abilities more readily than being locked into a single role for a long time.",),
+            blind=("Treating an ability activated in a particular environment as something you must continue maintaining even after leaving that environment.",),
+            practices=("Compare three situations in which you performed particularly well. First identify what their environments have in common, then what the abilities have in common.",),
         ),
     )
     defined = _centers(chart, True)
@@ -491,59 +491,59 @@ def _talent_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, .
         center_basis = ("Defined centers: none; all nine centers are open",)
     combination = _item(
         key="talent.center-combination",
-        title="这些能力为什么能连在一起",
-        subtitle="这些稳定力量会反复支持你的能力",
+        title="Why can these abilities connect with one another?",
+        subtitle="These stable strengths repeatedly support your abilities.",
         basis=center_basis,
         user=(
-            f"Your {'、'.join(_center_name(center.code) for center in defined)}不是几个孤立标签。"
-            "中心提供资源，通道把资源接成能力线路，人生角色决定能力怎样成熟和被别人看见。"
+            f"Your {'、'.join(_center_name(center.code) for center in defined)}They are not several isolated labels."
+            "Centers provide resources, channels connect those resources into ability pathways, and the Profile determines how abilities mature and become visible to others."
             if defined
-            else "你的天赋不靠某几个中心持续供能，而靠对人与环境的高分辨率感受完成组合。人生角色决定你怎样学习和被看见，反复出现的适配条件才是你最值得发展的能力线索。"
+            else "Your talents are not assembled through a few centers supplying energy continuously, but through a high-resolution sensitivity to people and environments. Your Profile determines how you learn and become visible; the recurring conditions that fit you are the most worthwhile clues to developing your abilities."
         ),
-        scenes=tuple(f"{_center_name(center.code)}提供：{CENTER_ENERGY_GUIDES[center.code]['body']}" for center in defined)
-        or ("比较你在不同团队、关系和空间里的表现，观察哪些条件会反复让判断、表达和行动同时变清楚。",),
+        scenes=tuple(f"{_center_name(center.code)} provides:{CENTER_ENERGY_GUIDES[center.code]['body']}" for center in defined)
+        or ("Compare how you perform in different teams, relationships, and spaces. Observe which conditions repeatedly bring clarity to judgment, expression, and action at the same time.",),
         embodied=(
-            "真正成熟时，你不会只展示一个技巧，而会把判断、节奏、表达和交付连成别人可以依赖的整体能力。"
+            "When truly mature, you will not merely demonstrate one skill, but connect judgment, rhythm, expression, and delivery into an integrated ability that others can rely on."
             if defined
-            else "真正成熟时，你能快速读懂一个场域，也能在离开后分清哪些能力值得留下练习、哪些只是现场借来的状态。",
+            else "When truly mature, you can quickly read an environment and, after leaving it, distinguish which abilities are worth keeping and practicing from states merely borrowed from the situation.",
         ),
         blind=(
-            "容易把最自然的那一段当成“谁都会”，转而追逐别人看起来更厉害的能力。"
+            "It is easy to treat the part that comes most naturally as something “anyone can do,” and instead pursue abilities that look more impressive in others."
             if defined
-            else "因为自己在不同环境里表现不同，就认定没有真正天赋，转而复制一个看起来更稳定的人设。",
+            else "Because you perform differently in different environments, you conclude that you have no real talents and instead copy an identity that appears more stable.",
         ),
         stuck=(
-            "学会了很多单项技巧，却没有把它们连成一套可以重复解决问题的整体能力。"
+            "You have learned many individual skills but have not connected them into an integrated ability that can repeatedly solve problems."
             if defined
-            else "环境一换就怀疑自己，频繁更换方向，却从未整理哪些场域条件能让能力反复出现。",
+            else "You doubt yourself whenever the environment changes and frequently switch directions, but have never identified the conditions that allow your abilities to appear repeatedly.",
         ),
         causes=(
-            "盘面机制：稳定中心与通道共同构成可重复调用的供能系统；现实场景：只追逐单项技巧，会看不见强项之间已经形成的完整动作。"
+            "Chart mechanism: stable centers and channels together form an energy-supply system that can be used repeatedly; real-life scenario: pursuing only individual skills obscures the complete action already formed by the strengths working together."
             if defined
-            else "盘面机制：九个开放中心会随环境接收并放大不同信号；现实场景：如果只比较每次输出是否相同，就会错过适配条件本身才是稳定线索。",
+            else "Chart mechanism: the nine open centers receive and amplify different signals according to the environment; real-life scenario: comparing only whether every output is the same will cause you to miss that the conditions of fit themselves are the stable clue.",
         ),
-        practices=("问三位长期认识你的人：我处理哪类问题时最自然、最有效、最像我自己？只记录重复出现的答案。",),
+        practices=("Ask three people who have known you for a long time: when dealing with what kinds of problems am I most natural, most effective, and most myself? Record only the answers that recur.",),
     )
     maturation = _item(
         key="talent.maturation-plan",
-        title="把天然八十分练到一百分",
-        subtitle=f"按{summary['profile']}的方式形成代表作",
+        title="Develop your natural eighty points into a hundred.",
+        subtitle=f"According to {summary['profile']}’s way of creating a signature work",
         basis=(f"Profile: {summary['profile']}", f"Strategy：{summary['strategy']}", *tuple(f"Channels: {_channel_name(channel)}" for channel in channels)),
         user=(
-            "天赋成熟不是再学更多，而是对一个已经反复出现的强项进行刻意练习、真实交付和证据积累。"
-            f"For {summary['profile']}来说，可以沿着这条路径成熟：{_profile_maturation_path(profile_code)}"
+            "Maturing your talent is not about learning even more, but about deliberately practicing a strength that has already appeared repeatedly, delivering real results, and accumulating evidence."
+            f"For {summary['profile']}, you can mature along this path:{_profile_maturation_path(profile_code)}"
         ),
-        scenes=("一项能力至少走完“自然会做—持续练习—真实交付—得到反馈—形成方法—被稳定选择”六步。",),
-        embodied=("别人不只会说你“有感觉、有天赋”，而会清楚知道在什么问题上应该找你。",),
-        stuck=("会很多、学很多、灵感很多，却没有作品、案例和可复述的方法。",),
-        practices=("从通道能力里选一项，做四周同题训练：每周一个作品、一次真实反馈、一次方法修订。",),
-        followups=("根据我的盘和现实经历，帮我找出最可能已经有八十分基础的那项天赋。",),
+        scenes=("An ability should go through at least six stages: “doing it naturally, practicing consistently, delivering real results, receiving feedback, forming a method, and being chosen consistently.”",),
+        embodied=("Others will no longer merely say that you “have a feel for it and have talent,” but will clearly know which problems they should come to you for.",),
+        stuck=("You can do many things, learn many things, and have many inspirations, yet have no works, cases, or method that you can explain again.",),
+        practices=("Choose one ability from your channels and train on the same subject for four weeks: one piece of work, one instance of real feedback, and one revision to your method each week.",),
+        followups=("Based on my chart and actual experiences, help me identify the talent most likely to already have an eighty-point foundation.",),
     )
     return (
-        _section("talent-profile", "别人为什么会看见你", "你常常最容易忽视那些自己做起来很自然的事。", profile),
-        _section("talent-channels", "你天然会的能力", "每条通道都会带来一种可以反复使用的完整能力。", *channel_items),
-        _section("talent-system", "这些能力怎样放在一起", "真正的天赋通常不是一个点，而是一套重复出现的做事方式。", combination),
-        _section("talent-maturation", "把天赋练成代表作", "用作品和真实结果，看清哪项能力值得长期练下去。", maturation),
+        _section("talent-profile", "Why others notice you", "You are often most likely to overlook the things you do naturally.", profile),
+        _section("talent-channels", "The abilities that come naturally to you", "Each channel brings a complete ability that can be used repeatedly.", *channel_items),
+        _section("talent-system", "How these abilities fit together", "True talent is usually not a single point, but a recurring way of doing things.", combination),
+        _section("talent-maturation", "Develop your talent into a signature work.", "Use your work and real results to see clearly which ability is worth practicing over the long term.", maturation),
     )
 
 
@@ -553,72 +553,72 @@ def _relationship_report(chart: HumanDesignChart) -> tuple[InterpretationMapSect
     definition_code = chart.summary.definition.code
     connection = _item(
         key="relationship.network-fit",
-        title="你怎样进入一段真正适合的关系",
+        title="How do you enter a relationship that genuinely suits you?",
         subtitle=f"{summary['profile']} · {summary['definition']}",
         basis=(f"Profile: {summary['profile']}", f"Definition: {summary['definition']}", f"Strategy：{summary['strategy']}"),
         user=(
             f"{_relationship_profile_guide(profile_code)}"
-            f"{DEFINITION_GUIDES.get(definition_code, '')} 对你来说，强烈吸引不等于适合；"
-            f"关系仍要经过「{summary['strategy']}」和 {summary['authority_professional']} 的确认。"
+            f"{DEFINITION_GUIDES.get(definition_code, '')} For you, strong attraction does not equal suitability;"
+            f"Relationships must still be confirmed through “{summary['strategy']}” and  {summary['authority_professional']} ’s confirmation."
         ),
-        scenes=("重要关系先看对方是否尊重你的节奏、边界和独处需求，再看一时感觉有多强。",),
-        embodied=("适合的关系会让你更容易说真话、做真实选择，并且不需要靠过度付出来换稳定。",),
-        blind=("把“他让我感觉被接通、被补全”误认为“我必须留在这段关系”。",),
-        stuck=("为了维持连接，长期调成对方需要的样子，最后突然想逃开。",),
-        practices=("回看一段最舒服的关系：对方做了什么，让你不需要证明、赶快回答或压住自己？",),
+        scenes=("For important relationships, first see whether the other person respects your rhythm, boundaries, and need for solitude, then consider how intense the immediate feeling is.",),
+        embodied=("A suitable relationship makes it easier for you to speak the truth and make authentic choices, without needing to give excessively in exchange for stability.",),
+        blind=("Mistaking “they make me feel connected and completed” for “I must stay in this relationship.”",),
+        stuck=("To maintain the connection, you keep adjusting yourself into the person the other needs, until you suddenly want to escape.",),
+        practices=("Look back on a relationship in which you felt most comfortable: what did the other person do that meant you did not need to prove yourself, answer quickly, or suppress yourself?",),
     )
     emotional = _relationship_emotion_item(chart)
     open_centers = _centers(chart, False)
     if open_centers:
         attraction = _item(
             key="relationship.attraction-traps",
-            title="你最容易把什么误认为爱",
-            subtitle="开放中心会放大吸引，也会放大代价",
+            title="What are you most likely to mistake for love?",
+            subtitle="Open centers amplify attraction and also amplify its costs.",
             basis=tuple(f"{_center_name(center.code)}: Open" for center in open_centers),
             user=(
-                f"你开放的{'、'.join(_center_name(center.code) for center in open_centers)}会让某些人显得格外有吸引力。"
-                "这种吸引是真实体验，但不能代替你的决定方式。先分辨你是真的想靠近，还是只是不想失去对方带来的完整感、确定感或轻松感。"
+                f"Your open {'、'.join(_center_name(center.code) for center in open_centers)} can make certain people seem especially attractive."
+                "This attraction is a real experience, but cannot replace your way of making decisions. First distinguish whether you genuinely want to get closer, or simply do not want to lose the sense of completeness, certainty, or ease that the other person brings."
             ),
             scenes=tuple(_relationship_open_center_line(center.code) for center in open_centers),
-            blind=("最容易被吸引的地方，往往也是最容易失去边界的地方。",),
-            stuck=("一开始觉得对方补足了自己，后来却发现自己越来越依赖对方的情绪、方向、肯定或节奏。",),
-            causes=("盘面机制：开放中心会放大对方的稳定信号；现实场景：在关系热度最高时，你容易把放大后的感觉当成永久答案。",),
-            practices=("关系中的重大承诺不要只在见面现场决定；离开对方的能量场后，再看答案是否还在。",),
+            blind=("The places where you are most easily attracted are often also where you are most likely to lose your boundaries.",),
+            stuck=("At first you feel the other person completes you, then later discover that you are increasingly dependent on their emotions, direction, affirmation, or rhythm.",),
+            causes=("Chart mechanism: open centers amplify the other person’s stable signals; real-life scenario: at the height of a relationship’s intensity, you may mistake the amplified feeling for a permanent answer.",),
+            practices=("Do not make major relationship commitments only while you are together; after leaving the other person’s energy field, see whether the answer is still there.",),
         )
     else:
         attraction = _item(
             key="relationship.attraction-traps",
-            title="你不缺完整感，更要看彼此能不能并肩",
-            subtitle="九个中心都有定义时，吸引不一定来自互补",
-            basis=("九个中心均已定义", f"Authority：{summary['authority_professional']}"),
+            title="You do not lack a sense of completeness; look instead at whether you can stand side by side.",
+            subtitle="When all nine centers are defined, attraction does not necessarily come from complementarity.",
+            basis=("All nine centers are defined", f"Authority：{summary['authority_professional']}"),
             user=(
-                "你的九个中心都有定义，关系并不主要靠对方补足某块能量。更需要观察的是：两个都很有自己节奏的人，"
-                "能否协商空间、责任和决定方式，而不是谁用更强的稳定性压过谁。"
+                "All nine of your centers are defined, so relationships do not mainly depend on the other person completing some part of your energy. What you need to observe more is whether two people who each have a strong rhythm of their own "
+                "can negotiate space, responsibilities, and ways of making decisions, rather than one overpowering the other with greater stability."
             ),
-            scenes=("两个人都很确定时，关系的考验不是有没有感觉，而是分歧出现后能否保留彼此的节奏和主权。",),
-            embodied=("成熟的关系不会要求一方变弱；你们可以各自完整，也能在共同决定上留出真正协商。",),
-            blind=("因为自己很确定，就把对方的不同节奏理解成拖延、软弱或不够投入。",),
-            stuck=("关系变成两套稳定系统互相顶住，谁都能讲清理由，却越来越听不见对方。",),
-            causes=("盘面机制：九个中心都有稳定运作方式；现实场景：冲突中双方都坚持自己的节奏时，能力容易变成控制而不是合作。",),
-            practices=("下一次分歧先分别说清自己的需要和不能承受的代价，再讨论共同方案，不用理由数量决定谁正确。",),
+            scenes=("When both people are very certain, the test of the relationship is not whether there are feelings, but whether each person’s rhythm and sovereignty can be preserved after disagreement arises.",),
+            embodied=("A mature relationship does not require one person to become weaker; you can each be whole and still leave room for genuine negotiation on shared decisions.",),
+            blind=("Because you are very certain yourself, you interpret the other person’s different rhythm as procrastination, weakness, or insufficient commitment.",),
+            stuck=("The relationship becomes two stable systems pushing against one another; both can explain their reasons clearly, yet increasingly cannot hear each other.",),
+            causes=("Chart mechanism: all nine centers have stable ways of functioning; real-life scenario: when both sides insist on their own rhythm during conflict, capability can easily become control rather than cooperation.",),
+            practices=("At the next disagreement, first have each person clarify their needs and the costs they cannot bear, then discuss a shared solution. Do not decide who is right by the number of reasons given.",),
         )
     fit = _item(
         key="relationship.fit-conditions",
-        title="什么样的关系更适合你",
-        subtitle="不是找一个标签，而是确认四个相处条件",
+        title="What kind of relationship suits you better?",
+        subtitle="Do not look for a label; confirm four conditions for getting along.",
         basis=_core_basis(chart),
-        user="适合你的关系至少要满足四件事：尊重你的决定节奏、允许你保持真实角色、能谈清承诺边界、冲突后仍能回到事实和身体感受。",
-        scenes=("对方可以表达失望，但不逼你当场答应；可以亲近，也允许你独处；可以需要你，但不把你的天赋当成无限义务。",),
-        embodied=("你会感觉自己在关系里更完整地活着，而不是更熟练地扮演一个好伴侣、好朋友或好合作者。",),
-        stuck=("关系表面稳定，身体却长期紧、累、想躲，真实需要只能靠冷淡或爆发才能出现。",),
-        practices=("和重要的人谈清三句话：我做决定需要什么节奏；我不能长期承担什么；出现冲突时我们怎样暂停和回来。",),
-        followups=("根据我的盘，帮我分析一段具体关系里我正在替对方承担什么。",),
+        user="A relationship that suits you must meet at least four conditions: respect your decision-making rhythm, allow you to retain your authentic role, clearly discuss the boundaries of commitment, and return to facts and bodily feelings after conflict.",
+        scenes=("The other person can express disappointment without forcing you to agree on the spot; can be close while allowing you solitude; can need you without treating your talents as an unlimited obligation.",),
+        embodied=("You will feel that you are living more fully as yourself in the relationship, rather than becoming more skilled at playing a good partner, friend, or collaborator.",),
+        stuck=("The relationship appears stable, but your body remains tense and tired and wants to hide; your real needs can only emerge through coldness or an outburst.",),
+        practices=("Clarify three statements with important people: what rhythm I need for decisions; what I cannot bear over the long term; and how we pause and return when conflict arises.",),
+        followups=("Based on my chart, help me analyze what I am taking on for the other person in a specific relationship.",),
     )
     return (
-        _section("relationship-entry", "你怎样和人靠近", "靠近一个人时，也要看自己有没有越来越像自己。", connection),
-        _section("relationship-emotion", "冲突里最容易发生什么", "先分清自己的感受，再处理现场被放大的情绪。", emotional),
-        _section("relationship-attraction", "哪些吸引会让你失去自己", "感觉很强烈，不一定代表这段关系适合长期走下去。", attraction),
-        _section("relationship-fit", "什么关系更适合你", "不猜理想类型，只看真实相处里有没有尊重、边界和空间。", fit),
+        _section("relationship-entry", "How you get close to people", "As you get closer to someone, also notice whether you are becoming more like yourself.", connection),
+        _section("relationship-emotion", "What is most likely to happen in conflict?", "First distinguish your own feelings, then deal with the emotions amplified in the situation.", emotional),
+        _section("relationship-attraction", "Which attractions make you lose yourself?", "Intense feelings do not necessarily mean that this relationship is suitable for the long term.", attraction),
+        _section("relationship-fit", "What relationships suit you better?", "Do not guess an ideal type; look only at whether there is respect, boundaries, and space in your actual interactions.", fit),
     )
 
 
@@ -630,81 +630,81 @@ def _mission_report(chart: HumanDesignChart) -> tuple[InterpretationMapSection, 
     design_earth = _activation(chart, "design", "earth")
     cross_basis = [f"Name of mission: {summary['cross']}"]
     for label, activation in (
-        ("人格太阳", personality_sun),
-        ("人格地球", personality_earth),
-        ("设计太阳", design_sun),
-        ("设计地球", design_earth),
+        ("Personality Sun", personality_sun),
+        ("Personality Earth", personality_earth),
+        ("Design Sun", design_sun),
+        ("Design Earth", design_earth),
     ):
         if activation:
             cross_basis.append(f"{label}：{activation.gate}.{activation.line}「{display_gate_theme(activation.gate, activation.gate_theme)}」")
     theme = _item(
         key="mission.cross-theme",
-        title=f"你的使命主题：{summary['cross']}",
-        subtitle="使命不是职业名称，而是反复出现的人生主轴",
+        title=f"Your mission theme: {summary['cross']}",
+        subtitle="A mission is not an occupational title, but a recurring central theme in your life.",
         basis=tuple(cross_basis),
         user=(
-            f"你的轮回交叉名称是「{summary['cross']}」。这四个太阳与地球位置共同构成你反复会遇见的主题。"
-            "它不会直接告诉你该做哪份工作，而会告诉你：无论在哪个行业，什么问题总会把你叫到场。"
+            f"Your Incarnation Cross is called “{summary['cross']}”. These four Sun and Earth positions together constitute the theme you will repeatedly encounter."
+            "It will not directly tell you which job to do, but will tell you what kinds of problems will always call you into the situation, regardless of industry."
         ),
         scenes=tuple(_activation_sentence(label, activation) for label, activation in (
-            ("你主动认得的主轴", personality_sun),
-            ("让主轴站稳的现实课题", personality_earth),
-            ("别人先从你身上感到的力量", design_sun),
-            ("身体必须学会的落地方式", design_earth),
+            ("The central theme you consciously recognize", personality_sun),
+            ("The practical issues that give the central theme a firm footing", personality_earth),
+            ("The strength others first sense in you", design_sun),
+            ("The way your body must learn to put things into practice", design_earth),
         ) if activation),
-        embodied=("使命活出来时，同一种价值会在不同项目、关系和人生阶段反复出现，形式会变，主轴不会轻易消失。",),
-        blind=("把使命误认成一个头衔，会逼自己守住形式，却错过真正反复出现的问题。",),
-        practices=("列出过去三年最有生命力的五件事，只写它们服务了谁、解决了什么，不写职位名称，再找共同主题。",),
+        embodied=("When your mission is lived out, the same kind of value repeatedly appears in different projects, relationships, and life stages. Its form changes, but the central theme does not easily disappear.",),
+        blind=("Mistaking your mission for a title forces you to hold on to the form while missing the problems that actually recur.",),
+        practices=("List the five most vital things you have done over the past three years. Write only whom they served and what they solved, without job titles, then find the common theme.",),
     )
     role = _item(
         key="mission.role-path",
-        title="你用什么方式承担这条使命",
+        title="How do you undertake this mission?",
         subtitle=f"{summary['type']} · {summary['profile']}",
         basis=_core_basis(chart),
         user=(
-            f"你会用自己的方式走这条路：先按「{summary['strategy']}」进入合适的事情，"
-            f"再用 {summary['authority_professional']} 决定是否投入，并按{summary['profile']}的节奏让贡献慢慢成熟。"
+            f"You will walk this path in your own way: first enter suitable undertakings according to “{summary['strategy']}”, "
+            f"then use  {summary['authority_professional']}  to decide whether to invest, and follow {summary['profile']}’s rhythm to let your contribution mature gradually."
         ),
-        scenes=(PROFILE_GUIDES.get(chart.summary.profile.code, "你的人生角色决定经验怎样沉淀成影响力。"),),
-        embodied=("你不再追问“我最终应该成为什么”，而是越来越清楚“什么事情值得我用这种方式持续承担”。",),
-        stuck=(f"一旦跳过身体和角色路径，使命感会变成焦虑，日常则反复出现「{summary['not_self']}」。",),
-        causes=("盘面机制：轮回交叉只能通过类型、决定方式和人生角色被活出来；现实场景：先定宏大身份再逼身体配合，会让意义感和生命力分离。",),
-        practices=("回看最近一个重要选择：它是否按你的行动方式进入、经过你的决定方式确认，并允许你用自己的人生角色逐步成熟？",),
+        scenes=(PROFILE_GUIDES.get(chart.summary.profile.code, "Your Profile determines how experience settles into influence."),),
+        embodied=("You no longer ask, “What should I ultimately become?” Instead, you become increasingly clear about what is worth continuing to undertake in this way.",),
+        stuck=(f"Once you bypass your body and your role’s path, your sense of mission turns into anxiety, and everyday life repeatedly brings “{summary['not_self']}」。",),
+        causes=("Chart mechanism: the Incarnation Cross can only be lived through Type, the way you make decisions, and Profile; real-life scenario: defining a grand identity first and forcing the body to comply separates a sense of meaning from vitality.",),
+        practices=("Look back at a recent important choice: did it begin according to your way of acting, receive confirmation through your way of deciding, and allow you to mature gradually through your own Profile?",),
     )
     channels = tuple(chart.channels)
     channel_items = (_mission_channels_item(chart, channels),) if channels else (
         _item(
             key="mission.environmental-path",
-            title="使命通过正确环境和关系显现",
-            subtitle="能力流动时，场域选择就是主线选择",
+            title="Your mission manifests through the right environments and relationships.",
+            subtitle="When abilities are fluid, selecting your environment means selecting your main direction.",
             basis=("Defined channels: none",),
-            user="你的使命不会靠固定输出同一种能力落地，而会在不同的人和环境里显出不同侧面。真正稳定的不是人设，而是你对场域的辨认：哪些地方让你清楚、能看见整体，也让别人因为你的存在更看清自己。先选对场域，再谈长期角色。",
-            scenes=("同样一项工作，在让你清明的团队里，你能迅速看见整体状态；在持续混乱的环境里，你只会放大压力并开始怀疑自己。",),
-            embodied=("使命活出来时，你不需要维持固定人格，而能稳定选择让自己清明、也让他人获得真实反馈的环境。",),
-            blind=("把适应力当成必须适合所有地方，或者把某个环境里借来的能力认成永远不变的身份。",),
-            stuck=("不断更换身份和方向，希望找到一个永远确定的自己，却没有认真筛选长期相处的人与环境。",),
-            causes=("盘面机制：没有固定通道时，能力会由关系与环境接通；现实场景：如果先承诺角色再检查场域，长期放大的可能是压力而不是使命。",),
-            practices=("比较过去三个让你明显有生命力的环境，找出它们允许你成为什么样的人。",),
+            user="Your mission will not take shape through a fixed output of the same ability, but will show different aspects among different people and environments. What is truly stable is not a persona, but your recognition of environments: which places allow you to be clear, see the whole picture, and help others see themselves more clearly because of your presence. First choose the right environment, then discuss a long-term role.",
+            scenes=("In the very same job, a team that brings you clarity allows you to quickly see the overall state; in a persistently chaotic environment, you will only amplify pressure and begin doubting yourself.",),
+            embodied=("When living out your mission, you do not need to maintain a fixed personality, but can consistently choose environments that bring you clarity and also give others authentic feedback.",),
+            blind=("Treating adaptability as an obligation to fit everywhere, or mistaking an ability borrowed from a particular environment for an unchanging identity.",),
+            stuck=("Constantly changing identities and directions in the hope of finding a permanently certain self, without carefully selecting the people and environments you spend time with over the long term.",),
+            causes=("Chart mechanism: when there are no fixed channels, abilities are connected through relationships and environments; real-life scenario: committing to a role before checking the environment may amplify pressure rather than mission over the long term.",),
+            practices=("Compare three past environments in which you felt noticeably alive and identify what kinds of people they allowed you to become.",),
         ),
     )
     experiment = _item(
         key="mission.generator-cross" if "generator" in chart.summary.type.code else "mission.ninety-day-experiment",
-        title="怎样验证自己正在活出使命",
-        subtitle="不用给一生定案，先看 90 天证据",
-        basis=(f"签名：{summary['signature']}", f"非自己主题：{summary['not_self']}", f"Strategy：{summary['strategy']}"),
-        user="判断一条路是不是使命主线，不看它听起来多伟大，而看连续投入后是否同时出现三类证据：身体更有生命力、能力在积累、真实的人因为你的贡献发生变化。",
-        scenes=("每两周记录一次：我解决了什么真实问题；哪项能力变强；身体更接近满足、成功、平和或惊喜，还是更接近挫败、苦涩、愤怒或失望。",),
-        embodied=("方向会越来越具体，行动会越来越朴素；你不需要天天感到神圣，却会知道自己为什么继续。",),
-        blind=("短期兴奋、外界掌声和宏大叙事都可能伪装成使命感。",),
-        stuck=("频繁换方向、收集越来越多体系，却很少把一条真实主线做完一个周期。",),
-        practices=("选一个已经有现实回应的主题做 90 天；每周固定一次交付，每两周按生命力、能力积累、真实影响各打 1-5 分。",),
+        title="How to verify that you are living your mission",
+        subtitle="There is no need to settle your whole life; first look at 90 days of evidence.",
+        basis=(f"Signature: {summary['signature']}", f"Not-Self theme: {summary['not_self']}", f"Strategy：{summary['strategy']}"),
+        user="To judge whether a path is the main direction of your mission, do not look at how grand it sounds, but at whether three kinds of evidence appear together after sustained investment: your body has more vitality, your abilities accumulate, and real people change because of your contribution.",
+        scenes=("Record once every two weeks: what real problem did I solve; which ability grew stronger; and did my body move closer to satisfaction, success, peace, or surprise, or closer to frustration, bitterness, anger, or disappointment?",),
+        embodied=("Your direction becomes increasingly concrete and your actions increasingly plain; you do not need to feel sacred every day, but you will know why you continue.",),
+        blind=("Short-term excitement, external applause, and grand narratives can all masquerade as a sense of mission.",),
+        stuck=("Frequently switching directions and collecting more and more systems, yet rarely completing a full cycle along one real main direction.",),
+        practices=("Choose a theme that has already received a real-world response and work on it for 90 days; deliver something once a week at a fixed time, and every two weeks rate vitality, accumulation of ability, and real impact from 1 to 5.",),
         followups=("Based on my experience over the past three years, help me find repeated evidence of my mission’s main line.",),
     )
     return (
-        _section("mission-theme", "你反复遇到的人生主题", "轮回交叉的名字只是入口，真正的主题会在经历里反复出现。", theme),
-        _section("mission-role", "你会怎样走这条路", "你做决定、与人连接和使用能力的方式，决定了这条路怎样展开。", role),
-        _section("mission-capabilities", "哪些能力帮你落地", "使命不是想出来的，它会通过你反复使用的能力留下结果。", *channel_items),
-        _section("mission-proof", "用 90 天验证方向", "不急着给一生定案，先看这条路会不会让你更有力、更成熟。", experiment),
+        _section("mission-theme", "The life themes you encounter repeatedly", "The name of the Incarnation Cross is only an entry point; its real theme repeatedly appears in experience.", theme),
+        _section("mission-role", "How you will walk this path", "How you make decisions, connect with people, and use your abilities determines how this path unfolds.", role),
+        _section("mission-capabilities", "Which abilities help you put things into practice?", "A mission is not something you think up; it leaves results through the abilities you use repeatedly.", *channel_items),
+        _section("mission-proof", "Verify your direction over 90 days.", "Do not rush to settle your whole life; first see whether this path makes you stronger and more mature.", experiment),
     )
 
 
@@ -712,45 +712,45 @@ def _profile_item(chart: HumanDesignChart) -> InterpretationMapItem:
     summary = _summary(chart)
     code = chart.summary.profile.code
     lines = [int(value) for value in code.split("-") if value.isdigit()]
-    line_text = tuple(f"{line}爻：{LINE_TALENTS.get(line, '通过自己的角色路径让能力成熟')}。" for line in lines)
+    line_text = tuple(f"{line}Line: {LINE_TALENTS.get(line, 'Let your abilities mature through your own role’s path.')}。" for line in lines)
     channel_names = tuple(_channel_name(channel) for channel in chart.channels[:2])
     if channel_names:
         full_chart_context = (
-            f"在你身上，这条角色路径会先通过{'、'.join(channel_names)}这些稳定能力被看见；"
-            f"是否把它用于眼前的人和事，仍由 {summary['authority_professional']} 确认。"
+            f"In you, this role’s path first becomes visible through {'、'.join(channel_names)} these stable abilities;"
+            f" whether to use them for the people and matters before you is still confirmed by  {summary['authority_professional']} ."
         )
     else:
         full_chart_context = (
-            "在你身上，能力更依赖合适的人和环境来组合；人生角色决定你怎样学习和被看见，"
-            f"具体投入仍由 {summary['authority_professional']} 确认。"
+            "In you, abilities depend more on coming together through suitable people and environments; your Profile determines how you learn and become visible,"
+            f" and specific commitments still depend on  {summary['authority_professional']} ."
         )
     if code == "2-4":
         user = (
-            "2/4 的天赋常有一个反常点：你本来已经能做到八十分，因为做起来太容易，反而最容易忽视。"
-            "身边人越说你在某件事上有天赋，你越可能觉得“这有什么”，然后去学习别人擅长的东西。"
-            "真正的成长不是再找一个新天赋，而是把这个天然八十分的能力放回独处中精进，再通过信任关系、作品和小范围验证推到一百分。"
+            "There is often a paradox in the talents of the 2/4 Profile: you can already do something at eighty points, but because it comes so easily, you are especially likely to overlook it."
+            "The more those around you say you are talented at something, the more likely you are to think “What’s so special about that?” and then go learn what others are good at."
+            "Real growth is not about finding another new talent, but returning this natural eighty-point ability to solitude for refinement, then bringing it to a hundred through relationships of trust, works, and small-scale verification."
             f"{full_chart_context}"
         )
-        embodied = ("你允许天赋先在独处中熟成，不急着把半熟能力推到所有人面前；被正确的人看见后，再用作品和案例形成口碑。",)
-        blind = ("把别人反复认可的能力当成“太普通”，把主要时间用来追赶别人已经擅长的事。",)
-        stuck = ("学了很多、认识很多人，却没有一项能力被持续打磨到能代表你。",)
-        causes = ("盘面机制：2爻会低估天然能力，4爻通过信任网络获得机会；现实场景：陌生市场的噪音很大时，你容易离开自己的强项去模仿热门能力。",)
+        embodied = ("You allow your talent to mature in solitude first, without rushing to present half-developed abilities to everyone; after the right people notice it, you build a reputation through your work and case studies.",)
+        blind = ("Treating abilities that others repeatedly recognize as “too ordinary,” and spending most of your time catching up in things others are already good at.",)
+        stuck = ("You have learned many things and know many people, yet no ability has been polished consistently enough to represent you.",)
+        causes = ("Chart mechanism: Line 2 underestimates natural abilities, while Line 4 obtains opportunities through a network of trust; real-life scenario: when an unfamiliar market is very noisy, you are likely to leave your strengths to imitate popular abilities.",)
         key = "talent.profile-24"
     else:
-        guide = PROFILE_GUIDES.get(code, f"{summary['profile']}说明天赋怎样成熟、怎样被看见，也说明你需要怎样的学习和关系节奏。")
+        guide = PROFILE_GUIDES.get(code, f"{summary['profile']} explains how talent matures and becomes visible, as well as what rhythm of learning and relationships you need.")
         user = (
-            f"{guide} 具体到天赋发展，你需要走完两步：{_profile_maturation_path(code)}"
+            f"{guide} Specifically for developing your talents, you need to complete two steps:{_profile_maturation_path(code)}"
             f"{full_chart_context}"
         )
-        embodied = ("你按自己的角色节奏积累能力，不再用别人的成长路径催促自己。",)
-        blind = ("只看到人生角色的优点，却没有接受它必须经历的学习方式。",)
-        stuck = ("模仿别人的曝光、学习或获客方式，越努力越觉得自己不自然。",)
-        causes = ("盘面机制：两条爻线共同决定天赋成熟和社会互动方式；现实场景：用热门成功模板替代自己的角色节奏，会让能力和被看见的方式错位。",)
+        embodied = ("You accumulate abilities at the rhythm of your own role, no longer rushing yourself along other people’s growth paths.",)
+        blind = ("Seeing only the advantages of the Profile without accepting the way of learning it must go through.",)
+        stuck = ("Imitating others’ methods of gaining exposure, learning, or acquiring clients, and feeling increasingly unnatural the harder you try.",)
+        causes = ("Chart mechanism: the two Lines jointly determine how talent matures and how social interaction occurs; real-life scenario: replacing your role’s rhythm with a popular success template misaligns your abilities with how they become visible.",)
         key = f"talent.profile-{code.replace('-', '')}"
     return _item(
         key=key,
-        title=f"{summary['profile']}：你的天赋怎样成熟",
-        subtitle="不是性格标签，是能力从潜力到被看见的路径",
+        title=f"{summary['profile']}: How your talent matures",
+        subtitle="Not a personality label, but the path by which an ability moves from potential to being seen.",
         basis=(f"Profile: {summary['profile']}", *line_text),
         user=user,
         scenes=line_text,
@@ -758,42 +758,42 @@ def _profile_item(chart: HumanDesignChart) -> InterpretationMapItem:
         blind=blind,
         stuck=stuck,
         causes=causes,
-        practices=("列出三件别人反复找你做、你却觉得不难的事；只选重复出现两次以上的能力。",),
-        followups=(f"Taking my other characteristics into account, {summary['profile']}最可能让我忽视哪一种天赋？",),
+        practices=("List three things others repeatedly ask you to do that you find easy; choose only abilities that appear at least twice.",),
+        followups=(f"Taking my other characteristics into account, {summary['profile']}Which talent am I most likely to overlook?",),
     )
 
 
 def _profile_maturation_path(code: str) -> str:
     lines = [int(value) for value in code.split("-") if value.isdigit()]
     if len(lines) != 2:
-        return "按自己的角色节奏，在真实交付和关系反馈里把能力练稳。"
-    first = LINE_TALENTS.get(lines[0], "先按自己的方式建立能力")
-    second = LINE_TALENTS.get(lines[1], "再让真实关系和实践检验它")
-    return f"{first}；接着{second}。"
+        return "Follow the rhythm of your own role and stabilize your abilities through real delivery and feedback from relationships."
+    first = LINE_TALENTS.get(lines[0], "First establish abilities in your own way.")
+    second = LINE_TALENTS.get(lines[1], "Then let real relationships and practice test them.")
+    return f"{first}; then {second}。"
 
 
 def _talent_channel_item(chart: HumanDesignChart, channel) -> InterpretationMapItem:
     summary = _summary(chart)
     name = _channel_name(channel)
-    expression = CHANNEL_LINES.get(channel.code, "这条线路会把两种资源合成一种可重复使用的能力")
-    misuse = CHANNEL_MISUSES.get(channel.code, "在对象或时机不对时强行使用，会让天然能力变成证明和消耗。")
+    expression = CHANNEL_LINES.get(channel.code, "This pathway combines two resources into an ability that can be used repeatedly.")
+    misuse = CHANNEL_MISUSES.get(channel.code, "Forcing yourself to use it when the person or timing is wrong turns a natural ability into proving yourself and depletion.")
     return _item(
         key=f"talent.channel-{channel.code}",
-        title=f"{name}：你可以反复调用的天赋",
-        subtitle=f" and {summary['profile']}、{summary['authority_professional']}放在一起理解",
+        title=f"{name}: The talent you can draw on repeatedly",
+        subtitle=f" and {summary['profile']}、{summary['authority_professional']}Understand them together.",
         basis=(f"Defined channels: {name}", f"Profile: {summary['profile']}", f"Authority：{summary['authority_professional']}"),
         user=(
-            f"{name}给你的稳定能力是：{expression}。"
-            f"For {summary['profile']}来说，{name}不是一个等着你证明的标签，而是一项要经过真实关系、作品和反馈才会被认出的本领。"
-            f"对于{name}，{summary['authority_professional']}只回答眼前这件事是否值得投入；它是否成熟，则要看你能否用这项能力反复解决同一类问题，同时没有把自己耗空。"
+            f"{name} gives you the stable ability of:{expression}。"
+            f"For {summary['profile']}, {name} is not a label waiting for you to prove it, but a skill that will be recognized only through real relationships, work, and feedback."
+            f"For {name}，{summary['authority_professional']} only answers whether the matter before you is worth investing in; whether it is mature depends on whether you can repeatedly solve the same kind of problem with this ability without exhausting yourself."
         ),
-        scenes=(f"现实里留意：{expression}。再看这种动作最后帮助谁改变了什么。",),
-        embodied=("活出来时，别人会因为一类明确的问题持续找到你；你也知道何时使用、何时停手。",),
+        scenes=(f"In real life, pay attention to:{expression}. Then look at whom this action ultimately helped and what it changed.",),
+        embodied=("When lived out, others continually come to you with a specific kind of problem; you also know when to use the ability and when to stop.",),
         blind=(misuse,),
-        stuck=(f"{name}被卡住时，不是能力消失，而是它只剩下天然反应，没有形成可重复、可说明的结果。",),
-        causes=(f"Chart mechanics: {name}会稳定存在；现实场景：如果跳过{summary['strategy']} and  {summary['authority_professional']}，强项容易被用在错误对象上。",),
-        practices=(CHANNEL_PRACTICES.get(channel.code, "回看三次这项能力自然出现的场景，写下触发条件、关键动作和结果，找出可重复部分。"),),
-        followups=(f"Taking my other characteristics into account, {name}最可能怎样被练成一项代表能力？",),
+        stuck=(f"{name}When blocked, the ability has not disappeared; it remains only a natural reaction, without forming a repeatable, explainable result.",),
+        causes=(f"Chart mechanics: {name} remains stable; real-life scenario: if you bypass {summary['strategy']} and  {summary['authority_professional']}, strengths can easily be used on the wrong person or matter.",),
+        practices=(CHANNEL_PRACTICES.get(channel.code, "Look back at three situations in which this ability emerged naturally. Write down the triggering conditions, key actions, and results, and identify what can be repeated."),),
+        followups=(f"Taking my other characteristics into account, {name}How is it most likely to be developed into a signature ability?",),
     )
 
 
@@ -863,7 +863,7 @@ def _wealth_boundary_item(chart: HumanDesignChart) -> InterpretationMapItem:
         practices.append("每个新承诺都先检查资源容量，不用“我能做”替代“这值得我做”。")
     basis = tuple(f"Open centers: {_center_name(center.code)}" for center in open_centers)
     if not basis:
-        basis = ("九个中心均已定义", f"Authority：{summary['authority_professional']}")
+        basis = ("All nine centers are defined", f"Authority：{summary['authority_professional']}")
     cause = (
         "盘面机制：开放中心会放大证明、赶快和避免冲突的压力；现实场景：报价或合作谈判里，你可能先照顾对方感受，最后才计算自己的成本。"
         if open_centers

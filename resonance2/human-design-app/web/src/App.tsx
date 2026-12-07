@@ -70,9 +70,9 @@ function appReducer(state: AppState, action: AppAction): AppState {
 }
 
 const transitionLines = [
-  "正在计算出生时刻……",
-  "正在生成人类图……",
-  "正在准备个人报告……"
+  "Calculating the moment of birth…",
+  "Generating your Human Design chart…",
+  "Preparing your personal report…"
 ];
 
 export default function App() {
@@ -134,7 +134,7 @@ export default function App() {
     } catch (err) {
       dispatch({
         type: "GENERATE_FAIL",
-        message: err instanceof Error ? err.message : "生成没有成功，请检查出生信息后再试一次。"
+        message: err instanceof Error ? err.message : "Generation failed. Please check your birth information and try again."
       });
     }
   }
@@ -170,7 +170,7 @@ export default function App() {
     <div className="intake-stage">
       {availableVersion && (
         <button type="button" className="update-notice" onClick={() => window.location.reload()}>
-          新版本 {availableVersion} 已上线，点击刷新
+          新版本 {availableVersion} Now online; click to refresh
         </button>
       )}
       <section className="intake-card">
@@ -178,7 +178,7 @@ export default function App() {
           <h1 className="intake-title">Human Design</h1>
           <span className="version-badge">{PUBLIC_VERSION}</span>
         </div>
-        <p className="intake-sub">输入出生信息，生成 BodyGraph，并查看身体、天赋、财富、关系和人生方向。</p>
+        <p className="intake-sub">Enter your birth information to generate a BodyGraph and explore your body, talents, wealth, relationships, and life direction.</p>
         <form onSubmit={handleCreateChart} className="birth-form">
           <label htmlFor="user-name">
             昵称
@@ -202,9 +202,9 @@ export default function App() {
                 setForm((current) => ({ ...current, gender }));
               }}
             >
-              <option value="">请选择</option>
-              <option value="female">女</option>
-              <option value="male">男</option>
+              <option value="">Please select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
             </select>
           </label>
           <div className="form-grid">
@@ -244,7 +244,7 @@ export default function App() {
                 value={birthRegion}
                 onChange={(event) => handleBirthRegionChange(event.target.value)}
               >
-                <option value="">请选择省份</option>
+                <option value="">Select a province</option>
                 {provinceGroups.map((group) => (
                   <optgroup key={group.group} label={group.group}>
                     {group.provinces.map((item) => (
@@ -265,7 +265,7 @@ export default function App() {
                 value={birthCity}
                 onChange={(event) => handleBirthCityChange(event.target.value)}
               >
-                <option value="">{birthRegion ? "请选择城市" : "先选省份"}</option>
+                <option value="">{birthRegion ? "Select a city" : "Select a province first"}</option>
                 {cityOptionsForProvince(birthRegion).map((city) => (
                   <option key={`${birthRegion}-${city}`} value={city}>
                     {city}
@@ -275,11 +275,11 @@ export default function App() {
             </label>
           </div>
           <button className="primary-button" disabled={state.generating} type="submit">
-            {state.generating ? "正在生成……" : "生成我的人类图"}
+            {state.generating ? "Generating…" : "Generate my Human Design chart"}
           </button>
         </form>
         {state.error && <p className="error-text">{state.error}</p>}
-        <p className="intake-footnote">需要出生日期、出生时间和出生地，才能生成一份属于你的正式解读。</p>
+        <p className="intake-footnote">Your birth date, birth time, and birthplace are required to generate a formal reading specifically for you.</p>
       </section>
 
       {state.generating && <TransitionOverlay />}
