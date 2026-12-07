@@ -19,6 +19,7 @@ COPY --chown=10001:10001 grove/ grove/
 COPY --chown=10001:10001 start-automind.sh ./
 USER automind
 RUN npm --prefix donors/codex2/computer ci --no-audit --no-fund
+RUN npm --prefix bridge ci --no-audit --no-fund && npm --prefix bridge run build && test -f bridge/dist/index.html && grep -q '/computer/assets/' bridge/dist/index.html && rm -rf bridge/node_modules
 VOLUME ["/data"]
 EXPOSE 6969
 HEALTHCHECK --interval=15s --timeout=10s --start-period=120s CMD curl -fsS http://127.0.0.1:6969/ >/dev/null
