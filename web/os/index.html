@@ -118,7 +118,7 @@ const G={
 const R={
  pop:{src:'/web/index.html',hide:'header,nav{display:none!important}main{max-width:none!important;padding:12px 14px 40px!important}',go:(w,v)=>w.document.querySelector(`[data-tab="${v}"]`)?.click()},
  resonance:{src:'/rooms/resonance/',hide:'.site-header,.mobile-nav,.desktop-nav{display:none!important}body{padding-bottom:0!important}',go:(w,v)=>w.document.querySelector(`[data-view-target="${v}"]`)?.click()},
- computer:{src:'/rooms/computer/'}, synthia:{src:'/rooms/synthia/'}, autoassembler:{src:'/rooms/autoassembler/'}, signup:{src:'/web/signup.html'},
+ computer:{src:'/rooms/computer/'}, synthia:{src:'/rooms/synthia/'}, autoassembler:{src:'/rooms/autoassembler/'}, signup:{src:'/web/signup.html'}, checkin:{src:'/web/drive-cultivation.html'},
  swarm:{src:'/vendor/synthia-swarm/living.html'}, r65:{src:'/rooms/r65/'},
 };
 const A=[
@@ -135,6 +135,7 @@ const A=[
  {id:'signup',n:'Sign up',g:'you',i:'star',room:'signup'},
  // Path — Pathways to Purpose
  {id:'practice',n:'Practice',g:'path',i:'leaf',room:'resonance',v:'cultivation'},
+ {id:'checkin',n:'Check-in',g:'path',i:'sun',room:'checkin'},
  {id:'projects',n:'Projects',g:'path',i:'flag',room:'pop',v:'goals'},
  {id:'decide',n:'Decide',g:'path',i:'fork',room:'resonance',v:'decide'},
  {id:'ideas',n:'Ideas',g:'path',i:'bulb',room:'resonance',v:'ideas'},

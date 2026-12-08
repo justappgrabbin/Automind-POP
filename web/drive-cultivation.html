@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c1c">
+<title>AutoMind · Cultivation</title>
+<!--
+  Drive cultivation: a phone check-in on the cultivation that Resonance already runs.
+  It reads and drives Resonance's own cultivation service through the one app
+  (/rooms/resonance/api/cultivation/...): it shows where a resident's practice stands
+  and can run a review cycle. Editing the profile and playing a practice stay in the
+  full Practice view (/#practice), so nothing here is a second copy of that view.
+-->
+<style>
+:root{--bg:#120c1c;--ink:#f6f0fb;--dim:#b9aac8;--glass:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--path:#f2b45c;--ok:#7ee2a8;--bad:#f08a8a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#1a1128,#0e0916);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
+main{max-width:520px;margin:0 auto}
+h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0 0 16px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px}
+.card h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 8px;font-weight:600}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 6px}
+.meta{color:var(--dim);font-size:13px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;margin:0 6px 6px 0}
+.pill.on{border-color:var(--ok);color:var(--ok)}.pill.off{border-color:var(--bad);color:var(--bad)}
+select,button,a.button{font:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.row{display:flex;gap:10px;margin:0 0 12px}.row>*{flex:1}
+button.primary{background:var(--path);color:#1a1128;border-color:var(--path);font-weight:600}
+button:disabled{opacity:.5}
+a.button{display:block;text-align:center;text-decoration:none}
+#note{min-height:20px;color:var(--dim);font-size:13px;margin:0 0 12px}
+#note.error{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>Cultivation</h1>
+<p class="sub">Where your practice stands today, from Resonance.</p>
+<label class="meta" for="resident">Resident</label>
+<div class="row"><select id="resident"><option value="">Loading…</option></select></div>
+<p id="note" role="status"></p>
+<section class="card" id="stateCard" hidden>
+ <h2>Status</h2>
+ <div id="pills"></div>
+ <p class="meta" id="tick"></p>
+</section>
+<section class="card" id="currentCard" hidden>
+ <h2>Current practice</h2>
+ <div id="current"></div>
+</section>
+<section class="card" id="planCard" hidden>
+ <h2>Next accomplishment</h2>
+ <div id="plan"></div>
+</section>
+<div class="row">
+ <button class="primary" id="cycle" type="button" disabled>Run a review</button>
+ <a class="button" id="full" href="/#practice">Open Practice</a>
+</div>
+</main>
+<script type="module">
+const API='/rooms/resonance/api';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let resident=null;
+async function api(path,options={}){
+  const r=await fetch(API+path,{headers:{'Content-Type':'application/json'},...options});
+  const data=await r.json().catch(()=>({detail:'Resonance gave no answer. It may still be starting.'}));
+  if(!r.ok)throw new Error(data.detail||`Request failed (${r.status})`);
+  return data;
+}
+function note(text,error=false){$('note').textContent=text;$('note').classList.toggle('error',error);}
+function render(data){
+  const {profile,runtime}=data;
+  $('stateCard').hidden=false;
+  $('pills').innerHTML=`<span class="pill ${runtime.running?'on':'off'}">${runtime.running?'Review worker running':'Review worker stopped'}</span>`+
+    `<span class="pill ${profile.enabled?'on':''}">${profile.enabled?'Follow-through on':'Follow-through off'}</span>`;
+  $('tick').textContent=runtime.last_tick?`Last review ${new Date(runtime.last_tick*1000).toLocaleString()}`:'No review yet';
+  const current=data.current_prediction;
+  $('currentCard').hidden=false;
+  $('current').innerHTML=current
+    ?`<p class="meta">Layer ${esc(current.basis.layer)} · ${esc(current.basis.layer_name)} · dose ${esc(current.basis.dose)}</p><h3>${esc(current.experience.title)}</h3><p>${esc(current.experience.config?.instructions)}</p>`
+    :`<p>${profile.enabled?'Run a review to set the next practice.':'Turn on follow-through in Practice to get a first practice.'}</p>`;
+  const plan=(data.cycles||[]).find(c=>c.decision?.development_plan)?.decision.development_plan;
+  $('planCard').hidden=!plan;
+  if(plan)$('plan').innerHTML=`<h3>${esc(plan.objective)}</h3><p>${esc(plan.next_action)}</p><p class="meta">Focus block: ${esc(plan.focus_block)}</p>`;
+  $('cycle').disabled=!profile.enabled;
+}
+async function load(){
+  if(!resident){for(const id of ['stateCard','currentCard','planCard'])$(id).hidden=true;$('cycle').disabled=true;return;}
+  note('');
+  try{render(await api(`/cultivation/${encodeURIComponent(resident)}`));}catch(e){note(e.message,true);}
+}
+async function start(){
+  try{
+    const {residents}=await api('/residents');
+    const sel=$('resident');
+    if(!residents.length){sel.innerHTML='<option value="">No residents yet</option>';note('Add yourself in Resonance first, then come back.');return;}
+    sel.innerHTML=residents.map(r=>`<option value="${esc(r.id)}">${esc(r.name||r.id)}</option>`).join('');
+    resident=residents[0].id;sel.value=resident;await load();
+  }catch(e){note(e.message,true);}
+}
+$('resident').addEventListener('change',e=>{resident=e.target.value||null;load();});
+$('cycle').addEventListener('click',async()=>{
+  $('cycle').disabled=true;note('Running a review…');
+  try{render(await api(`/cultivation/${encodeURIComponent(resident)}/cycle`,{method:'POST'}));note('Review done.');}
+  catch(e){note(e.message,true);$('cycle').disabled=false;}
+});
+start();
+</script>
+</body>
+</html>

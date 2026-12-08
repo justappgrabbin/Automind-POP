@@ -73,6 +73,11 @@ test('sign-up page, its modules and the v64 chart code are served locally',async
  assert.equal((await fetch(url+'/api/place?q='+'x'.repeat(81))).status,400);
 }));
 
+test('drive cultivation page is served and drives Resonance through the one app',async()=>withServer(async url=>{
+ const page=await fetch(url+'/web/drive-cultivation.html');assert.equal(page.status,200);assert.match(page.headers.get('content-type'),/text\/html/);
+ const html=await page.text();assert.match(html,/\/rooms\/resonance\/api/);assert.match(html,/\/cultivation\//);assert.match(html,/#practice/);
+}));
+
 test('four charts run through the real runtime, keep a receipt, refuse bad input and survive a restart',async t=>{
  const {mkdtemp,rm}=await import('node:fs/promises');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const {openRuntime}=await import('../src/runtime.mjs');
  const dir=await mkdtemp(join(tmpdir(),'pop-charts-'));t.after(()=>rm(dir,{recursive:true,force:true}));const statePath=join(dir,'state.json');

@@ -11,6 +11,8 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const assets=new Map([['/',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/index.html',{file:'web/index.html',type:'text/html; charset=utf-8'}],['/web/portable.html',{file:'web/portable.html',type:'text/html; charset=utf-8'}],['/src/personal-core.mjs',{file:'src/personal-core.mjs',type:'text/javascript; charset=utf-8'}],
  // Four-chart sign-up (glued from the Nov 26 automind-glue copy): page, its modules and the v64 chart code it runs in the browser.
  ['/web/signup.html',{file:'web/signup.html',type:'text/html; charset=utf-8'}],
+ // Drive cultivation: phone check-in on Resonance's cultivation service (packed into the APK by build-automind-apk.sh).
+ ['/web/drive-cultivation.html',{file:'web/drive-cultivation.html',type:'text/html; charset=utf-8'}],
  ['/src/signup-core.mjs',{file:'src/signup-core.mjs',type:'text/javascript; charset=utf-8'}],
  ['/src/four-charts.mjs',{file:'src/four-charts.mjs',type:'text/javascript; charset=utf-8'}],
  ['/src/place-lookup.mjs',{file:'src/place-lookup.mjs',type:'text/javascript; charset=utf-8'}],
