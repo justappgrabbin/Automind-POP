@@ -136,6 +136,14 @@ const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://x').pathname;
     const query = req.url.slice(req.url.indexOf('?') >= 0 ? req.url.indexOf('?') : req.url.length);
+    // Front-door ready check. The phone app (build-automind-apk.sh) waits for 200 here before it opens
+    // AutoMind. Requests made from inside a room (its Referer is /rooms/<name>/) still reach that room's own /api/status.
+    if (req.method === 'GET' && path === '/api/status' && !roomOf(req)) {
+      const status = {};
+      for (const [name, {port}] of Object.entries(proxied)) status[name] = await portOpen(port);
+      for (const [name, {dir}] of Object.entries(statics)) status[name] = existsSync(dir);
+      res.writeHead(200, {'content-type': 'application/json'}); res.end(JSON.stringify({ok: true, app: 'AutoMind', parts: status})); return;
+    }
     if (path === '/api/automind/parts') {
       const status = {};
       for (const [name, {port}] of Object.entries(proxied)) status[name] = await portOpen(port);
